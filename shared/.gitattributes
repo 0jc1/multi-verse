@@ -1,0 +1,2 @@
+# Generated files are hashed in manifest.json (sha256 of the bytes): never convert their line endings.
+export/** text eol=lf

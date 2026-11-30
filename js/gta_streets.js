@@ -43,17 +43,17 @@ G.policeGeo = policeGeo;
 const PSY = [0xff4ad2, 0x7aff6a, 0x4ad8ff, 0xffd23a, 0xa04aff, 0xff7a2a, 0x2affc8];
 const EU = [0xffffff, 0xe8e8ea, 0x2a2a2e, 0x8a1a1a, 0x1a3a6a, 0x8a8a8e, 0x3a5a3a, 0xc8b89a, 0x5a6a7a];
 const FLEET = {
-  thai: { side: -1, mix: [['scooter', .42, [0xc83a2a, 0x2a2a2e, 0xe8e4da, 0x2a6ad8, 0xf0c030]], ['tuktuk', .14, [0x2a8a5a, 0x1a4aa8, 0xd8302a, 0xf0c030]], ['songthaew', .14, [0xb81a1a]], ['pickup', .16, [0xe8e8ea, 0x2a4a8a, 0x8a8a8e, 0x1a1a1a]], ['car', .14, [0xffffff, 0x8a8a8e, 0x2a2a2e]]] },
-  ams: { side: 1, minW: 5.5, mix: [['bicycle', .34, [0x1a1a1a, 0x2a4a2a, 0x8a1a1a, 0xe8e4da]], ['car', .4, EU], ['scooter', .16, [0x2a2a2e, 0xe8e4da, 0x6a9aba]], ['pickup', .1, [0xe8e8ea, 0x2a4a8a]]], speed: [6.5, 9] },
-  ape: { side: 1, mix: [['tuktuk', .25, PSY], ['scooter', .3, PSY], ['car', .3, PSY], ['bicycle', .15, PSY]], speed: [6, 9] },
-  eu: { side: 1, mix: [['car', .58, EU], ['scooter', .2, [0xc83a2a, 0x2a2a2e, 0xe8e4da, 0x2a6ad8]], ['pickup', .1, [0xe8e8ea, 0x2a4a8a]], ['bicycle', .12, [0x1a1a1a, 0x2a6ad8]]] },
-  jp: { side: -1, mix: [['car', .6, [0xffffff, 0xe8e8ea, 0x2a2a2e, 0x1a3a6a, 0xd8d0c0]], ['scooter', .22, [0x2a2a2e, 0xe8e4da]], ['bicycle', .18, [0xd8d8d8, 0x1a1a1a]]] },
-  latam: { side: 1, mix: [['car', .45, [0xffffff, 0xf0c030, 0x2a8a5a, 0xc83a2a, 0x2a6ad8, 0x2a2a2e]], ['pickup', .2, [0xe8e8ea, 0xc83a2a, 0x2a4a8a]], ['scooter', .25, [0xc83a2a, 0x2a2a2e]], ['bicycle', .1, [0x1a1a1a]]] }
+  thai: { side: -1, mix: [['scooter', .4, [0xc83a2a, 0x2a2a2e, 0xe8e4da, 0x2a6ad8, 0xf0c030]], ['tuktuk', .13, [0x2a8a5a, 0x1a4aa8, 0xd8302a, 0xf0c030]], ['songthaew', .13, [0xb81a1a]], ['pickup', .14, [0xe8e8ea, 0x2a4a8a, 0x8a8a8e, 0x1a1a1a]], ['car', .08, [0xffffff, 0x8a8a8e, 0x2a2a2e]], ['taxi', .06, [0xff6ad0, 0x2a8a5a]], ['suv', .06, [0xffffff, 0x2a2a2e]]] },
+  ams: { side: 1, minW: 5.5, mix: [['bicycle', .3, [0x1a1a1a, 0x2a4a2a, 0x8a1a1a, 0xe8e4da]], ['hatch', .18, EU], ['car', .14, EU], ['taxi', .08, [0x1a1a1a, 0xf0f0f0]], ['van', .08, [0xffffff, 0xd8d0c0, 0x2a5a8a]], ['scooter', .14, [0x2a2a2e, 0xe8e4da, 0x6a9aba]], ['suv', .08, EU]], speed: [6.5, 9] },
+  ape: { side: 1, mix: [['tuktuk', .22, PSY], ['scooter', .26, PSY], ['hatch', .14, PSY], ['sport', .08, PSY], ['van', .08, PSY], ['suv', .08, PSY], ['bicycle', .14, PSY]], speed: [6, 9.5] },
+  eu: { side: 1, mix: [['car', .22, EU], ['hatch', .18, EU], ['suv', .1, EU], ['taxi', .07, [0xffffff, 0x1a1a1a, 0xf0c020]], ['van', .07, [0xffffff, 0xd8d0c0]], ['sport', .04, [0xc81a1a, 0x1a1a1a, 0xf0c020]], ['scooter', .18, [0xc83a2a, 0x2a2a2e, 0xe8e4da, 0x2a6ad8]], ['pickup', .04, [0xe8e8ea, 0x2a4a8a]], ['bicycle', .1, [0x1a1a1a, 0x2a6ad8]]] },
+  jp: { side: -1, mix: [['hatch', .26, [0xffffff, 0xe8e8ea, 0x2a2a2e, 0x1a3a6a, 0xd8d0c0]], ['car', .14, [0xffffff, 0x2a2a2e]], ['taxi', .12, [0x1a1a1a, 0x2a6a3a, 0xf0c020]], ['van', .08, [0xffffff]], ['scooter', .22, [0x2a2a2e, 0xe8e4da]], ['bicycle', .18, [0xd8d8d8, 0x1a1a1a]]] },
+  latam: { side: 1, mix: [['car', .2, [0xffffff, 0xf0c030, 0x2a8a5a, 0xc83a2a, 0x2a6ad8, 0x2a2a2e]], ['hatch', .14, [0xffffff, 0x2a8a5a, 0xc83a2a]], ['taxi', .1, [0xf0c020, 0xffffff]], ['pickup', .18, [0xe8e8ea, 0xc83a2a, 0x2a4a8a]], ['van', .06, [0xffffff]], ['scooter', .22, [0xc83a2a, 0x2a2a2e]], ['bicycle', .1, [0x1a1a1a]]] }
 };
 const WF = { chiang_mai: 'thai', pai: 'thai', koh_tao: 'thai', amsterdam: 'ams', ape_town: 'ape', tokyo: 'jp', rio: 'latam', oaxaca: 'latam', paris: 'eu', barcelona: 'eu', vienna: 'eu', sevilla: 'eu', cadiz: 'eu', chefchaouen: 'eu', madrid: 'eu' };
 const NOTRAFFIC = { astro9: 1, nimbus: 1 };
 const fleetOf = W => FLEET[WF[W.id] || 'eu'];
-const VLEN = { car: 4.5, pickup: 5.4, scooter: 1.9, bicycle: 1.8, tuktuk: 3, songthaew: 6.1 }, VW = { car: .95, pickup: 1, songthaew: 1, tuktuk: .75, scooter: .4, bicycle: .35 };
+const VLEN = { car: 4.5, pickup: 5.4, scooter: 1.9, bicycle: 1.8, tuktuk: 3, songthaew: 6.1, hatch: 4, suv: 4.6, van: 5.3, taxi: 4.6, sport: 4.5 }, VW = { car: .95, pickup: 1, songthaew: 1, tuktuk: .75, scooter: .4, bicycle: .35, hatch: .85, suv: .95, van: .97, taxi: .9, sport: .92 };
 const TWO = { scooter: 1, bicycle: 1, escooter: 1, hover: 1, hoverbike: 1 };
 G.isCar = k => !TWO[k];
 
@@ -173,7 +173,7 @@ G.stealParked = function (p) { if (p.gone || (AV.act && AV.act.cur)) return null
 G.jack = function (c) { if (!c || !c.lane || (AV.act && AV.act.cur)) return null; const W = AV.W, kind = c.k === 'pickup' ? 'pickup' : c.k, col = c.col != null ? c.col : 0x8a8a8e, x = c.x, z = c.z, yaw = c.yaw + Math.PI;
   if (c.madrid && c.lane && c.lane.cars) { const i = c.lane.cars.indexOf(c); if (i >= 0) c.lane.cars.splice(i, 1) }
   release(c); c.lane = null; c.turn = null; c.next = null; c.im.setMatrixAt(c.i, ZERO); c.im.instanceMatrix.needsUpdate = true; c.x = c.z = 1e6;
-  G.stats.jacks++; fleeDriver(W, x, z, yaw, kind); const rec = takeOver(VEH.KINDS[kind] ? kind : 'car', x, z, yaw, col, 'jack');
+  G.stats.jacks++; fleeDriver(W, x, z, yaw, kind); G.panic(x, z, 22); const rec = takeOver(VEH.KINDS[kind] ? kind : 'car', x, z, yaw, col, 'jack');
   AV.toast('🎭 ' + tr('You yank the driver out and take the wheel!', '¡Sacas al conductor y te pones al volante!')); const fw = LW._forceWitness; LW._forceWitness = true; if (LW.crime) LW.crime(G.isCar(kind) ? 2 : 1, L('carjacking', 'robo con violencia de vehículo')); LW._forceWitness = fw; if (AV.mis) AV.mis.emit('jack', kind); if (AV.mis) AV.mis.emit('steal', kind); return rec };
 /* the driver bails out and runs off (a real animated character; gone after a few seconds) */
 const fleeing = [];
@@ -184,6 +184,10 @@ function fleeDriver(W, x, z, yaw, kind) { try { const C = AV.chars; if (!C || !C
 AV.frameFns.push(dt => { dt = Math.min(dt || .016, .05); for (let i = fleeing.length - 1; i >= 0; i--) { const f = fleeing[i]; f.t += dt; const g = f.g, W = f.W; if (AV.W !== W || f.t > 7) { g.parent && g.parent.remove(g); fleeing.splice(i, 1); continue }
   const sp = 5.2 * dt, nx = g.position.x + Math.sin(f.dir) * sp, nz = g.position.z + Math.cos(f.dir) * sp; if (W.surface(nx, nz) !== null && AV.isFree(W, nx, nz, .3)) { g.position.x = nx; g.position.z = nz; g.position.y = W.surface(nx, nz) || 0 } else f.dir += 1.2; g.rotation.y = f.dir; try { f.A.update(dt) } catch (e) { } } });
 
+/* ---------- panic: people nearby run from a carjacking or gunfire (crowd walkers flee for a few seconds) ---------- */
+G.panic = function (x, z, rad) { const W = AV.W; if (!W || !W.ctx) return 0; const now = AV.now(); let n = 0; for (const cr of W.ctx.crowds || []) for (const w of cr.list) { if (w.x == null || w.vis === false || w.mode === 'sit') continue; const dx = w.x - x, dz = w.z - z, d = Math.hypot(dx, dz); if (d > (rad || 22)) continue; n++; if (!w._pan) w._pan = { mode: w.mode, lead: w.lead }; w._pan.until = now + 5 + Math.random() * 3; w._pan.dir = Math.atan2(dx, dz) + (Math.random() - .5) * .8; w.pause = 0; w.mode = 'follow'; w.react = .6;
+  w.lead = ww => { const p = ww._pan; if (!p) return { x: ww.x, z: ww.z }; const sp = 1.7; let nx = ww.x + Math.sin(p.dir) * sp, nz = ww.z + Math.cos(p.dir) * sp; if (AV.W.surface(nx, nz) === null || !AV.isFree(AV.W, nx, nz, .25)) { p.dir += 1.3; nx = ww.x; nz = ww.z } return { x: nx, z: nz } } } G.stats.panics = (G.stats.panics || 0) + n; return n };
+AV.frameFns.push(() => { const W = AV.W; if (!W || !W.ctx || !W.ctx.crowds) return; const now = AV.now(); for (const cr of W.ctx.crowds) for (const w of cr.list) if (w._pan && now > w._pan.until) { w.mode = w._pan.mode === 'follow' ? 'walk' : (w._pan.mode || 'walk'); w.lead = w._pan.lead; w._pan = null; w.to = null } });
 /* ---------- the "Jack it" prompt: one interaction that follows the nearest slow vehicle ---------- */
 const JT = { x: 0, z: 0, r: 3.1, car: null, gta: true, show: () => !!JT.car && !(AV.act && AV.act.cur) && LW.CFG.police !== false, label: () => '🎭 ' + tr('Jack this ', 'Robar este ') + say((VEH.KINDS[JT.car.k] || VEH.KINDS.car).n).toLowerCase() + ' ' + tr('(carjacking: police!)', '(robo: ¡policía!)'), fn: () => G.jack(JT.car) };
 G.JT = JT;

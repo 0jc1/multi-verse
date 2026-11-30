@@ -131,7 +131,7 @@ Screenshots: `docs/shots_overnight/fest_*.png`.
 
 **Missing:** Medellín (no Medellín world exists yet). Festival parades still use the stationary dancing crowd, except Chiang Mai's.
 
-### M4: business progression (this round)
+### M4: business progression
 
 **`lw_empire.js`, a 🏆 Empire app in the ApePhone with three ladders.** Each step is read from what you actually did:
 - 👕 **Fashion:** market stall sales (3) → your clothing shop → register your brand (unlocks a brand pop-up at every festival) → shops in 2 cities → an international brand in 3 cities.
@@ -160,6 +160,32 @@ Screenshots: `docs/shots_overnight/fest_*.png`.
 - Party revenue was balanced afterwards: 68 people at 100 used to pay 6,800 to you; with the 40 % door share it is about 2,200 net.
 
 **Not done yet:** the jungle rave and festival-organiser rungs, and hostel guest management. The Hospitality ladder uses the existing `ventures.js` hostel loop.
+
+### M5: the last Events rungs (this round)
+
+**🌴 Jungle rave** (🏆 Empire app, after a party):
+- **Where and when:** at the Jungle Dub sound system, 22:00–02:00.
+- **Your choices:**
+  - lineup: your Jungle Dub album live, Bongo's dubplates, or the Stone Ape Band jungle set;
+  - ticket price;
+  - promo.
+- **The night:** it runs on the festival machinery, so you get a crowd scaled by your turnout, stalls, a stage and jobs.
+- **Pay:** you keep 30 % of the door, plus 20 % if you host it in person.
+
+**🎪 Organise a festival** (after a rave):
+- Back **any festival in any city** at small, medium or large size (budget 600, 1,500 or 3,200) and pick a day-ticket price.
+- Your budget scales the crowd, and you keep 35 % of tickets.
+
+**Shared scheduler** (`EM.book`): it forces the festival on in its window, scales the crowd (`D.scale` in `lw_festivals`), tracks whether you are there, pays out afterwards and switches the festival off again.
+
+**Test** `suite_empire_m5`, headed on the laptop: **25/25**. The party rung was pre-marked as done, since M4 plays it.
+
+| Event | Crowd | Cost | Your share |
+|---|---|---|---|
+| Jungle rave | 435 | 600 | 8,424 at the old 45 % share; about 5,600 now at 30 % |
+| King's Day, large | 418 | 3,200 | 10,542 |
+
+The Events ladder is complete (level 4 of 4). Screenshots: `empire_jungle_rave.png`, `empire_kings_day_large.png`.
 
 ## Business accessibility (`LW.bizCoverage()`, the game's own honest measure)
 
@@ -214,7 +240,8 @@ The next unfinished items in the owner's queue:
   - `node tools/tests/run_tests.mjs --suite tools/tests/suite_cm_{tour,life,m2}.js --gpu --headed --w 1536 --h 864 --port 8118 --step-timeout 300 --out <dir>`
 - **M3 is done** (0e732bd). Its suite: `node tools/tests/run_tests.mjs --suite tools/tests/suite_fest_m3.js ... --port 8119 --step-timeout 400` (add `--only "vienna|summary"` to run one city).
 - **M4 is done.** Its suite is `suite_empire_m4.js` (port 8120).
-- **Next milestone, M5:** the jungle rave and festival-organiser rungs, then the Ape Town expansion, then hostel guest management.
+- **M5 is done** (`suite_empire_m5.js`, port 8121).
+- **Next milestone, M6:** the Ape Town expansion (connected neighbourhoods, jungle, canals, live bands, street vendors), then hostel guest management.
 - **Older plan notes:**
   - business progression: stall, then shop, then brand; hostel job, then owner;
   - Ape Town expansion;

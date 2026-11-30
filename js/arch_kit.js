@@ -215,7 +215,8 @@ A.island = function (B, MT, x, y, z, r) {
 
 /* ring of distant mountains (vertex-coloured, fogged) */
 A.mountains = function (ctx, R, n, hMin, hMax, cols) {
-  const parts = [], rng = AV.rng(77); for (let i = 0; i < n; i++) { const a = i / n * TAU + rng() * .1, d = R + rng() * 40, h = hMin + rng() * (hMax - hMin); parts.push([G('cone'), cols[i % cols.length], M(Math.cos(a) * d, h / 2 - 4, Math.sin(a) * d, 18 + rng() * 22, h, 18 + rng() * 22, 0, rng() * 3, 0), 0]) }
+  const parts = [], rng = AV.rng(77); for (let i = 0; i < n; i++) { const a = i / n * TAU + rng() * .1, d = R + rng() * 40, h = hMin + rng() * (hMax - hMin); let mx = Math.cos(a) * d, mz = Math.sin(a) * d; if (A.mountainsPush) { const p = A.mountainsPush(ctx, mx, mz); if (p) { mx = p[0]; mz = p[1] } }   /* 3.1: a world can push a peak out of a new district */
+    parts.push([G('cone'), cols[i % cols.length], M(mx, h / 2 - 4, mz, 18 + rng() * 22, h, 18 + rng() * 22, 0, rng() * 3, 0), 0]) }
   const m = new THREE.Mesh(K.merge(parts), K.floraMat(0, { rough: 1 })); ctx.group.add(m); return m;
 };
 

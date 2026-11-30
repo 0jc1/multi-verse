@@ -1,0 +1,29 @@
+/* APEVERSE 3.1 M6 - Ape Town's new Canal Quarter, walked like a player: from the old town through the Jungle Gate, along Jungle Avenue
+   (a vendor menu), across a canal bridge, a canal-house café, Canal Square at night with the band, the minimap and business coverage.
+   node tools/tests/run_tests.mjs --suite tools/tests/suite_canals_m6.js --gpu --headed --w 1536 --h 864 --port 8122 --step-timeout 400 */
+window.APE_T = (() => {
+  const steps = [], step = (name, fn, shot) => steps.push({ name, fn, shot });
+  const sleep = ms => new Promise(r => setTimeout(r, ms)), $ = id => document.getElementById(id);
+  const until = async (cond, max) => { const t0 = Date.now(); while (Date.now() - t0 < (max || 8000)) { try { if (cond()) return true } catch (e) { } await sleep(150) } return false };
+  const key = (code, down) => dispatchEvent(new KeyboardEvent(down ? 'keydown' : 'keyup', { code, key: code, bubbles: true }));
+  const pressE = async () => { key('KeyE', true); await sleep(60); key('KeyE', false); await sleep(700) };
+  const menu = () => [...document.querySelectorAll('button')].some(b => b.offsetParent && /^\s*(Order|Pedir|Buy|Comprar)\s*$/.test(b.textContent));
+  const closeAll = async () => { for (let i = 0; i < 3; i++) { AV.closePanel && AV.closePanel('cmp'); key('Escape', true); key('Escape', false); await sleep(150) } };
+  const fps = async n => { const f = []; for (let i = 0; i < n; i++) { await sleep(1000); f.push(Math.round(AV.fps || 0)) } f.sort((a, b) => a - b); return f[f.length >> 1] };
+  async function walk(pts) { const P = AV.P, t0 = Date.now(); let i = 0, last = [P.x, P.z], lastT = Date.now(); key('KeyW', true);
+    try { while (i < pts.length) { const [tx, tz] = pts[i]; if (Math.hypot(tx - P.x, tz - P.z) < 1.2) { i++; continue } P.yaw = Math.atan2(-(tx - P.x), -(tz - P.z)); P.pitch = .02; await sleep(90);
+        if (Math.hypot(P.x - last[0], P.z - last[1]) > .05) { last = [P.x, P.z]; lastT = Date.now() } if (Date.now() - lastT > 7000) return { ok: false, stuckAt: [+P.x.toFixed(1), +P.z.toFixed(1)], wp: i } } return { ok: true, t: +((Date.now() - t0) / 1000).toFixed(1) } } finally { key('KeyW', false) } }
+  const R = {};
+  step('setup: Ape Town', async c => { c('page', await until(() => window.AV && AV.boot && AV.canals, 120000)); AV.saveKey = 'apeverse_m6_test'; const f = AV.fresh(); f.world = 'ape_town'; f.time = 16 * 60; $('gq').value = 'Medium'; try { AV.bab.gfx.set('medium') } catch (e) { } AV.boot.begin(f);
+    c('in Ape Town', await until(() => AV.W && AV.W.id === 'ape_town' && AV.running && $('fade').style.opacity === '0' && AV.W.__canals, 180000)); if (AV.life) AV.life.off = true; c('Canal Quarter built', !AV.canals.stats.err, JSON.stringify(AV.canals.stats)); await sleep(2500) });
+  step('walk through the Jungle Gate', async c => { const P = AV.P; P.x = 90; P.z = 0; P.y = AV.W.surface(90, 0) || 0; P.yaw = -Math.PI / 2; await sleep(1500); const r = await walk([[104, 0], [118, 0]]); c('through the gate', r.ok, JSON.stringify(r)); AV.P.yaw = -Math.PI / 2; await sleep(2500) }, 'm6_1_jungle_gate');
+  step('Jungle Avenue: a vendor menu', async c => { const r = await walk([[133, 0]]); c('on the avenue', r.ok, JSON.stringify(r)); const t = AV.W.T.find(t => t.canal && /market|mercado/.test(t.label()) && Math.abs(t.x - 135) < 4); c('vendor here', !!t, t && t.label());
+    if (t) { const P = AV.P; P.yaw = Math.atan2(-(t.x - P.x), -(t.z - P.z)); const r2 = await walk([[t.x, t.z]]); await pressE(); c('menu opens', await until(menu, 4000)); await closeAll() } AV.P.yaw = -Math.PI / 2; await sleep(2000) }, 'm6_2_jungle_avenue');
+  step('the canal: quay and bridge', async c => { const r = await walk([[150, -1.5], [164, 0], [176, 0], [176, -36], [176, -40], [186, -40]]); c('walked to the bridge', r.ok, JSON.stringify(r)); c('on the arched bridge', AV.P.y > .9 || (AV.W.surface(AV.P.x, AV.P.z) || 0) > .9, AV.W.surface(AV.P.x, AV.P.z)); AV.P.yaw = Math.PI; await sleep(2500) }, 'm6_3_canal_bridge');
+  step('a canal-house café', async c => { const r = await walk([[195, -40], [195, -60], [198.1, -60]]); c('to Mango Lassi House', r.ok, JSON.stringify(r)); AV.P.yaw = -Math.PI / 2; await pressE(); c('café menu', await until(menu, 4000)); await closeAll() });
+  step('Canal Square at night: the band', async c => { AV.S.time = 21 * 60; const r = await walk([[195, -40], [195, 0], [205, 0], [226, 0]]); c('to Canal Square', r.ok, JSON.stringify(r)); AV.P.yaw = -Math.PI / 2; await sleep(4500); R.fps = await fps(5); c('FPS in the square (laptop, Medium)', R.fps > 0, R.fps + ' FPS');
+    const out = AV.canals.crowd.list.filter(w => w.vis).length; c('people out tonight', out >= 40, out) }, 'm6_4_canal_square_night');
+  step('minimap + business coverage', async c => { await until(() => AV.minimap && AV.minimap.base && AV.minimap.base.b, 8000); const b = AV.minimap.base && AV.minimap.base.b; c('minimap covers the quarter', b && b.x1 > 235, JSON.stringify(b)); const cov = AV.LW.bizCoverage(); R.cov = cov && [cov.interactive, cov.total, cov.pct, cov.enterable, cov.pctEnter]; c('Ape Town coverage', cov && cov.pct >= 40, JSON.stringify(R.cov));
+    c('no JS errors', !(window.__APE_ERRS || []).length, (window.__APE_ERRS || []).slice(-3).join(' | ')); c('summary', true, JSON.stringify(R)); try { localStorage.removeItem('apeverse_m6_test') } catch (e) { } });
+  return { names() { return steps.map(s => s.name) }, async exec(i) { const s = steps[i], checks = [], mem = performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1048576) : -1, c = (n, p, d) => checks.push({ n: s.name + ': ' + n, pass: !!p, d: d == null ? '' : String(d) }); c('JS heap MB at start', true, mem); try { await s.fn(c) } catch (e) { checks.push({ n: s.name + ': exception', pass: false, d: String(e && e.stack || e).slice(0, 400) }) } return { checks, shot: s.shot || null } } };
+})();

@@ -161,7 +161,7 @@ Screenshots: `docs/shots_overnight/fest_*.png`.
 
 **Not done yet:** the jungle rave and festival-organiser rungs, and hostel guest management. The Hospitality ladder uses the existing `ventures.js` hostel loop.
 
-### M5: the last Events rungs (this round)
+### M5: the last Events rungs
 
 **🌴 Jungle rave** (🏆 Empire app, after a party):
 - **Where and when:** at the Jungle Dub sound system, 22:00–02:00.
@@ -187,11 +187,53 @@ Screenshots: `docs/shots_overnight/fest_*.png`.
 
 The Events ladder is complete (level 4 of 4). Screenshots: `empire_jungle_rave.png`, `empire_kings_day_large.png`.
 
+### M6: Ape Town, the Canal Quarter (this round)
+
+**A new connected neighbourhood** (`apetown_canals.js`, about 18,300 m², nothing in the old town moved):
+
+**Jungle Gate:** a lantern-lit arch through Ape Town's eastern bank.
+
+**Jungle Avenue:**
+- palms, bananas, giant ferns and flowers;
+- festoons;
+- 8 vendor stalls with real menus: jackfruit chips, tie-dye, coconuts, crystals, jungle curry, kombucha, banana pancakes, carvings.
+
+**The canal:**
+- stone quays with railings;
+- 3 arched timber bridges you walk over;
+- painted boats drifting.
+
+**24 colourful canal houses:**
+- gabled roofs, shutters, balconies with flowers, doors;
+- 12 ground-floor businesses with signs, awnings and real counters: café, records, kitchen, gallery, bar, clothing, lassi house, print studio, bakery, hostel, dispensary, noodles.
+
+**Canal Square:**
+- a live-band stage with coloured lights at night, a drummer and a dancing crowd;
+- 3 food trucks with menus;
+- benches.
+
+**Everything is wired in:**
+- walkable surface, collisions and quay railings;
+- minimap roads, GPS places, and the minimap now covers the quarter;
+- its own crowd (110 people) on its own walk graph.
+
+**Fixed:** the town's horizon peaks stood where the quarter is. A new opt-in `AV.arch.mountainsPush` moves them behind it.
+
+**Test** `suite_canals_m6`, headed, walked without teleporting through the gate, avenue, bridge, café and square: **26/26**.
+- Ape Town business coverage: **27/27 interactive (100 %), 26 walk-in (96 %)**, up from 85 % / 60 %.
+- FPS in the square: 23–25 (Medium, this laptop), about Ape Town's usual.
+- JS heap peak about 490 MB.
+
+**Honest notes:**
+- One of 3 runs had the Chrome tab crash mid-walk; 2 runs were clean.
+- Screenshots catch FPS dips while the quarter's people are first built.
+- The band is visual only: no audio track is attached yet.
+
 ## Business accessibility (`LW.bizCoverage()`, the game's own honest measure)
 
 | City | Businesses | Interactive | % | Walk-in interiors | % |
 |---|---|---|---|---|---|
-| Ape Town | 20 | 17 | 85 % | 12 | 60 % |
+| Ape Town (with the Canal Quarter) | 27 | 27 | 100 % | 26 | 96 % |
 | Chiang Mai | 29 | 28 | 97 % | 18 | 62 % |
 | Amsterdam | 58 | 44 | 76 % | 29 | 50 % |
 | Astro-9 | 57 | 52 | 91 % | 33 | 58 % |
@@ -241,7 +283,8 @@ The next unfinished items in the owner's queue:
 - **M3 is done** (0e732bd). Its suite: `node tools/tests/run_tests.mjs --suite tools/tests/suite_fest_m3.js ... --port 8119 --step-timeout 400` (add `--only "vienna|summary"` to run one city).
 - **M4 is done.** Its suite is `suite_empire_m4.js` (port 8120).
 - **M5 is done** (`suite_empire_m5.js`, port 8121).
-- **Next milestone, M6:** the Ape Town expansion (connected neighbourhoods, jungle, canals, live bands, street vendors), then hostel guest management.
+- **M6 is done** (`suite_canals_m6.js`, port 8122).
+- **Next:** the band's music at Canal Square (spatial audio); hostel guest management; the Amsterdam / Madrid / Vienna expansions; a graphics pass on the low-poly crowd (needs approved assets).
 - **Older plan notes:**
   - business progression: stall, then shop, then brand; hostel job, then owner;
   - Ape Town expansion;

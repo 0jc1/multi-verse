@@ -103,6 +103,8 @@ func start_game(wid: String) -> void:
 	var preset: Dictionary = env.apply_preset(Game.settings.preset)
 	var tv = Time.get_ticks_msec()
 	veg = VegScript.new(); world.add_child(veg); veg.setup(world, preset.veg)
+	var media = preload("res://scripts/media.gd").new(); world.add_child(media); media.setup(world)
+	load_stats.media = media.stats
 	load_stats.veg_ms = Time.get_ticks_msec() - tv
 	player = PlayerScript.new(); add_child(player); player.setup(world); world.player = player
 	var a: Dictionary = world.arrival()
@@ -300,6 +302,14 @@ func _shots() -> void:
 		["06_npc_close", 11.0, Vector3.INF, 0.0, -0.08, 2.6],
 		["07_driving", 16.5, Vector3.INF, 0.0, -0.2, 7.0],
 	]
+	if world.id != "ape_town":
+		# other worlds: the first public places, each looking at the next one
+		var pl = []
+		for p in world.data.get("places", []):
+			if not str(p.id).begins_with("lw_in_") and not str(p.id).begins_with("home_"): pl.append(p)
+		for i in mini(5, pl.size() - 1):
+			plan[i][2] = Vector3(pl[i].x, 0, pl[i].z)
+			plan[i][3] = atan2(-(pl[i + 1].x - pl[i].x), -(pl[i + 1].z - pl[i].z))
 	for s in plan:
 		Game.S.time = s[1]
 		env.update_time(s[1])
@@ -321,6 +331,6 @@ func _shots() -> void:
 		player.pitch = s[4]
 		player.arm.spring_length = s[5]
 		await get_tree().create_timer(2.5).timeout
-		get_viewport().get_texture().get_image().save_png(dir.path_join(s[0] + "_" + env.preset_name + ".png"))
+		get_viewport().get_texture().get_image().save_jpg(dir.path_join(Game.args.get("world", "ape_town") + "_" + s[0] + "_" + env.preset_name + ".jpg"), 0.88)
 		print("[shots] ", s[0])
 	get_tree().quit()

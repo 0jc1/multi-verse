@@ -60,9 +60,14 @@ for (const id of ids) {
   w.desktop = { playlist: pl, from, glbBytes: fs.statSync(g).size };
   fs.writeFileSync(path.join(dir, 'world.json'), JSON.stringify(w));
   const how = link(g, path.join(dir, 'static.glb'));
+  /* media surfaces: positions from <id>.media.json, images hard-linked into worlds/<id>/media */
+  const mj = path.join(path.dirname(j), id + '.media.json');
+  if (fs.existsSync(mj)) { const media = JSON.parse(fs.readFileSync(mj, 'utf8')); let imgs = 0;
+    for (const f of [...media.frames.map(x => x.image), ...media.screens.flatMap(x => x.images.map(i => i.file)), ...(media.signImages || [])]) { if (!f) continue; const src = path.join(path.dirname(j), f); if (fs.existsSync(src)) { link(src, path.join(dir, 'media', f)); imgs++ } }
+    fs.writeFileSync(path.join(dir, 'media.json'), JSON.stringify(media)); w.desktop.media = { frames: media.frames.length, screens: media.screens.length, signs: (media.signs || []).length, images: imgs } }
   const inst = extractInstances(g); fs.writeFileSync(path.join(dir, 'instances.json'), JSON.stringify(inst));
   w.desktop.instancedNodes = inst.length; w.desktop.instances = inst.reduce((a, x) => a + x.n, 0);
-  worlds.push({ id, name: w.name, from, playlist: pl, places: (w.places || []).length, npcs: (w.npcs || []).length, missions: (w.missions || []).length, interactables: (w.interactables || []).length, heightfield: !!w.heightfield, instancedNodes: w.desktop.instancedNodes, instances: w.desktop.instances, glbMB: +(fs.statSync(g).size / 1048576).toFixed(1), glb: how });
+  worlds.push({ id, name: w.name, from, playlist: pl, places: (w.places || []).length, npcs: (w.npcs || []).length, missions: (w.missions || []).length, interactables: (w.interactables || []).length, heightfield: !!w.heightfield, instancedNodes: w.desktop.instancedNodes, media: w.desktop.media, instances: w.desktop.instances, glbMB: +(fs.statSync(g).size / 1048576).toFixed(1), glb: how });
 }
 
 /* ---------- music: hard-link every track listed in the playlists ---------- */

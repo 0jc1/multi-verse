@@ -1,21 +1,26 @@
 {
  "format": "apeverse-desktop-content/1",
- "builtAt": "2026-11-30T10:42:06.533Z",
- "browserCommit": "225e192",
+ "builtAt": "2026-11-30T10:58:58.208Z",
+ "browserCommit": "a962688",
  "worlds": [
   {
    "id": "ape_town",
    "name": "Ape Town",
    "from": "desktop export",
    "playlist": "stone_ape_band",
-   "places": 28,
+   "places": 27,
    "npcs": 12,
    "missions": 15,
-   "interactables": 143,
+   "interactables": 140,
    "heightfield": true,
    "instancedNodes": 0,
+   "media": {
+    "frames": 15,
+    "screens": 1,
+    "images": 19
+   },
    "instances": 0,
-   "glbMB": 17.2,
+   "glbMB": 17.4,
    "glb": "same"
   },
   {
@@ -28,9 +33,14 @@
    "missions": 12,
    "interactables": 118,
    "heightfield": true,
-   "instancedNodes": 352,
-   "instances": 2419,
-   "glbMB": 63.9,
+   "instancedNodes": 362,
+   "media": {
+    "frames": 0,
+    "screens": 0,
+    "images": 0
+   },
+   "instances": 2443,
+   "glbMB": 66.5,
    "glb": "same"
   }
  ],

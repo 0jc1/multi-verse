@@ -98,6 +98,43 @@ window.APE_T = (() => {
       c('data', data.places.length > 3 && data.cols.length > 10, JSON.stringify({ places: data.places.length, T: data.interactables.length, npcs: data.npcs.length, missions: data.missions.length, talks: Object.keys(data.dialogue).length, field: f.nx + 'x' + f.nz + ' walk ' + f.walk + ' (' + ms + ' ms)', kb: Math.round(txt.length / 1024) }));
       c('saved', /^ok/.test(await post(wid + '.world.json', txt)));
     });
+    step('world ' + wid + ': media surfaces (cinema screens + living paintings) with captured images', async c => {
+      const M = AV.media; if (!M) { c('no media module', true); return }
+      const pose = g => { const p = new THREE.Vector3(), q = new THREE.Quaternion(); g.getWorldPosition(p); g.getWorldQuaternion(q); const e = new THREE.Euler().setFromQuaternion(q, 'YXZ'); return { x: +p.x.toFixed(3), y: +p.y.toFixed(3), z: +p.z.toFixed(3), yaw: +e.y.toFixed(4) } };
+      const toJpg = (src, w, h) => { const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const g = cv.getContext('2d'); g.fillStyle = '#120820'; g.fillRect(0, 0, w, h);
+        const sw = src.videoWidth || src.naturalWidth || src.width, sh = src.videoHeight || src.naturalHeight || src.height, k = Math.min(w / sw, h / sh); g.drawImage(src, (w - sw * k) / 2, (h - sh * k) / 2, sw * k, sh * k);
+        return new Promise(r => cv.toBlob(r, 'image/jpeg', 0.86)) };
+      const grab = async (file, at) => { const v = document.createElement('video'); v.muted = true; v.preload = 'auto'; v.src = file; v.crossOrigin = 'anonymous';
+        const ok = await new Promise(r => { v.onloadeddata = () => r(true); v.onerror = () => r(false); setTimeout(() => r(false), 15000) }); if (!ok) return null;
+        v.currentTime = Math.max(0.5, (v.duration || 10) * at); const sk = await new Promise(r => { v.onseeked = () => r(true); setTimeout(() => r(false), 8000) }); return sk ? v : null };
+      const media = { screens: [], frames: [] }; let n = 0, fails = 0;
+      for (const [i, st] of (M.frames || []).entries()) { if (!st.g || !st.g.parent) continue; const f = Object.assign(pose(st.g), { w: st.w, h: st.h, title: st.p && st.p.title, image: null });
+        let src = st.mat && st.mat.map && st.mat.map.image; if (!(src && (src.naturalWidth || src.width)) && st.p && st.p.file) src = await grab(st.p.file, 0.3);
+        if (src) { const b = await toJpg(src, Math.round(512 * Math.min(1, st.w / st.h)), Math.round(512 * Math.min(1, st.h / st.w))); const name = `media_${wid}_frame${i}.jpg`; if (/^ok/.test(await post(name, b))) { f.image = name; n++ } else fails++ }
+        media.frames.push(f) }
+      for (const [i, st] of (M.screens || []).entries()) { if (!st.g || !st.g.parent) continue; const s = Object.assign(pose(st.g), { w: st.w, h: st.h, name: st.name, images: [] });
+        const list = (st.list || []).slice(0, 4);
+        for (const [k, it] of list.entries()) { const v = it.file ? await grab(it.file, 0.35) : null; if (!v) { fails++; continue } const b = await toJpg(v, 640, 360); const name = `media_${wid}_screen${i}_${k}.jpg`; if (/^ok/.test(await post(name, b))) { s.images.push({ file: name, title: it.t }); n++ } }
+        if (!s.images.length && st.cv) { const b = await toJpg(st.cv, 640, 360); const name = `media_${wid}_screen${i}_idle.jpg`; if (/^ok/.test(await post(name, b))) s.images.push({ file: name, title: st.name }) }
+        media.screens.push(s) }
+      /* canvas-textured sign planes (shop names, boards, posters drawn at runtime): the GLB bake drops CanvasTextures, so capture
+         each canvas once (PNG keeps alpha) + every plane that shows it (world matrix + local bounds) */
+      media.signs = []; const canv = new Map(); let sid = 0; const box = new THREE.Box3();
+      AV.W.group && AV.W.group.updateMatrixWorld(true);
+      (AV.W.group || AV.scene).traverse(o => { if (!o.isMesh || !o.visible || o.isSkinnedMesh || o.isInstancedMesh) return; const mats = Array.isArray(o.material) ? o.material : [o.material];
+        const m = mats.find(x => x && x.map && x.map.image && x.map.image.getContext); if (!m || !o.geometry) return;
+        if (!o.geometry.boundingBox) o.geometry.computeBoundingBox(); box.copy(o.geometry.boundingBox); const sz = box.getSize(new THREE.Vector3());
+        if (sz.z > Math.max(sz.x, sz.y) * 0.05 || sz.x < 0.05 || sz.y < 0.05) return;        /* flat planes only */
+        let p = o, hidden = false; while (p) { if (p.visible === false) hidden = true; p = p.parent } if (hidden) return;
+        if (!canv.has(m.map.image)) canv.set(m.map.image, { id: sid++, cv: m.map.image, transparent: !!m.transparent || m.alphaTest > 0 });
+        const e = canv.get(m.map.image); const off = m.map.offset, rep = m.map.repeat;
+        media.signs.push({ img: e.id, m: o.matrixWorld.elements.map(v => +v.toFixed(4)), min: [box.min.x, box.min.y], max: [box.max.x, box.max.y], uv: [off.x, off.y, rep.x, rep.y], transparent: e.transparent, side: m.side }) });
+      media.signImages = [];
+      for (const e of canv.values()) { if (!e.cv.width || !e.cv.height) continue; const k = Math.min(1, 1024 / Math.max(e.cv.width, e.cv.height)), cv = document.createElement('canvas'); cv.width = Math.round(e.cv.width * k); cv.height = Math.round(e.cv.height * k); cv.getContext('2d').drawImage(e.cv, 0, 0, cv.width, cv.height);
+        const b = await new Promise(r => cv.toBlob(r, 'image/png')); const name = `media_${wid}_sign${e.id}.png`; if (b && /^ok/.test(await post(name, b))) { media.signImages[e.id] = name; n++ } else fails++ }
+      c('media surfaces', media.frames.length + media.screens.length > 0 || wid !== 'ape_town', JSON.stringify({ frames: media.frames.length, screens: media.screens.length, signs: media.signs.length, signImages: media.signImages.filter(Boolean).length, images: n, fails }));
+      c('saved', /^ok/.test(await post(wid + '.media.json', JSON.stringify(media))));
+    });
     step('world ' + wid + ': static world GLB (native bake, welded)', async c => {
       let glb = null, err = ''; try { glb = window.__deskNative ? await AV.bab.native.exportGLB(wid + '.static') : await AV.bab.exportGLB(wid + '.static', (n, o) => !n._skin && !n.skeleton && !(o && (o.isSkinnedMesh || o.isSprite))) } catch (e) { err = String(e) }
       c('GLB exported', glb && glb.size > 100000, glb ? Math.round(glb.size / 1048576) + ' MB' : err); if (glb) c('saved', /^ok/.test(await post(wid + '.static.glb', glb)));

@@ -5,3 +5,4 @@ godot/.godot/
 godot/content/worlds/*/static.glb
 godot/content/music/
 *.tmp
+godot/content/worlds/*/media/

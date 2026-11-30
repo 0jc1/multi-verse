@@ -36,7 +36,7 @@ function place(p, W, near) { const N = net(); if (!N || !N.lanes || !N.lanes.len
     Object.assign(p, { ln, sd, s, x, z, tx: null, tz: null }); p.root.position.set(x, W.surface(x, z) || 0, z); return true } return false }
 function nextLeg(p, W) { const ln = p.ln, outs = ln.b.out.filter(o => o.b !== ln.a); const to = outs.length ? outs[(Math.random() * outs.length) | 0] : (ln.b.out[0] || null); if (!to) return false; p.ln = to; p.s = 1.5; return true }
 let tk = 0;
-AV.frameFns.push(dt => { const W = AV.W; if (!W || !AV.running || !PP.list.length) return; dt = Math.min(dt || .016, .05); const P = AV.P, now = AV.now();
+AV.frameFns.push(dt => { const W = AV.W; if (!W || !AV.running || !PP.list.length) return; dt = Math.min(dt || .016, .2); const P = AV.P, now = AV.now();
   for (const p of PP.list) { if (p.W !== W) continue; const r = p.root, d = Math.hypot(p.x - P.x, p.z - P.z);
     if (d > 140) { if (!place(p, W, false)) r.visible = false; else r.visible = true; continue }
     let sp = 1.32 * p.pace, run = false;

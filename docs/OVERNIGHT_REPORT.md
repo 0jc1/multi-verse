@@ -106,3 +106,26 @@ The next unfinished items in the owner's queue:
 1. Festival framework for other cities, starting with King's Day in Amsterdam and Día de Muertos in Oaxaca.
 2. Business progression: market stall, then shop, then brand.
 3. A Ape Town expansion.
+
+## Handover: where the next session starts
+
+- **Checkout:**
+  - Branch `apeverse-3.1-chiangmai-demo`, HEAD `1a8bdda`, pushed.
+  - Worktree `C:\Users\Alejo\Downloads\ape multiverse 1\apeverse-chiangmai-wt`, server on 8105.
+  - After a reboot, start it with `tools\serve.ps1 -Port 8105 -NoBrowser -Root <worktree>`.
+- **Tests:** run these headed, one at a time, holding `%TEMP%\apeverse_gpu.lock`:
+  - `node tools/tests/run_tests.mjs --suite tools/tests/suite_cm_{tour,life,m2}.js --gpu --headed --w 1536 --h 864 --port 8118 --step-timeout 300 --out <dir>`
+- **Next milestone, M3: festival framework for other cities.** Start with King's Day in Amsterdam, then Día de Muertos in Oaxaca. Reuse:
+  - `CY.crowd` lite people and stand-ins;
+  - the stalls and `LW.venueCounter` menus;
+  - the Walking Street "rent a stall" pattern;
+  - `lw_festivals.js` (calendar, instanced crowds, now visible in Babylon).
+  Each city's festival becomes a selectable mode, like Chiang Mai's F menu.
+- **After M3:**
+  - business progression: stall, then shop, then brand; hostel job, then owner;
+  - Ape Town expansion;
+  - re-measure business coverage for every city with `LW.bizCoverage()`.
+- **Watch out for:**
+  - The Babylon mirror merges identical materials. Instanced meshes need distinct materials (see `city_life.js` / `lw_festivals.js`).
+  - New random placement must use its own RNG, never `ctx.rng`, or existing props move.
+  - Other agents share the GPU.

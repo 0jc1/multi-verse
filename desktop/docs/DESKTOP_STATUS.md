@@ -1,6 +1,6 @@
 # Apeverse Desktop: status, limitations, next steps
 
-Branch `apeverse-desktop-godot`, cut from the browser 3.0 branch at `225e192`. Engine: Godot 4.7.2 (see ENGINE_CHOICE.md). Benchmark: BENCHMARK.md. Screenshots: `screenshots/`.
+Branch `apeverse-desktop-godot`, cut from the browser 3.0 branch at `225e192`. Engine: Godot 4.7.2 (see ENGINE_CHOICE.md). Benchmark: BENCHMARK.md (raw table) and BENCHMARK_FINDINGS.md (comparison + verdict). Screenshots: `screenshots/`.
 
 ## Failures and open problems first
 

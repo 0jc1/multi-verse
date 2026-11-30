@@ -63,8 +63,13 @@ func build(lk: Dictionary, scale_f := 1.0) -> void:
 		[4, "sph", Vector3(0.12, 0.09, 0.08), Vector3(0, 0.08, -0.14), face],        # muzzle
 		[4, "sph", Vector3(0.05, 0.06, 0.03), Vector3(0.19, 0.15, 0), face],          # ears
 		[4, "sph", Vector3(0.05, 0.06, 0.03), Vector3(-0.19, 0.15, 0), face],
-		[4, "sph", Vector3(0.032, 0.032, 0.02), Vector3(0.065, 0.17, -0.165), Color(0.05, 0.04, 0.04)],   # eyes
-		[4, "sph", Vector3(0.032, 0.032, 0.02), Vector3(-0.065, 0.17, -0.165), Color(0.05, 0.04, 0.04)],
+		[4, "sph", Vector3(0.042, 0.045, 0.022), Vector3(0.066, 0.17, -0.158), Color(0.97, 0.96, 0.93)],   # eyes: sclera
+		[4, "sph", Vector3(0.042, 0.045, 0.022), Vector3(-0.066, 0.17, -0.158), Color(0.97, 0.96, 0.93)],
+		[4, "sph", Vector3(0.022, 0.026, 0.012), Vector3(0.066, 0.168, -0.176), Color(0.06, 0.04, 0.03)],   # pupils
+		[4, "sph", Vector3(0.022, 0.026, 0.012), Vector3(-0.066, 0.168, -0.176), Color(0.06, 0.04, 0.03)],
+		[4, "sph", Vector3(0.014, 0.01, 0.01), Vector3(0.022, 0.105, -0.218), Color(0.15, 0.09, 0.07)],     # nostrils
+		[4, "sph", Vector3(0.014, 0.01, 0.01), Vector3(-0.022, 0.105, -0.218), Color(0.15, 0.09, 0.07)],
+		[4, "box", Vector3(0.07, 0.008, 0.012), Vector3(0, 0.06, -0.214), Color(0.25, 0.12, 0.1)],          # mouth
 		[4, "sph", Vector3(0.16, 0.05, 0.15), Vector3(0, 0.22, 0.02), fur.darkened(0.25)],    # brow / crown
 		[5, "cap", Vector3(0.085, 0.34, 0), Vector3(0, -0.15, 0), shirt],
 		[6, "cap", Vector3(0.075, 0.33, 0), Vector3(0, -0.15, 0), fur],
@@ -80,7 +85,7 @@ func build(lk: Dictionary, scale_f := 1.0) -> void:
 		[16, "box", Vector3(0.12, 0.07, 0.24), Vector3(0, -0.03, -0.05), fur.darkened(0.35)],
 	]
 	if _num(lk.get("hat", 0)) != 0:
-		parts.append([4, "cyl", Vector3(0.2, 0.05, 0), Vector3(0, 0.27, 0), _col(lk.hat)])
+		parts.append([4, "cyl", Vector3(0.24, 0.03, 0), Vector3(0, 0.27, -0.02), _col(lk.hat).darkened(0.15)])   # brim
 		parts.append([4, "cyl", Vector3(0.15, 0.12, 0), Vector3(0, 0.33, 0), _col(lk.hat)])
 	var base = 0
 	for p in parts: base = _add_part(st, base, p[0], p[1], p[2], p[3], p[4])

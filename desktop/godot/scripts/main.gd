@@ -367,3 +367,9 @@ func _shots() -> void:
 		get_viewport().get_texture().get_image().save_jpg(dir.path_join(Game.args.get("world", "ape_town") + "_" + s[0] + "_" + env.preset_name + ".jpg"), 0.88)
 		print("[shots] ", s[0])
 	get_tree().quit()
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		print("[apeverse] window close requested (", Time.get_time_string_from_system(), ")")
+	elif what == NOTIFICATION_APPLICATION_FOCUS_OUT and Game.args.has("bench"):
+		print("[apeverse] bench window lost focus (", Time.get_time_string_from_system(), ")")

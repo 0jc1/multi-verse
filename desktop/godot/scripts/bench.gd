@@ -14,6 +14,7 @@ func run(m) -> void:
 	out_dir = Game.args.get("out", ProjectSettings.globalize_path("user://bench"))
 	DirAccess.make_dir_recursive_absolute(out_dir)
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
+	DisplayServer.window_set_title("Apeverse Desktop - automated benchmark running (about 2 min), please leave it open")
 	DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_ALWAYS_ON_TOP, true)     # never occluded: Godot skips drawing hidden windows
 	RenderingServer.viewport_set_measure_render_time(get_viewport().get_viewport_rid(), true)
 	Engine.max_fps = 0

@@ -34,7 +34,7 @@ URL switches on the Babylon build:
 
 | # | Priority | Status (2026-11-29) |
 |---|---|---|
-| 1 | **ApeEstate real-estate app**: more homes, real previews, maps, nearby missions, compare, starter-home chooser, phone app | **In progress.** Data model and place ids gathered (design notes below). |
+| 1 | **ApeEstate real-estate app**: more homes, real previews, maps, nearby missions, compare, starter-home chooser, phone app | **Done.** `js/lw_estate.js`: 38 homes in 12 playable worlds (24 new: villas, eco-houses, canal house, lofts, penthouses, bungalows, alien homes), 16 starter-eligible. Real in-game exterior + furnished interior photos for every home and a facts index (door, nearby businesses, missions, activities, landmarks, map) in `assets/estate/`, produced by `tools/tests/suite_estate_capture.js`. App: filters, sort, detail, SVG map, compare 3, rent/buy, GPS; in the creator, the estate agents and the phone. `suite_estate` 28/28. Limits: a few street photos are partly blocked by walls; Nimbus (not loaded in this build) has a villa that stays hidden. |
 | 2 | Black / white screens, slow loading, FPS degradation after travel | **Mostly done.** Black screen fixed (WebGPU stall, backwards camera, characters drawn at twice their distance, shadow bug); never-black watchdog; memory sweep after travel. **Open:** revisit FPS after many trips needs measuring on the laptop; Madrid warm-up. |
 | 3 | Native Babylon migration of Ape Town, then other worlds in validated batches | **Started.** Static Ape Town baked natively; dynamic objects still mirrored; GLB export pipeline exists. Next: load baked GLB + world JSON on arrival (no Three build for statics), then district streaming. |
 | 4 | Remove the Three.js dependency in the new version | **Not started.** Gameplay still uses the Three scene graph as its world model. Plan in `docs/BABYLON_MIGRATION_AUDIT.md` (reuse 55 / adapter 100 / rewrite 19 files). |
@@ -98,3 +98,4 @@ Nothing here blocks building or testing. Never add the owner's films or music to
     - correct rendering, native static Ape Town, graphics presets, wormhole, save import (`6daf018`, `c7bbcc1`);
     - creator, wardrobe, barbers, boutiques, memory sweep (`a1bc250`).
 - **2026-11-29** (laptop): cross-platform tooling added (`tools/serve.mjs`, `tools/tests/run_tests.mjs`) so the project builds and tests without Windows; this report; agent instructions in `CLAUDE.md`.
+- **2026-11-30** (laptop; the cloud session never produced commits, so development resumed locally): ApeEstate finished: 24 new homes, real photos (76 JPEGs, ~2 MB) + facts index, app + integrations; suite_estate 28/28; screenshots `docs/shots/apeestate/`.

@@ -47,7 +47,7 @@
 
 **Test:** `suite_cm_life` 29/30. The single failure was a test route, since fixed.
 
-### M2: Chiang Mai expansions + Sunday Walking Street (this round)
+### M2: Chiang Mai expansions + Sunday Walking Street
 
 **Sunday Walking Street** is a new festival mode (F menu and festival board):
 - Ratchadamnoen closes to cars from Wat Phra Singh to Tha Phae Gate.
@@ -82,6 +82,54 @@ Screenshots: `docs/shots_overnight/before_walking_street_no_crowd.png` → `afte
 | Tour suite with all of this on | 41/41 |
 | `suite_cm_m2` | 19/19 |
 | `suite_cm_life` | 30/30 |
+
+### M3: festivals in every city (this round)
+
+**New festivals** (`lw_fest_modes.js`):
+- Día de Muertos (Oaxaca)
+- Carnaval de Cádiz
+- Carnaval do Rio
+- San Isidro and Nochevieja (Madrid)
+- Christkindlmarkt (Vienna, switches the city to winter)
+- Hanami (Tokyo)
+
+They join the existing festivals: King's Day, La Mercè, Festa de Gràcia, Fête de la Musique, Feria de Abril, Bon Odori, Koh Tao fire night, and the Apeverse ones. That makes **20 festivals on the calendar**.
+
+**Themed dressing**, overhead or on free ground only:
+- papel picado, marigold arches, petal paths and ofrendas with candles;
+- carnival bunting and streamer poles;
+- samba colours and verbena red-white;
+- feria farolillos;
+- Christmas huts with lights and a decorated tree;
+- cherry trees in bloom, chōchin lanterns and picnic mats;
+- New Year's countdown clock.
+
+Each festival's crowd also gets its own palette.
+
+**F = festival picker** in every city that has festivals: start any festival now, or go back to the normal city (back to the calendar). Vienna also gets summer/winter (Shift+F). Chiang Mai keeps its own F modes.
+
+**Fixed:**
+- Festival jobs (stall shift, photo challenge) were only created for the 4 original festivals. Every festival has them now.
+- Festivals in cities without a named centre now fall back to the main square, then the first named place.
+- Festival crowds now render fully in Babylon (the M2 material fix).
+
+**Test** `suite_fest_m3`, headed on the laptop, Medium: **78/78 + 14/14** (Vienna recheck). Every festival is live with crowd, dressing, 3 stalls with menus and 2 jobs.
+
+| Festival | People | FPS |
+|---|---|---|
+| King's Day | 220 | 47 |
+| Día de Muertos | 220 | 60 |
+| San Isidro | 308 | 36 |
+| Christkindlmarkt | 220 | 34–42 |
+| Hanami | 308 | 49 |
+| Carnaval de Cádiz | 308 | 60 |
+| Carnaval do Rio | 220 | 60 |
+| La Mercè | 220 | 56 |
+| Feria de Abril | 308 | 60 |
+
+Screenshots: `docs/shots_overnight/fest_*.png`.
+
+**Missing:** Medellín (no Medellín world exists yet). Festival parades still use the stationary dancing crowd, except Chiang Mai's.
 
 ## Business accessibility (`LW.bizCoverage()`, the game's own honest measure)
 

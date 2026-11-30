@@ -140,10 +140,11 @@ func start_game(wid: String) -> void:
 	else:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
-func apply_preset(n: String) -> void:
+func apply_preset(n: String, persist = true) -> void:
 	var p: Dictionary = env.apply_preset(n)
 	sim.set_density(p)
-	Game.settings.preset = n; Game.save_settings()
+	if persist and not Game.args.has("bench") and not Game.args.has("shots"):
+		Game.settings.preset = n; Game.save_settings()
 
 func _spawn_vehicles(near: Vector3) -> void:
 	var kinds = ["car", "tuktuk", "van"]

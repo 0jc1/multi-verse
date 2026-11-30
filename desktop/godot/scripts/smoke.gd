@@ -134,6 +134,13 @@ func run(m) -> void:
 	main.life._last_day = Game.S.day - 1
 	main.life.tick()
 	ok("daily payout", Game.S.money > m1, Game.S.money - m1)
+	# traffic keeps moving (road lanes when the world exports map roads)
+	var cp = []
+	for c in main.sim.cars: cp.append(c.global_position)
+	for i in 180: await get_tree().physics_frame
+	var moved_cars = 0
+	for i in main.sim.cars.size(): if main.sim.cars[i].global_position.distance_to(cp[i]) > 2.0: moved_cars += 1
+	ok("AI traffic drives (%s)" % ("road lanes" if w.data.get("mapRoads", []).size() else "A* lanes"), moved_cars >= maxi(1, main.sim.cars.size() / 2), "%d/%d cars moved > 2 m in 3 s" % [moved_cars, main.sim.cars.size()])
 	# events
 	main.sim._start({"kind": "festival", "label": "test festival", "pos": main.sim.stage_pos, "until": 23.0})
 	ok("festival event", main.sim.festival_on)

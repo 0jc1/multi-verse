@@ -135,6 +135,8 @@ func _home_menu(h) -> void:
 func sleep_home() -> void:
 	if Game.S.time > 8.0: Game.S.day += 1
 	Game.S.time = 8.0
+	if not (Game.S.get("stats") is Dictionary): Game.S.stats = {}
+	Game.S.stats.slept_day = Game.S.day
 	Game.write_save(); Game.say("You slept well. Day %d." % Game.S.day)
 	ui.close_panel()
 

@@ -60,6 +60,39 @@ func run(m) -> void:
 		var s0 = main.missions.st().a[started].s
 		main.missions.advance(started)
 		ok("mission start + advance", not main.missions.st().a.has(started) or main.missions.st().a[started].s == s0 + 1, started)
+	# the full Ape Town welcome story through the native ports of the browser checks
+	if main.missions.defs.has("at_welcome"):
+		var M = main.missions
+		M.st().a.erase("at_welcome"); M.st().d.erase("at_welcome")
+		Game.S.money = 50000
+		M.start("at_welcome")
+		var steps_log = []
+		for step_i in 8:
+			var s = M.cur("at_welcome")
+			if s == null: break
+			var kind = M.check_kind(s) if s.k in ["test", "ev"] else s.k
+			steps_log.append(kind)
+			match kind:
+				"talk":
+					main.talk.open(s.npc)
+					await get_tree().process_frame
+					main.talk._mission_stage("at_welcome")
+					if main.ui.panel_open() and main.ui.panel_cb.has(1): main.ui.panel_cb[1].call()
+					if main.ui.panel_open(): main.talk._end()
+				"eat":
+					for t in w.data.interactables:
+						if main.life.price_of(str(t.label)) > 0 and main.life.item_for(str(t.label)) != "":
+							main.life.interact(t); break
+					for id in Game.S.items.keys():
+						main.use_item(id); break
+				"own_home":
+					Game.S.homes.append(w.data.homes[0].id)
+				"home_inside":
+					main.player.teleport(M.where("at_welcome"), 0)
+				"slept":
+					main.life.sleep_home()
+			for k in 3: await get_tree().process_frame
+		ok("story mission 'Welcome to Ape Town' completes natively", M.st().d.has("at_welcome"), " -> ".join(steps_log))
 	var dyn: String = main.missions.make_dynamic()
 	ok("dynamic mission generated", dyn != "" and main.missions.available(dyn), main.missions.defs[dyn].title.en if dyn != "" else "")
 	# driving

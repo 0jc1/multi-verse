@@ -28,6 +28,7 @@ var missions
 var talk
 var life
 var vehicles: Array = []
+var media
 var in_menu = true
 var load_stats = {}
 var time_to_playable = 0
@@ -103,7 +104,7 @@ func start_game(wid: String) -> void:
 	var preset: Dictionary = env.apply_preset(Game.settings.preset)
 	var tv = Time.get_ticks_msec()
 	veg = VegScript.new(); world.add_child(veg); veg.setup(world, preset.veg)
-	var media = preload("res://scripts/media.gd").new(); world.add_child(media); media.setup(world)
+	media = preload("res://scripts/media.gd").new(); world.add_child(media); media.setup(world)
 	load_stats.media = media.stats
 	load_stats.veg_ms = Time.get_ticks_msec() - tv
 	player = PlayerScript.new(); add_child(player); player.setup(world); world.player = player
@@ -221,6 +222,10 @@ func _find_focus() -> void:
 			if t.get("npc") != null: continue
 			var d = Vector2(t.x - p.x, t.z - p.z).length()
 			if d < maxf(float(t.get("r", 2.0)), 1.6) and d < best: best = d; focus = {"kind": "t", "t": t, "label": str(t.label)}
+	if focus == null and media:
+		for f in media.frames:
+			var d = Vector2(f.pos.x - p.x, f.pos.z - p.z).length()
+			if d < 2.2 and d < best: best = d; focus = {"kind": "painting", "f": f, "label": "Study the painting: " + f.title}
 	if focus == null and missions.tracked != "":
 		var s = missions.cur(missions.tracked)
 		var w = missions.where(missions.tracked)
@@ -240,10 +245,14 @@ func _unhandled_input(e: InputEvent) -> void:
 			"veh": player.enter_vehicle(focus.v)
 			"t": life.interact(focus.t)
 			"mis": missions.advance(missions.tracked)
+			"painting":
+				Game.say("🖼 " + focus.f.title + " — it seems to breathe as you look at it.")
+				missions.emit("paintings")
 	elif e.is_action_pressed("vehicle"):
 		if player.driving: player.exit_vehicle()
 		elif focus and focus.kind == "veh": player.enter_vehicle(focus.v)
 	elif e.is_action_pressed("journal"): journal()
+	elif e.is_action_pressed("inventory"): inventory()
 	elif e.is_action_pressed("business"): life.business_menu()
 	elif e.is_action_pressed("radio"): life.radio_toggle()
 	elif e.is_action_pressed("map"): ui.minimap.big = not ui.minimap.big; ui.minimap.size = Vector2(560, 560) if ui.minimap.big else Vector2(220, 220); ui.minimap.position = Vector2(-576, -576) if ui.minimap.big else Vector2(-236, -236)
@@ -266,6 +275,29 @@ func journal() -> void:
 	for id in Game.S.rel: body += "%s ♥%d  " % [id.capitalize(), int(Game.S.rel[id].get("aff", 0))]
 	opts.append(["Close", func(): ui.close_panel()])
 	ui.open_panel("Journal", body, opts)
+
+func inventory() -> void:
+	var opts = []
+	var body = ""
+	for id in Game.S.items:
+		if Game.item_count(id) <= 0: continue
+		var it = Game.shared.get("items", {}).get(id, {})
+		body += "%s %s × %d
+" % [str(it.get("ic", "•")), Game.item_name(id), Game.item_count(id)]
+		if str(it.get("use", "")) in ["eat", "drink", "smoke", "play", "look", "alien", ""] and opts.size() < 8:
+			var iid: String = id
+			opts.append(["Use: " + Game.item_name(id), func(): use_item(iid); inventory()])
+	if body == "": body = "Your bag is empty. Buy food and drinks at counters and stalls (E)."
+	opts.append(["Close", func(): ui.close_panel()])
+	ui.open_panel("Backpack", body, opts)
+
+func use_item(id: String) -> void:
+	if Game.item_count(id) <= 0: return
+	var it = Game.shared.get("items", {}).get(id, {})
+	if not it.get("keep", false): Game.add_item(id, -1)
+	Game.stat_add("consumed")
+	Game.say(Game.t(it.get("say")) if it.get("say") != null else "You use the " + Game.item_name(id) + ".")
+	missions.emit("use")
 
 func offer_dynamic_mission() -> void:
 	var id: String = missions.make_dynamic()

@@ -8,6 +8,7 @@ var world
 var screens: Array = []         # [{mat, textures, i}]
 var t = 0.0
 var stats = {}
+var frames: Array = []        # [{pos, title}] for "study a painting" (E)
 
 func setup(w) -> void:
 	world = w; name = "Media"
@@ -20,6 +21,7 @@ func setup(w) -> void:
 		var tex = _tex(dir.path_join("media").path_join(f.image))
 		if tex == null: continue
 		_quad(f, tex, 0.09, 0.55)
+		frames.append({"pos": Vector3(f.x, f.y, f.z) + Vector3(sin(f.yaw), 0, cos(f.yaw)) * 1.6, "title": str(f.get("title", "Living painting"))})
 		nf += 1
 	for s in m.get("screens", []):
 		var texs = []

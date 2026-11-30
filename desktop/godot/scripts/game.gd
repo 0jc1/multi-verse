@@ -88,7 +88,7 @@ func _setup_input() -> void:
 	_key("fwd", [KEY_W, KEY_UP]); _key("back", [KEY_S, KEY_DOWN]); _key("left", [KEY_A, KEY_LEFT]); _key("right", [KEY_D, KEY_RIGHT])
 	_key("run", [KEY_SHIFT]); _key("jump", [KEY_SPACE]); _key("interact", [KEY_E]); _key("vehicle", [KEY_F])
 	_key("journal", [KEY_J]); _key("business", [KEY_B]); _key("map", [KEY_M]); _key("radio", [KEY_R]); _key("gfx", [KEY_F4])
-	_key("menu", [KEY_ESCAPE]); _key("phone", [KEY_P]); _key("wait", [KEY_Z])
+	_key("menu", [KEY_ESCAPE]); _key("phone", [KEY_P]); _key("wait", [KEY_Z]); _key("inventory", [KEY_I])
 	for i in range(1, 10): _key("opt%d" % i, [KEY_0 + i])
 
 # ---------------------------------------------------------------- settings
@@ -105,7 +105,7 @@ func new_save() -> Dictionary:
 	return {"format": "apeverse-desktop-save/1", "name": "Ape", "money": START_MONEY, "items": {}, "rep": 0, "day": 1, "time": 10.0,
 		"world": "ape_town", "pos": null, "rel": {}, "mis": {"a": {}, "d": {}, "last": {}}, "homes": [], "biz": {}, "ventures": [],
 		"career": {"fans": 0, "gigs": 0, "tracks": 0, "label": ""}, "brand": {}, "look": {"fur": 0x7a4a2a, "shirt": 0x18b5a4, "pants": 0x2c2c48, "hat": 0},
-		"log": [], "browser": {}}
+		"log": [], "browser": {}, "stats": {"consumed": 0, "slept_day": -1}}
 
 func has_save() -> bool:
 	return FileAccess.file_exists(SAVE_PATH)
@@ -166,6 +166,10 @@ func add_item(id: String, n := 1) -> void:
 	S.items[id] = int(S.items.get(id, 0)) + n
 	if S.items[id] <= 0: S.items.erase(id)
 	changed.emit()
+
+func stat_add(k: String, v = 1) -> void:
+	if not (S.get("stats") is Dictionary): S.stats = {}
+	S.stats[k] = S.stats.get(k, 0) + v
 
 func item_count(id: String) -> int:
 	return int(S.items.get(id, 0))

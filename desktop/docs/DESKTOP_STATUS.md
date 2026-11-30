@@ -10,7 +10,7 @@ Branch `apeverse-desktop-godot`, cut from the browser 3.0 branch at `225e192`. E
 | Characters are procedural | Each one is a 17-bone Skeleton3D with one GPU-skinned mesh and blended code poses (idle / walk / run / talk / dance / sit / work). They read as chunky toy apes, not the browser's sculpted `chars_real` apes. | Needs real rigged meshes (Blender, or a CC0 rig + Mixamo-style clips). Bone names are already set up for a drop-in `build()` replacement. Needs the owner's approval for assets. |
 | The browser's custom shaders are not ported | Water, flora wind and the sky dome are not carried over. | Native replacements: a water shader (applied when a material matches the water heuristic; Ape Town's current bake has none), wind-animated vegetation (MultiMesh), a procedural sky with time of day, and rain. The browser flora (palms etc.) is not in the static bake, so the town has native vegetation instead of the browser's trees. |
 | Some signs and boards were black | The GLB bake drops canvas textures. | The pipeline now captures every canvas-textured sign plane (world matrix + image) and the desktop rebuilds it. Boards whose face is welded into a merged mesh can still show their dark backing. |
-| Browser JS mission checks (`test` stages) can't run natively | These stages are JS functions. | A test stage with a position becomes "reach the marker". Without one, it completes on the next interaction, so a few story steps are easier than in the browser. Next: port the most common checks (bought X, ate Y, own home) as named desktop checks. |
+| Browser JS mission checks (`test` stages) are JS functions | Native code can't run them directly. | The common patterns are ported as named native checks: ate/drank, owns a home, inside the home, slept, deliver to a named place, stay with the crowd for 20 s, finish N missions here. So are events: paintings studied, shift, pool, plus talks via `at`. The whole "Welcome to Ape Town" story is tested end to end. Unrecognised checks still complete on the next interaction. |
 | Dialogue `if` / `do` functions are snapshots | Options that depend on JS conditions always show; JS side effects are skipped. | Plain-data effects (go / end / adv / aff / money / give / start) work. The function sources are exported (`ifSrc` / `doSrc`) for porting. |
 | First run compiles shaders | The first launch of a new driver/build took 40–75 s to first frame; warm launches take about 5 s. | Next: ship a pipeline cache warm-up or the Compatibility renderer for Low. |
 | Benchmark noise | Several sessions share this laptop's GPU, and the Iris Xe throttles. Identical runs measured 20–135 FPS on Medium depending on the moment. | The benchmark interleaves browser and desktop over rounds under the GPU lock and reports medians with every round shown. Treat single numbers with care. |
@@ -21,7 +21,7 @@ Branch `apeverse-desktop-godot`, cut from the browser 3.0 branch at `225e192`. E
 
 ## What works (tested)
 
-`--smoke` passes **24/24 headless** on Ape Town, on Chiang Mai, and on the built exe. It checks:
+`--smoke` passes **25/25 headless** (Ape Town; Chiang Mai 24/24 — it has no welcome story) on Ape Town, on Chiang Mai, and on the built exe. It checks:
 - world load, static geometry, colliders and walk grid;
 - 10–12 named NPCs with routines, the crowd, traffic, parked vehicles, vegetation and music;
 - the player walks under physics and NPCs walk A* paths;
@@ -29,7 +29,8 @@ Branch `apeverse-desktop-godot`, cut from the browser 3.0 branch at `225e192`. E
 - starting and advancing a story mission, and generating a dynamic mission;
 - driving under VehicleBody3D physics (59 km/h in 2 s), getting out;
 - buying a business, building a nightclub venture, the daily payout and festival events;
-- save + load, and a browser-save export → import round trip.
+- save + load, and a browser-save export → import round trip;
+- the full "Welcome to Ape Town" story mission played through the native checks.
 
 ### Content pipeline (automated, re-runnable)
 

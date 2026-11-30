@@ -78,12 +78,93 @@ func where(id: String):
 	if s.get("x") != null and s.get("z") != null: return Vector3(s.x, world.ground_y(s.x, s.z), s.z)
 	if s.get("p") is String and world.place_by_id.has(s.p): return world.place_pos(s.p)
 	if s.get("at") is Array: return Vector3(s.at[0], world.ground_y(s.at[0], s.at[1]), s.at[1])
+	var kind = check_kind(s)
+	if kind == "deliver" or kind == "place":
+		var p = _place_in_text(Game.t(s.get("obj")))
+		if p != null: return p
+	if kind == "stay": return st().a[id].get("stay_at")
+	if kind == "home_inside":
+		for h in Game.S.homes:
+			if world.place_by_id.has("home_" + str(h)): return world.place_pos("home_" + str(h))
 	return null
+
+# objective text -> a place of this world whose name it mentions ("Deliver parcel 1/3 to Circular Plaza")
+func _place_in_text(txt: String):
+	var low = txt.to_lower(); var best = null; var bl = 0
+	for p in world.data.get("places", []):
+		var nm = Game.t(p.get("name", "")).to_lower()
+		for part in nm.split("(")[0].split("·"):
+			part = part.strip_edges()
+			if part.length() > 4 and low.find(part) >= 0 and part.length() > bl:
+				best = p; bl = part.length()
+	return Vector3(best.x, world.ground_y(best.x, best.z), best.z) if best else null
+
+# ---------------------------------------------------------------- native ports of the browser JS mission checks
+# A browser "test" stage is a JS function; the export keeps its source. Common patterns are recognised and checked natively.
+func check_kind(s) -> String:
+	var src = str(s.get("testSrc", "")); var ev = str(s.get("ev", "")); var obj = Game.t(s.get("obj")).to_lower()
+	if s.k == "ev":
+		if ev.find("painting") >= 0: return "paintings"
+		if ev.find("shift") >= 0: return "shift"
+		if ev.find("pool") >= 0: return "pool"
+		return "event"
+	if src.find("consSum") >= 0 or src.find("ev('food')") >= 0: return "eat"
+	if src.find("anyHome") >= 0: return "own_home"
+	if src.find("home.inside") >= 0: return "home_inside"
+	if src.find("homeSpawn") >= 0: return "slept"
+	if src.find("doneIn") >= 0: return "done_n"
+	if src.find("mv.play") >= 0: return "stay"
+	if src.find("Math.hypot(AV.P.x") >= 0: return "deliver"
+	if obj.find(" to ") >= 0: return "place"
+	return "unknown"
+
+func _done_in_world() -> int:
+	var n = 0
+	for id in st().d:
+		if defs.has(id): n += 1
+	return n
+
+func _native_check(id: String, s, a, delta: float) -> bool:
+	var ppos: Vector3 = main.player.global_position
+	match check_kind(s):
+		"eat": return int(Game.S.get("stats", {}).get("consumed", 0)) > int(a.base.get("consumed", 0))
+		"own_home": return Game.S.homes.size() > 0
+		"home_inside":
+			var p = where(id)
+			return p != null and ppos.distance_to(p) < 6.0
+		"slept": return int(Game.S.get("stats", {}).get("slept_day", -1)) > int(a.base.get("day", 0))
+		"done_n":
+			var rx = RegEx.new(); rx.compile(">=\\s*(\\d+)"); var mm = rx.search(str(s.get("testSrc", "")))
+			return _done_in_world() >= (int(mm.get_string(1)) if mm else 6)
+		"stay":
+			if a.get("stay_at") == null: a.stay_at = ppos
+			if ppos.distance_to(a.stay_at) < 7.0: a.n = float(a.get("n", 0)) + delta
+			return float(a.get("n", 0)) >= 20.0
+		"deliver", "place":
+			var p = where(id)
+			return p != null and ppos.distance_to(p) < 6.0
+		"unknown":
+			var p = where(id)
+			return p != null and ppos.distance_to(p) < 3.5
+	return false
+
+# game events (shop purchases, paintings studied, shifts, pool, talks) advance matching "ev" stages
+func emit(ev_kind: String) -> void:
+	for id in st().a.keys():
+		var s = cur(id)
+		if s == null or s.k != "ev": continue
+		var k = check_kind(s)
+		if k == ev_kind or (k == "event" and ev_kind == "interact" and where(id) == null):
+			var a = st().a[id]; a.n = int(a.get("n", 0)) + 1
+			var need = int(s.get("n", 1) if s.get("n") else (3 if k == "paintings" else 1))
+			if a.n >= need: advance(id)
+			else: Game.say("%s: %d/%d" % [objective(id), a.n, need])
 
 func _enter_stage(id: String) -> void:
 	var a = st().a[id]; var s = cur(id)
 	if s == null: return
-	a.base = {"have": Game.item_count(str(s.get("item", ""))) if s.get("item") else 0}
+	a.base = {"have": Game.item_count(str(s.get("item", ""))) if s.get("item") else 0, "consumed": int(Game.S.get("stats", {}).get("consumed", 0)), "day": int(Game.S.day)}
+	a.erase("stay_at")
 
 func advance(id: String) -> void:
 	var a = st().a.get(id); var d = defs.get(id)
@@ -119,8 +200,7 @@ func tick(_delta: float) -> void:
 				var p = where(id)
 				if p == null or ppos.distance_to(p) < maxf(3.0, float(s.get("r", 3.0) if s.get("r") else 3.0)): advance(id)
 			"test":
-				var p = where(id)
-				if p != null and ppos.distance_to(p) < 3.5: advance(id)
+				if _native_check(id, s, m.a[id], _delta): advance(id)
 			"have":
 				if Game.item_count(str(s.get("item", ""))) >= int(s.get("n", 1) if s.get("n") else 1): advance(id)
 			"use":
@@ -141,10 +221,15 @@ func on_talk(npc: String) -> Array:
 		elif s.k == "ev" and s.get("at", "") == npc: out.append(id)
 	return out
 
-func on_interact(_label: String) -> void:
+func on_interact(label: String) -> void:
+	var l = label.to_lower()
+	if l.find("shift") >= 0: emit("shift")
+	if l.find("pool") >= 0 or l.find("billiard") >= 0: emit("pool")
+	emit("interact")
 	for id in st().a.keys():
 		var s = cur(id)
-		if s and s.k in ["test", "ev"] and where(id) == null: advance(id); return
+		if s and s.k == "test" and check_kind(s) == "unknown" and where(id) == null:
+			advance(id); return
 
 # ---------------------------------------------------------------- dynamic missions (generated: errands between NPCs)
 func make_dynamic() -> String:

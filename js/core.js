@@ -228,7 +228,7 @@ AV.interact = function () { if (near && !AV.blocking()) near.fn() };
 AV.nearTarget = () => near;
 function findNear() {
   near = null; const W = AV.W; if (!W || AV.blocking()) return; let bd = 1e9;
-  for (const t of W.T) { if (t.show && !t.show()) continue; const d = Math.hypot(t.x - P.x, t.z - P.z); if (d < t.r && d < bd && (t.y == null || Math.abs(t.y - P.y) < 4)) { bd = d; near = t } }
+  for (const t of W.T) { if (t.show && !t.show()) continue; const d = Math.hypot(t.x - P.x, t.z - P.z); if (d < t.r && (t.y == null || Math.abs(t.y - P.y) < 4)) { const fc = d > .05 ? (-(t.x - P.x) * Math.sin(P.yaw) - (t.z - P.z) * Math.cos(P.yaw)) / d : 1, sc = d + (1 - fc) * 1.1; if (sc < bd) { bd = sc; near = t } }   /* 3.1: what you face wins over what is merely nearest */ }
   const pr = $('prompt');
   if (near) { pr.style.display = 'block'; pr.textContent = (AV.device === 'phone' ? '▶ ' : 'E — ') + (typeof near.label === 'function' ? near.label() : near.label) } else pr.style.display = 'none';
 }
@@ -369,7 +369,7 @@ function update(dt) {
   }
   const bob = !S.set.reduce && Math.hypot(P.vx, P.vz) > 1 && P.on ? Math.sin(t * 9) * .04 : 0;
   cam.position.set(P.x, P.y + 1.7 + bob, P.z); cam.rotation.set(P.pitch, P.yaw, 0);
-  S.time += dt * 2; if (S.time >= 1440) { S.time -= 1440; S.day++ } hudT -= dt; if (hudT <= 0) { hudT = 2; AV.hud() }
+  S.time += dt * (S.clock || 2); if (S.time >= 1440) { S.time -= 1440; S.day++ } hudT -= dt; if (hudT <= 0) { hudT = 2; AV.hud() }
   skyAt(S.time, dt);
   for (const f of W.upd) f(dt, t); if (W.update) W.update(dt, t); for (const f of AV.frameFns) f(dt, t);
   findNear(); if ((sav += dt) > 20) { sav = 0; AV.save() }

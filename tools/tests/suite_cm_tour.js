@@ -1,0 +1,61 @@
+/* APEVERSE 3.1 - the owner's Chiang Mai walk, played like a person (run it -Headed: a real, visible Chrome on the laptop).
+   No teleporting: the player walks by holding W and steering (yaw), the way the mouse would; dialogue is clicked in the real UI.
+     1. "Chiang Mai tour" button -> demo save, Giant Hostel door, Big Blues straight across (screenshot), FPS at the hostel (Medium)
+     2. walk in, talk to Nuni, take "Soundcheck at Big Blues" (asking for directions first); the save holds the mission half-way
+     3. walk the route to Tha Phae Gate (crossings on the way), find Steve, he walks back WITH you to Big Blues, soundcheck, tell Nuni
+     4. the full tour: hostel -> Tha Phae Gate -> Chang Khlan Rd -> Night Bazaar, standing on the ring-road zebra to watch the traffic
+     5. travel to Ape Town and back: no black / white screen, the mission is remembered
+   run_tests.ps1 -Suite tools/tests/suite_cm_tour.js -Gpu -Headed -W 1536 -H 864 -Port 8105 -StepTimeout 900 */
+window.APE_T = (() => {
+  const steps = [], step = (name, fn, o) => steps.push(Object.assign({ name, fn }, o || {}));
+  const sleep = ms => new Promise(r => setTimeout(r, ms)), $ = id => document.getElementById(id);
+  const until = async (cond, max) => { const t0 = Date.now(); while (Date.now() - t0 < (max || 8000)) { try { if (cond()) return true } catch (e) { } await sleep(150) } return false };
+  const settled = () => AV.W && $('fade').style.opacity === '0';
+  const errs = () => (window.__APE_ERRS || []).filter(e => !/api\/mp\//.test(e));
+  const key = (code, down) => dispatchEvent(new KeyboardEvent(down ? 'keydown' : 'keyup', { code, key: code, bubbles: true }));
+  const pressE = async () => { key('KeyE', true); await sleep(60); key('KeyE', false); await sleep(400) };
+  const btn = txt => [...document.querySelectorAll('button')].find(b => b.offsetParent && b.textContent.indexOf(txt) >= 0);
+  const clickText = async (txt, max) => { const ok = await until(() => btn(txt), max || 4000); const b = btn(txt); if (b) b.click(); await sleep(450); return !!(ok && b) };
+  const fps = async n => { const f = []; for (let i = 0; i < (n || 6); i++) { await sleep(1000); f.push(Math.round(AV.fps || 0)) } f.sort((a, b) => a - b); return f[Math.floor(f.length / 2)] };
+  const pixels = () => { const cv = AV.bab && AV.bab.on ? $('bcv') : AV.R.domElement, c = document.createElement('canvas'); c.width = 64; c.height = 36; const g = c.getContext('2d'); g.drawImage(cv, 0, 0, 64, 36); const d = g.getImageData(0, 0, 64, 36).data; let s = 0, s2 = 0, w = 0; const n = d.length / 4;
+    for (let i = 0; i < d.length; i += 4) { const v = (d[i] + d[i + 1] + d[i + 2]) / 3; s += v; s2 += v * v; if (v > 245) w++ } const m = s / n; return { mean: +m.toFixed(1), sd: +Math.sqrt(Math.max(0, s2 / n - m * m)).toFixed(1), white: +(w / n).toFixed(2) } };
+  const okFrame = p => p.sd > 8 && p.mean > 8 && p.white < .6;
+  /* walk: hold W, aim at each waypoint (no position writes); returns time + where it got stuck, if it did */
+  async function walk(pts, o) { o = o || {}; const P = AV.P, t0 = Date.now(); let i = 0, last = [P.x, P.z], lastT = Date.now(), dist = 0; key('KeyW', true);
+    try { while (i < pts.length) { const [tx, tz] = pts[i], d = Math.hypot(tx - P.x, tz - P.z); if (d < (o.reach || 1.1)) { i++; continue } P.yaw = Math.atan2(-(tx - P.x), -(tz - P.z)); P.pitch = .02; if (o.tick) await o.tick(i);
+        await sleep(90); const mv = Math.hypot(P.x - last[0], P.z - last[1]); if (mv > .05) { dist += mv; last = [P.x, P.z]; lastT = Date.now() } if (Date.now() - lastT > (o.stuck || 7000)) return { ok: false, stuckAt: [+P.x.toFixed(1), +P.z.toFixed(1)], wp: i, t: (Date.now() - t0) / 1000 }
+        if (Date.now() - t0 > (o.max || 240000)) return { ok: false, timeout: true, wp: i } } return { ok: true, t: +((Date.now() - t0) / 1000).toFixed(1), m: Math.round(dist) } } finally { key('KeyW', false) } }
+  /* the route (sidewalks, the zebra crossings, through the gate) */
+  const TO_GATE = [[15.5, 47.2], [19, 46.9], [33.4, 46.9], [35.4, 48.6], [88.6, 48.6], [89.6, 40], [89.6, 9], [90.6, 6.8], [97.6, 6.8], [99.4, 3.4], [113.6, 3.2], [118.6, 3]];
+  const GATE_TO_BAZAAR = [[123.8, 3], [131, 4], [140, 6.4], [147.6, 8], [149.4, 8.6], [156.8, 8.6], [157.8, 12], [157.8, 30], [159.4, 36]];
+  const R = {};
+  step('tour button: demo save, hostel door, Big Blues across the street', async c => { c('page loaded', await until(() => window.AV && AV.cmTour && $('bTour'), 120000)); $('bTour').click();
+    c('Chiang Mai on the demo save', await until(() => AV.W && AV.W.id === 'chiang_mai' && AV.running && settled() && AV.saveKey === 'apeverse_demo_cm', 120000), AV.saveKey); await until(() => AV.bab && AV.bab.on, 30000);
+    c('facing Big Blues from the hostel door', await until(() => Math.abs(AV.P.z - 47.4) < .3 && Math.abs(AV.P.yaw) < .05, 15000)); c('tour card', !!$('cmTourCard')); await sleep(9000);
+    R.fpsHostel = await fps(6); const px = pixels(); c('frame rendered (not black / white)', okFrame(px), JSON.stringify(px)); c('FPS at the hostel door, Medium (cloud-free: this laptop, headed Chrome)', R.fpsHostel > 0, R.fpsHostel + ' FPS') }, { shot: 'cm_1_hostel_door_big_blues' });
+  step('talk to Nuni: the soundcheck mission (ask directions, accept)', async c => { const n = AV.cm.crew.nuni.g.position; const r = await walk([[15.5, 49.8], [15.5, 55], [n.x - 4, n.z + 1.5], [n.x, n.z + 1.5]], { reach: 1 }); AV.P.yaw = 0; c('walked in to Nuni', r.ok, JSON.stringify(r)); await pressE();
+    c('mission offered by Nuni', await clickText('Soundcheck at Big Blues', 5000)); c('accepted', await clickText("Sure, I'll find him", 5000)); await sleep(500); await until(() => btn('Which way exactly'), 3000); if (!btn('Which way exactly')) { await pressE(); await sleep(300); const chip = btn('◆'); if (chip) chip.click(); await sleep(400) }
+    c('asked for directions', await clickText('Which way exactly', 6000)); c('took it on', await clickText("Got it", 5000)); c('stage: find Steve', await until(() => AV.cmSoundcheck.stage() === 1, 5000), AV.cmSoundcheck.stage());
+    AV.save(); const s = JSON.parse(localStorage.getItem('apeverse_demo_cm') || '{}'); c('the save holds the mission half-way', s.mis && s.mis.a && s.mis.a.cm_soundcheck && s.mis.a.cm_soundcheck.s === 1, JSON.stringify(s.mis && s.mis.a && s.mis.a.cm_soundcheck)) }, { shot: 'cm_2_nuni' });
+  step('walk to Tha Phae Gate (no teleport), find Steve', async c => { const r = await walk([[15.5, 55], [15.5, 49.6]].concat(TO_GATE).concat([[124, 6.5], [133.6, 9], [133.6, 13.4]]), { reach: 1.2 }); R.walkGate = r; c('walked hostel -> Tha Phae Gate', r.ok, JSON.stringify(r));
+    const s = AV.cm.crew.steve.g.position; c('Steve is by the gate', Math.hypot(s.x - 131.6, s.z - 12.6) < 4, [s.x, s.z].map(v => v.toFixed(1)).join(',')); AV.P.yaw = Math.atan2(-(s.x - AV.P.x), -(s.z - AV.P.z)); await sleep(800); await pressE();
+    if (!btn("Let's go")) { const chip = btn('◆'); if (chip) chip.click(); await sleep(400) } c('Steve: "walk with me?"', await clickText("Let's go", 6000)); c('stage: walk back with Steve', await until(() => AV.cmSoundcheck.stage() === 2, 5000)) }, { shot: 'cm_3_steve_at_gate' });
+  step('Steve walks back with you to Big Blues; the band starts', async c => { const back = [[133.6, 9], [124, 6.5], [118.6, 3], [113.6, 3.2], [99.4, 3.4], [97.6, 6.8], [90.6, 6.8], [89.6, 9], [89.6, 40], [88.6, 48.6], [35.4, 48.6], [20, 46.6], [17, 44.2]]; let maxGap = 0, n = 0, sum = 0;
+    const r = await walk(back, { reach: 1.3, tick: async () => { const s = AV.cm.crew.steve.g.position, g = Math.hypot(s.x - AV.P.x, s.z - AV.P.z); maxGap = Math.max(maxGap, g); sum += g; n++; if (g > 9) { key('KeyW', false); await until(() => Math.hypot(AV.cm.crew.steve.g.position.x - AV.P.x, AV.cm.crew.steve.g.position.z - AV.P.z) < 4, 8000); key('KeyW', true) } } });
+    c('walked back to Big Blues', r.ok, JSON.stringify(r)); c('Steve stayed with you (average distance)', n && sum / n < 6, 'avg ' + (sum / n).toFixed(1) + ' m, max ' + maxGap.toFixed(1) + ' m');
+    c('soundcheck started', await until(() => AV.cmSoundcheck.stage() === 3 && AV.cm.soundcheckLive, 20000), AV.cmSoundcheck.stage()); c('stage lights on', AV.cm.stageRig.beams.some(b => b.visible)); AV.P.yaw = 0; await sleep(3500) }, { shot: 'cm_4_soundcheck' });
+  step('tell Nuni: done once, remembered', async c => { await until(() => AV.cmSoundcheck.stage() === 4, 25000); const n = AV.cm.crew.nuni.g.position; const r = await walk([[17, 46.8], [15.5, 49.6], [15.5, 55], [n.x, n.z + 1.5]], { reach: 1 }); AV.P.yaw = Math.atan2(-(n.x - AV.P.x), -(n.z - AV.P.z)); c('walked to Nuni', r.ok, JSON.stringify(r)); await pressE();
+    if (!btn('He found a busker')) { const chip = btn('◆'); if (chip) chip.click(); await sleep(400) } c('told Nuni', await clickText('He found a busker', 6000)); c('mission complete', await until(() => AV.cmSoundcheck.stage() === -1 && AV.mis.st().d.cm_soundcheck >= 1, 6000));
+    c('only once (no longer offered)', !AV.mis.offersFor('nuni').some(m => m.id === 'cm_soundcheck')); c('Nuni remembers', !!AV.LW.rel('nuni').f.soundcheck); AV.closeChat && AV.closeChat(); AV.closeTop && AV.closeTop() });
+  step('the full walk: hostel -> Tha Phae Gate -> Chang Khlan -> Night Bazaar, watching the ring-road crossing', async c => { const r1 = await walk([[15.5, 55], [15.5, 49.6]].concat(TO_GATE), { reach: 1.2 }); c('hostel -> gate', r1.ok, JSON.stringify(r1));
+    const T = AV.cm.traffic, s0 = T.map(t => t.stats.crossStops).reduce((a, b) => a + b, 0); const rz = await walk([[119.2, 3]], { reach: .5 }); c('standing on the ring-road zebra', rz.ok, JSON.stringify(rz));   /* stand on the zebra and wait there */
+    const near = () => T[0].cars.filter(v => v.active && Math.hypot(v.x - 119, v.z - 3) < 12); let stopped = 0, overlap = 0; for (let k = 0; k < 50; k++) { await sleep(500); for (const v of near()) { if (v.v < .3) stopped++; if (v.gap != null && v.gap < 0) overlap++ } }
+    const s1 = T.map(t => t.stats.crossStops).reduce((a, b) => a + b, 0); R.cross = { stopEvents: s1 - s0, stoppedSamples: stopped, overlaps: overlap, slowEvents: T.map(t => t.stats.crossSlow).reduce((a, b) => a + b, 0) };
+    c('vehicles stop for you on the zebra', s1 > s0 || stopped > 0, JSON.stringify(R.cross)); c('no vehicles overlapping in the queue', overlap === 0, overlap) }, { shot: 'cm_5_ring_road_crossing' });
+  step('to the Night Bazaar', async c => { const r = await walk(GATE_TO_BAZAAR, { reach: 1.2 }); R.walkBazaar = r; c('walked to the Night Bazaar', r.ok, JSON.stringify(r)); AV.P.yaw = Math.atan2(-(180 - AV.P.x), -(40 - AV.P.z)); await sleep(2500); const px = pixels(); c('frame rendered at the bazaar', okFrame(px), JSON.stringify(px)) }, { shot: 'cm_6_night_bazaar' });
+  step('Chang Khlan / Loi Kroh view', async c => { const r = await walk([[157.8, 46.8], [149.6, 48.4]], { reach: 1.2 }); c('walked to the Loi Kroh corner', r.ok, JSON.stringify(r)); AV.P.yaw = Math.atan2(-(124 - AV.P.x), -(50 - AV.P.z)); await sleep(2500) }, { shot: 'cm_7_loi_kroh' });
+  step('travel to Ape Town and back', async c => { AV.travel('ape_town'); c('Ape Town', await until(() => AV.W && AV.W.id === 'ape_town' && settled(), 240000)); await sleep(4000); let px = pixels(); c('Ape Town rendered', okFrame(px), JSON.stringify(px));
+    AV.travel('chiang_mai'); c('back in Chiang Mai', await until(() => AV.W && AV.W.id === 'chiang_mai' && settled(), 240000)); await sleep(5000); px = pixels(); c('Chiang Mai rendered after the trip', okFrame(px), JSON.stringify(px)); c('mission still done', AV.mis.st().d.cm_soundcheck >= 1);
+    c('summary', true, JSON.stringify(R)); c('no JS errors', !errs().length, errs().slice(-3).join(' | ')); try { localStorage.removeItem('apeverse_demo_cm'); localStorage.removeItem('apeverse_demo_cm_bak'); localStorage.removeItem('apeverse_demo_cm_prev') } catch (e) { } }, { shot: 'cm_8_back' });
+  return { names() { return steps.map(s => s.name) }, async exec(i) { const s = steps[i], checks = [], c = (n, pass, d) => checks.push({ n: s.name + ': ' + n, pass: !!pass, d: d == null ? '' : String(d) }); try { await s.fn(c) } catch (e) { checks.push({ n: s.name + ': exception', pass: false, d: String(e && e.stack || e).slice(0, 400) }) } return { checks, shot: s.shot || null } } };
+})();

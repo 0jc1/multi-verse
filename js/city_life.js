@@ -192,16 +192,20 @@ CY.traffic = function (ctx, loops, spec, opt) {
     for (let i = 0; i < n; i++) { const li = (si + i) % L.length; if (tint) im.setColorAt(i, _c.setHex(pick(sp.cols)).convertSRGBToLinear()); else if (anyTint) im.setColorAt(i, _c.setHex(0xffffff)); cars.push({ im, i, li, s: (i / n + si * .13) * L[li].len, v: sp.speed * (.85 + Math.random() * .3), vmax: sp.speed * (.9 + Math.random() * .2), honkT: 0, type: sp.type, wake: i / n, two: !!TWO[sp.type], len: VLEN[sp.type] || 4 }) }
     if (im.instanceColor) im.instanceColor.needsUpdate = true });
   const at = (lp, s, kerb) => { s = ((s % lp.len) + lp.len) % lp.len; let i = 1; while (lp.cum[i] < s) i++; const a = lp.p[i - 1], b = lp.p[i % lp.p.length], f = (s - lp.cum[i - 1]) / (lp.cum[i] - lp.cum[i - 1]), dx = b[0] - a[0], dz = b[1] - a[1], l = Math.hypot(dx, dz), off = lp.off + (kerb ? Math.sign(lp.off || 1) * lp.kerb : 0); return [a[0] + dx * f - dz / l * off, a[1] + dz * f + dx / l * off, Math.atan2(dx, dz)] };
-  const api = { cars, density: () => { const h = hourNow(); return h < 5 ? .25 : h < 7 ? .6 : h < 22 ? 1 : .55 }, stopAt: null };
+  const api = { cars, density: () => { const h = hourNow(); return h < 5 ? .25 : h < 7 ? .6 : h < 22 ? 1 : .55 }, stopAt: null, stats: { crossStops: 0, crossSlow: 0 } };
+  /* 3.1 (reusable by any city): opt.crossings = [{ x, z, r }] zebra crossings: vehicles ease down to walking pace approaching one and stop at
+     its edge while you (or anyone in opt.walkers() = [{ x, z }]) are on it; the bumper gap below keeps the queue from piling up */
   ctx.upd.push((dt, t) => {
     const P = AV.P, dens = opt.density ? opt.density() : api.density();
     for (const c of cars) c.active = c.wake < dens;
     for (const c of cars) {
       if (!c.im.visible) continue;   /* 2.0: replaced by traffic.js in this world (hidden, silent) */
       const lp = L[c.li]; if (!c.active) { c.im.setMatrixAt(c.i, ZERO); continue }
-      const p = at(lp, c.s, c.two), ahead = at(lp, c.s + 3.2, c.two), dP = Math.hypot(ahead[0] - P.x, ahead[1] - P.z), stop = dP < 2.4 || (api.stopAt && api.stopAt(p[0], p[1]));
+      const p = at(lp, c.s, c.two), ahead = at(lp, c.s + 3.2, c.two), dP = Math.hypot(ahead[0] - P.x, ahead[1] - P.z); let stop = dP < 2.4 || (api.stopAt && api.stopAt(p[0], p[1])), slow = 1e9; c.atCross = null;
+      if (opt.crossings) for (const cr of opt.crossings) { const dA = Math.hypot(ahead[0] - cr.x, ahead[1] - cr.z), dIn = Math.hypot(p[0] - cr.x, p[1] - cr.z); if (dA > cr.r + 5 || dIn < cr.r * .6) continue; slow = Math.min(slow, 2.4); c.atCross = cr; if (dA > cr.r + 2.6) continue;
+        let occ = Math.hypot(P.x - cr.x, P.z - cr.z) < cr.r + .8; if (!occ && opt.walkers) for (const w of opt.walkers()) if (Math.hypot(w.x - cr.x, w.z - cr.z) < cr.r + .6) { occ = true; break } if (occ) { if (!stop && c.v > .3) api.stats.crossStops++; stop = true } }
       let gap = 1e9; for (const o of cars) { if (o === c || !o.active || o.li !== c.li || (!lp.mixed && o.two !== c.two)) continue; const d = (((o.s - c.s) % lp.len) + lp.len) % lp.len - (o.len + c.len) / 2; if (d < gap) gap = d }   // bumper-to-bumper distance to the vehicle ahead
-      const want = stop ? 0 : Math.min(c.vmax, gap < 1.8 ? 0 : gap < 9 ? c.vmax * (gap - 1.8) / 7.2 : c.vmax);
+      const want = stop ? 0 : Math.min(c.vmax, slow, gap < 1.8 ? 0 : gap < 9 ? c.vmax * (gap - 1.8) / 7.2 : c.vmax); if (slow < c.vmax && c.v > slow + .5) api.stats.crossSlow++; c.gap = gap;
       c.v += (want - c.v) * Math.min(1, dt * (want < c.v ? 4 : 1.2)); c.s += c.v * dt;
       if (dP < 2.4 && t > c.honkT && AV.audio) { c.honkT = t + 3; AV.audio.blip(c.type === 'scooter' ? 660 : 420, .18, 'square', .06); setTimeout(() => AV.audio.blip(c.type === 'scooter' ? 660 : 420, .14, 'square', .05), 200) }
       const gy = opt.H ? opt.H(p[0], p[1]) : 0; _q.setFromAxisAngle(_v.set(0, 1, 0), p[2]); _m.compose(_v.set(p[0], gy + ((c.type === 'scooter' || c.type === 'bicycle') ? Math.sin(t * 9 + c.i) * .01 : 0), p[1]), _q, _s); c.im.setMatrixAt(c.i, _m); c.x = p[0]; c.z = p[1]; c.yaw = p[2];

@@ -50,7 +50,7 @@ function apply() { if (!GX.ready) return; const P = PRESETS[GX.preset], cam = sc
     if (P.csm && B.CascadedShadowGenerator) { sg = new B.CascadedShadowGenerator(P.shadows, sun); sg.numCascades = P.csm; sg.lambda = .8; sg.shadowMaxZ = P.dist; sg.stabilizeCascades = true; sg.filteringQuality = B.ShadowGenerator.QUALITY_MEDIUM; sg.autoCalcDepthBounds = false }
     else { sg = new B.ShadowGenerator(P.shadows, sun); sg.usePercentageCloserFiltering = true; sg.filteringQuality = B.ShadowGenerator.QUALITY_LOW; sun.autoUpdateExtends = false; sun.shadowFrustumSize = P.dist * 2; sun.shadowMinZ = 1; sun.shadowMaxZ = 260 }
     sg.bias = .0015; sg.normalBias = .02; sg.darkness = .25; const sm = sg.getShadowMap(); sm.renderListPredicate = near; if (!P.csm) sm.refreshRate = P.shadowEvery || 1 }
-  if (P.glow) { glow = new B.GlowLayer('glow', scene, { mainTextureRatio: P.glowRatio, blurKernelSize: 32 }); glow.intensity = .65; if (P.glowOnly) { GX._glowSel = 0; refreshGlow() } else if (sky) glow.addExcludedMesh(sky) }
+  if (P.glow) { glow = new B.GlowLayer('glow', scene, { mainTextureRatio: P.glowRatio, blurKernelSize: 32 }); glow.intensity = .55; if (P.glowOnly) { GX._glowSel = 0; refreshGlow() } else if (sky) glow.addExcludedMesh(sky) }
   for (let i = 0; i < P.lights; i++) { const l = new B.PointLight('pl' + i, B.Vector3.Zero(), scene); l.falloffType = B.Light.FALLOFF_STANDARD; l.setEnabled(false); pls.push(l) }
   BB.maxLights = 2 + P.lights; for (const m of scene.materials) if (m.maxSimultaneousLights != null) { if (m.isFrozen) m.unfreeze(); m.maxSimultaneousLights = 2 + P.lights; m.markAsDirty(B.Material.AllDirtyFlag); if (BB._frz && m.freeze.length === 0 && m.name.indexOf('water') !== 0) BB._frz.add(m) }   /* recompile with shadows / lights, refrozen a little later */
   if (P.bloom) { pipe = new B.DefaultRenderingPipeline('gfxPipe', true, scene, [cam]); pipe.fxaaEnabled = true; pipe.bloomEnabled = true; pipe.bloomThreshold = .85; pipe.bloomWeight = .3; pipe.bloomKernel = 48; pipe.bloomScale = .5; pipe.imageProcessingEnabled = false }
@@ -58,7 +58,11 @@ function apply() { if (!GX.ready) return; const P = PRESETS[GX.preset], cam = sc
   GX.stats = { auto: GX.auto, preset: GX.preset, sky: !!(sky && P.sky), ibl: !!probe, shadows: sg ? (P.csm ? 'csm' + P.csm + '@' + P.shadows : 'pcf@' + P.shadows) : 'off', glow: !!glow, lights: pls.length, bloom: !!pipe, ssao: !!ssao, water: waters.length } }
 
 /* glow renders ONLY the clearly emissive meshes (neon, lamps, screens) instead of re-drawing the whole city */
-function refreshGlow() { if (!glow) return; const keep = new Set(); for (const m of scene.meshes) { const mt = m.material; if (!mt || !m.isEnabled()) continue; const e = mt.emissiveColor; if ((e && e.r + e.g + e.b > .6) || mt.emissiveTexture) keep.add(m) }
+function refreshGlow() { if (!glow) return; const keep = new Set(); for (const m of scene.meshes) { const mt = m.material; if (!mt || !m.isEnabled()) continue; if ((mt.alpha != null && mt.alpha < .95) || m.billboardMode || mt.useAlphaFromDiffuseTexture || mt.useAlphaFromAlbedoTexture) continue;   /* 3.1: haze planes, smoke, name tags must not bloom into a white fog */
+    const e = mt.emissiveColor; if (!((e && e.r + e.g + e.b > .6) || mt.emissiveTexture)) continue;
+    const bs = m.getBoundingInfo().boundingSphere.radiusWorld; if (bs > 4.5) continue;   /* big lit surfaces (ceiling panels, shopfronts) are not neon */
+    if (e && !mt.emissiveTexture && Math.max(e.r, e.g, e.b) - Math.min(e.r, e.g, e.b) < .12) continue;   /* white / grey light panels: no bloom, only coloured neon glows */
+    keep.add(m) }
   const cur = glow._includedOnlyMeshes || []; for (const id of cur.slice()) { const m = scene.getMeshByUniqueId(id); if (m && !keep.has(m)) glow.removeIncludedOnlyMesh(m) } for (const m of keep) glow.addIncludedOnlyMesh(m); GX.stats.glowMeshes = keep.size }
 GX.set = (p, keepAuto) => { if (p === 'auto') { GX.auto = true; try { localStorage.removeItem('apeverse_bab_gfx') } catch (e) { } p = 'medium' } else if (!keepAuto) { GX.auto = false; try { localStorage.setItem('apeverse_bab_gfx', p) } catch (e) { } } if (!PRESETS[p]) return; GX.preset = p; apply() };
 /* Auto: watch Babylon's own frame rate (measured by the watchdog every 2 s) */

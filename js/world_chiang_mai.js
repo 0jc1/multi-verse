@@ -679,7 +679,22 @@ AV.registerWorld({
     /* V1.1: half of the splashers crowd the festival streets around Giant Hostel (the water fight is where you are), the rest roam the city */
     const nearHostel = nodes.filter(n => Math.hypot(n[0] - 15, n[1] - 45) < 45);
     if (md === 'songkran') for (let i = 0; i < [24, 40, 60][q]; i++) { const pool = i % 2 === 0 && nearHostel.length ? nearHostel : nodes, n0 = pool[rng() * pool.length | 0]; splashers.push(crowd.add({ v: 'splasher', x: n0[0], z: n0[1], nav: NAV, idleProb: .35, cols: { skin: [0xf0c8a8, 0xd8a47a, 0xc8946a, 0xb07a50][i % 4], hair: [0x14100c, 0x4a2c18, 0xd8b860][i % 3], shirt: [0xff8ad8, 0x4ac8ff, 0xffd84a, 0x7aff8a, 0xff8a3a][i % 5], pants: [0x3a6ad8, 0x2a2a2a, 0xc8b088][i % 3] } })) }
+    /* 3.1 (owner: "a lot more people, like a real city, especially at festivals"): LITE people (low-poly stand-ins far away, a rigged
+       body only when you get close; city_life.js) - daytime walkers everywhere, evening crowds at the Night Bazaar, Loi Kroh and in front
+       of Big Blues' stage, and much bigger Songkran / lantern crowds.  Who is out depends on the hour. */
+    const lr = AV.rng(31031 + (md === 'songkran' ? 7 : md === 'lantern' ? 13 : 0)), LITE = { walkers: [], night: [], blues: [], fest: [] }, VS = ['man', 'woman', 'tourist', 'woman', 'man', 'tourist'];
+    const FCOL = i => ({ skin: [0xf0c8a8, 0xd8a47a, 0xc8946a, 0xb07a50, 0x8a5a3a][i % 5], hair: [0x14100c, 0x2a1a10, 0x4a2c18, 0xd8b860, 0x14100c][i % 5], shirt: [0xff8ad8, 0x4ac8ff, 0xffd84a, 0x7aff8a, 0xff6a3a, 0xf0ece4, 0xb07aff][i % 7], pants: [0x2c3a5a, 0x2a2a2c, 0xc8b088, 0x3a5a8a][i % 4] });
+    for (let i = 0; i < [24, 50, 80][q]; i++) { const n0 = nodes[lr() * nodes.length | 0]; LITE.walkers.push(crowd.add({ lite: true, rng: lr, v: VS[i % 6], x: n0[0], z: n0[1], nav: NAV, idleProb: .22 })) }
+    for (let i = 0; i < [10, 20, 30][q]; i++) { const x = BAZAAR.x0 + 4 + lr() * (BAZAAR.x1 - BAZAAR.x0 - 8), z = BAZAAR.z0 + 4 + lr() * (BAZAAR.z1 - BAZAAR.z0 - 8); LITE.night.push(crowd.add({ lite: true, rng: lr, v: VS[i % 6], x, z, yaw: lr() * TAU, route: [[x, z, 4 + lr() * 8, 'idle'], [Math.min(BAZAAR.x1 - 3, x + 6 + lr() * 10), z + (lr() - .5) * 6, 5, 'idle']], speed: .7 })) }
+    for (let i = 0; i < [6, 12, 18][q]; i++) { const north = i % 2 === 0, x = 126 + lr() * 21, z = north ? 46.2 - lr() * .8 : 53.8 + lr() * .8; LITE.night.push(crowd.add({ lite: true, rng: lr, v: VS[i % 6], x, z, yaw: north ? 0 : Math.PI, mode: lr() < .5 ? 'talk' : 'idle' })) }   /* Loi Kroh bar fronts */
+    for (let i = 0; i < [6, 12, 16][q]; i++) LITE.blues.push(crowd.add({ lite: true, rng: lr, v: VS[i % 6], x: bX(43) - 4 + (i % 6) * 1.6 + lr() * .5, z: 31 + (i / 6 | 0) * 1.5 + lr() * .5, yaw: Math.PI, mode: lr() < .6 ? 'dance' : 'idle' }));   /* in front of the stage */
+    if (md === 'songkran') for (let i = 0; i < [30, 60, 90][q]; i++) { const pool = i % 3 && nearHostel.length ? nearHostel : nodes, n0 = pool[lr() * pool.length | 0]; LITE.fest.push(crowd.add({ lite: true, rng: lr, v: 'splasher', x: n0[0], z: n0[1], nav: NAV, idleProb: .4, cols: FCOL(i) })) }
+    if (md === 'lantern') { for (let i = 0; i < [30, 60, 90][q]; i++) { const x = 100 + lr() * 140, side = i % 2 ? 7.4 : -7.4; LITE.fest.push(crowd.add({ lite: true, rng: lr, v: VS[i % 6], x, z: side + (lr() - .5) * 1.2, yaw: side > 0 ? Math.PI : 0, mode: lr() < .3 ? 'talk' : 'idle', cols: FCOL(i) })) }   /* lining Tha Phae Rd for the parade */
+      for (let i = 0; i < [10, 20, 30][q]; i++) { const a = lr() * TAU, r = 8 + lr() * 16; LITE.fest.push(crowd.add({ lite: true, rng: lr, v: VS[i % 6], x: (FIELD.x0 + FIELD.x1) / 2 + Math.cos(a) * r, z: Math.sin(a) * r, yaw: lr() * TAU, mode: 'dance', cols: FCOL(i + 3) })) } }
     crowd.build();
+    { let vt = 0; const vis = () => { const h = hourNow(), eve = h >= 17.5 || h < 1.5, late = h >= 1.5 && h < 6, band = AV.cm.bandLive ? AV.cm.bandLive() : (h >= 19 && h < 23.5);
+        LITE.walkers.forEach((w, i) => w.vis = !late || i % 5 === 0); LITE.night.forEach(w => w.vis = eve); LITE.blues.forEach(w => w.vis = band) };
+      vis(); ctx.upd.push(dt => { vt -= dt; if (vt <= 0) { vt = 3; vis() } }); AV.cm.people = () => Object.assign(crowd.stats(), { lite: LITE.walkers.length + LITE.night.length + LITE.blues.length + LITE.fest.length, out: crowd.list.filter(w => w.vis).length }) }
     /* V0.9.7: rigged locals + backpackers (more detailed than the instanced street crowd): hostel street, Night Bazaar, Tha Phae Gate */
     AV.beings.spawn(ctx, [[30, 44, 12], [6, 44, 10], [194, 30, 12], [188, 14, 9], [132, 8, 10], [60, 44, 10], [200, 42, 10], [-20, 44, 10], [150, 4, 8]].slice(0, AV.beings.n(ctx, 3, 6, 9)).map(([x, z, r], i) => ({ kind: 'human', x, z, area: { x, z, r }, seed: 90 + i })));
     /* traffic (drives on the left) */
@@ -690,11 +705,13 @@ AV.registerWorld({
     const SCOC = [0x15171a, 0x15171a, 0xf0f0ec, 0xb01e1e, 0x1f4e9a, 0x8a8e92, 0xe8c8c8, 0x6a7a5a, 0xd8c8a0, 0x2a2c30];
     const TUKC = [0x2a7a5a, 0x1f5aa8, 0xd8a81a, 0xb82a2a, 0x2a8a9a, 0x2a7a5a];
     const SONC = [0xb81e1e, 0xb81e1e, 0xb81e1e, 0xb81e1e, 0xa81a1a, 0xe8c020, 0xe8e8e4, 0x2a6ac8, 0x3a8a4a];
+    /* 3.1: traffic lights where the ring road meets Tha Phae Rd and where Chang Khlan meets it (Tha Phae Rd is z = 0) */
+    const LIGHTS = CY.lights(ctx, [{ x: 119, z: 0, r: 5, off: 0 }, { x: 153, z: 0, r: 4.6, off: 7 }]); AV.cm.lights = LIGHTS;
     const traffic = CY.traffic(ctx, loops, [{ type: 'tuktuk', cols: TUKC, n: [3, 5, 7][q], speed: 6 }, { type: 'scooter', cols: SCOC, n: [8, 14, 20][q], speed: 8 }, { type: 'songthaew', cols: SONC, n: [2, 4, 5][q], speed: 5.5 },
-      { type: 'car', cols: CARC, n: [3, 6, 9][q], speed: 7 }, { type: 'pickup', cols: CARC, n: [2, 3, 5][q], speed: 6.5 }, { type: 'bicycle', cols: [0x2a6ad8, 0x1a1a1a, 0xe8e8e0, 0x3a7a4a, 0xc83a3a], n: [1, 3, 4][q], speed: 3.5 }], { density: () => md === 'lantern' ? .5 : traffic.density(), crossings: CROSS, walkers: () => AV.cm.walkers ? AV.cm.walkers() : [] });
+      { type: 'car', cols: CARC, n: [3, 6, 9][q], speed: 7 }, { type: 'pickup', cols: CARC, n: [2, 3, 5][q], speed: 6.5 }, { type: 'bicycle', cols: [0x2a6ad8, 0x1a1a1a, 0xe8e8e0, 0x3a7a4a, 0xc83a3a], n: [1, 3, 4][q], speed: 3.5 }], { density: () => md === 'lantern' ? .5 : traffic.density(), lights: LIGHTS, crossings: CROSS, walkers: () => AV.cm.walkers ? AV.cm.walkers() : [] });
     /* 3.1: Chang Khlan + Loi Kroh: scooters and tuk-tuks only, keeping left, slowing at the crossing, never piling up (own loops, own gaps) */
     const sideTraffic = CY.traffic(ctx, [{ pts: [[153, 6], [153, 98]], off: -1.7, w: 7 }, { pts: [[124, 50], [149, 50]], off: -1.5, w: 6 }], [{ type: 'scooter', cols: SCOC, n: [3, 5, 6][q], speed: 6.5 }, { type: 'tuktuk', cols: TUKC, n: [1, 2, 2][q], speed: 5 }],
-      { density: () => md === 'lantern' ? .4 : traffic.density(), crossings: CROSS, walkers: () => AV.cm.walkers ? AV.cm.walkers() : [] }); AV.cm.traffic = [traffic, sideTraffic];
+      { density: () => md === 'lantern' ? .4 : traffic.density(), lights: LIGHTS, crossings: CROSS, walkers: () => AV.cm.walkers ? AV.cm.walkers() : [] }); AV.cm.traffic = [traffic, sideTraffic];
     /* parked cars, pickups and scooter rows on the quiet sois (no traffic loops): x = ±60, z = -60, z = 44 (not in front of the hostel / bars) */
     { const pr = AV.rng(4242), list = [], keep = [[-24, 64]], dens = [.45, .75, 1][q], STANDS0 = [[-5.5, 46.8], [-64, 6.4], [-14, 6.6], [-65.5, 48.6]];   // tuk-tuk stands near the sois
       const quiet = [['x', -60], ['x', 60], ['z', -60], ['z', 44]];
@@ -755,7 +772,7 @@ AV.registerWorld({
       if (id === 'steve' && n.seat) n.seat = sp[3] === 'sit' ? { x: sp[0], z: sp[1], yaw: sp[2] } : null; if ((id === 'dino' || id === 'zape') ) n.seat = sp[3] === 'sit' ? { x: sp[0], z: sp[1], yaw: sp[2] } : null;
       const p = n.g.position; if (Math.hypot(p.x - sp[0], p.z - sp[1]) > 60 || force === 'teleport') { p.set(sp[0], sp[3] === 'stage' ? .6 : 0, sp[1]); n.g.rotation.y = n.yaw = sp[2]; n.path = null } else routeTo(n, sp[0], sp[1], sp[2], sp[4] ? { via: sp[4] } : undefined) } };
     /* 3.1: a handful of hostel guests with an evening: lounge / terrace by day, across to Big Blues when the band starts, home after 23:30 */
-    const GUESTS = [['cm_g_jonas', 'Jonas', 27.6, 60.4, 21, [13.2, 33.4]], ['cm_g_mai', 'Mai', 32.8, 49.8, 9, [21.2, 33.8]], ['cm_g_lea', 'Lea', 29.2, 66.2, 14, [11.6, 35.2]], ['cm_g_tom', 'Tom', 10.2, 53.4, 5, [19.4, 36.4]]];
+    const GUESTS = [['cm_g_jonas', 'Jonas', 27.6, 60.4, 21, [13.2, 33.4]], ['cm_g_mai', 'Mai', 27.4, 51.2, 9, [21.2, 33.8]], ['cm_g_lea', 'Lea', 29.2, 66.2, 14, [11.6, 35.2]], ['cm_g_tom', 'Tom', 10.2, 53.4, 5, [19.4, 36.4]]];
     for (const [id, nm, x, z, seed, bl] of GUESTS) { AV.NPCS[id] = AV.NPCS[id] || { name: nm, title: ['Giant Hostel guest', 'Huesped del Giant'], col: '#c8e0ff', look: {}, persona: nm + ', a friendly backpacker staying at Giant Hostel in Chiang Mai.', greet: c => [c.t('Hey! Staying at Giant too?', 'Hola! Tu tambien en el Giant?')], barks: c => [c.t('Big Blues later?', 'Big Blues luego?'), c.t('This street is the best.', 'Esta calle es lo mejor.')] };
       try { spawn(id, C.crew.guest(seed), x, z, Math.PI); SPOTS[id] = (h, m) => m === 'normal' && h >= 19 && h < 23.5 ? [bl[0], bl[1], Math.PI, 'stand', [[bX(43), 45.5], [bX(43), 42.4]]] : [x, z, Math.PI, 'stand'] } catch (e) { console.warn('guest', id, e) } }
     plan('teleport');

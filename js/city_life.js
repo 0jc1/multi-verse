@@ -18,29 +18,40 @@ const hourNow = () => (AV.S.time / 60) % 24;
    to a different game.  Holders below keep the existing street/navigation API while softActor owns the body pose. */
 const PAL = { skin: [0xf0c8a8, 0xe0b088, 0xd8a47a, 0xc8946a, 0xb07a50, 0x8a5a3a, 0x6a4028], hair: [0x14100c, 0x2a1a10, 0x4a2c18, 0x8a4a20, 0xd8b860, 0xb0b0b0, 0x3a2a20],
   shirt: [0xe8603a, 0x3a8ad8, 0xf2e8d8, 0x2a9a6a, 0xd84a8a, 0x2a2a2a, 0xffd84a, 0x7a4ac8, 0xff8a3a, 0x4ac8c8, 0xffffff, 0xc83a3a], pants: [0x3a3a52, 0xc8b088, 0x2a2a2a, 0x6a8ab8, 0x8a5a3a, 0x4a6a3a] };
+const ZM = new THREE.Matrix4().makeScale(0, 0, 0);
 CY.crowd = function (ctx, opt) {
   opt = opt || {}; const list = [], rng = ctx.rng, far = opt.far || [55, 80, 110][K.q()];
   const roleFor = { suit: 'business', orthodox: 'orthodox', keff: 'bedouin', hijab: 'hijabi', soldier: 'soldier', robe: 'pilgrim', nun: 'nun', monk: 'monk' };
   const cr = {
     list,
     add(w) {   // w: {v, x, z, yaw, mode, route, loop, speed, nav, cols, y, idleProb}
-      const r = rng; w.v = w.v || 'man'; w.cols = w.cols || { skin: PAL.skin[r() * 7 | 0], hair: w.v === 'monk' ? PAL.skin[2] : PAL.hair[r() * 7 | 0], shirt: w.v === 'monk' ? 0xe8801a : PAL.shirt[r() * 12 | 0], pants: w.v === 'monk' ? 0xe8801a : PAL.pants[r() * 6 | 0] };
-      Object.assign(w, { ph: r() * TAU, sp: w.speed || (.9 + r() * .5), y: w.y || 0, t: 0, pause: 0, ri: 0, vis: true, yaw: w.yaw || 0, mode: w.mode || 'walk', base: w.mode || 'walk', react: 0, seed: ((r() * 0x7fffffff) | 0) + list.length * 97 }); list.push(w); return w;
+      const r = w.rng || rng; w.v = w.v || 'man'; w.cols = w.cols || { skin: PAL.skin[r() * 7 | 0], hair: w.v === 'monk' ? PAL.skin[2] : PAL.hair[r() * 7 | 0], shirt: w.v === 'monk' ? 0xe8801a : PAL.shirt[r() * 12 | 0], pants: w.v === 'monk' ? 0xe8801a : PAL.pants[r() * 6 | 0] };
+      w.si = list.length; Object.assign(w, { ph: r() * TAU, sp: w.speed || (.9 + r() * .5), y: w.y || 0, t: 0, pause: 0, ri: 0, vis: true, yaw: w.yaw || 0, mode: w.mode || 'walk', base: w.mode || 'walk', react: 0, seed: ((r() * 0x7fffffff) | 0) + list.length * 97 }); list.push(w); return w;
     },
     build() {
       if (!C.softActor) throw new Error('city crowd requires chars_soft.js');
-      list.forEach((w, i) => {
+      const makeActor = w => {
         const regional = C.regional && roleFor[w.v] ? C.regional.actor(roleFor[w.v], w.seed) : null;
         const look = regional ? regional.look : { skin: w.cols.skin, hair: w.cols.hair, style: w.v === 'monk' ? 'bald' : undefined,
           shirt: { col: w.cols.shirt, o: /^(monk|nun|robe|keff|hijab)$/.test(w.v) ? { robe: .72 } : undefined }, pants: { col: w.cols.pants }, shadow: false };
         const made = C.softActor('human', w.seed, { lod: opt.lod || 'crowd', shells: 0, shadow: false, look, dress: regional && regional.dress, crowd: true });   /* crowd: may wear a store design (M6) */
         const h = new THREE.Group(); h.add(made.root); h.position.set(w.x, w.y, w.z); h.rotation.y = w.yaw; ctx.group.add(h);
-        w.h = h; w.actor = made.actor; w.body = made.root; w.si = i;
-      });
+        w.h = h; w.actor = made.actor; w.body = made.root; w.h.visible = false; return w };
+      cr.makeActor = makeActor; list.forEach(w => { if (!w.lite) makeActor(w) });
+      /* 3.1: the many extra people of a busy city are "lite": no rigged actor until you get close (a small budget is built lazily, one per
+         frame); everyone the detailed cap does not cover is drawn as a low-poly instanced stand-in (4 draw calls for the whole crowd) */
+      if (opt.proxies !== false) try { const G = AV.LW && AV.LW.fest && AV.LW.fest.GEO, n = Math.max(1, list.length), c = new THREE.Color();
+        if (G) { const mk = (geo, col) => { const m = new THREE.MeshStandardMaterial({ roughness: .85 }), im = new THREE.InstancedMesh(geo, m, n); im.frustumCulled = false; list.forEach((w, i) => { im.setMatrixAt(i, ZM); im.setColorAt(i, c.setHex(col(w))) }); im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true; ctx.group.add(im); return im };
+          cr.px = [mk(G.legs, w => w.cols.pants), mk(G.torso, w => w.cols.shirt), mk(G.head, w => w.cols.skin), mk(G.hair, w => w.cols.hair)] } } catch (e) { console.warn('crowd stand-ins', e) }
       cr.built = true; (ctx.crowds = ctx.crowds || []).push(cr);   /* 2.0: traffic sees pedestrians */ return cr;
     },
     setVisible(fn) { list.forEach(w => w.vis = fn(w)) }
   };
+  /* instanced stand-in pose: walking bob + sway, sitting lower, dancing hops */
+  const PQ = new THREE.Quaternion(), PV = new THREE.Vector3(), PS = new THREE.Vector3(1, 1, 1), PE = new THREE.Euler(), PM = new THREE.Matrix4();
+  function pxSet(w, on, t) { w._px = on; if (!on) { for (const im of cr.px) im.setMatrixAt(w.si, ZM); return }
+    const mv = w.moving, ph = t * 7 + w.ph, bob = mv ? Math.abs(Math.sin(ph)) * .05 : w.mode === 'dance' || w.v === 'splasher' || w.v === 'dancer' ? Math.abs(Math.sin(t * 5 + w.ph)) * .1 : 0;
+    PE.set(0, w.yaw, mv ? Math.sin(ph) * .05 : 0); PQ.setFromEuler(PE); PV.set(w.x, (w.y || 0) + bob + (w.mode === 'sit' ? -.38 : 0), w.z); PM.compose(PV, PQ, PS); for (const im of cr.px) im.setMatrixAt(w.si, PM) }
   /* movement */
   function step(w, dt) {
     if (w.mode === 'follow' && w.lead) { const p = w.lead(w); const dx = p.x - w.x, dz = p.z - w.z, d = Math.hypot(dx, dz); if (d > .05) { w.x += dx * Math.min(1, dt * 3); w.z += dz * Math.min(1, dt * 3); w.yaw = p.yaw != null ? p.yaw : Math.atan2(dx, dz) } w.moving = d > .02; return }
@@ -60,18 +71,26 @@ CY.crowd = function (ctx, opt) {
   let frameI = 0;
   ctx.upd.push((dt, t) => {
     if (!cr.built) return; frameI++; const cam = AV.cam.position;
-      if (frameI % 20 === 1) { const cap = opt.cap || [16, 24, 48][K.q()]; list.forEach(w => w._d = Math.hypot(w.x - cam.x, w.z - cam.z)); list.slice().sort((a, b) => a._d - b._d).forEach((w, i) => { w.rank = i < cap ? 0 : 1; if (!w._ms) { w._ms = []; w.h.traverse(o => { if (o.isMesh) w._ms.push([o, o.castShadow, !!(o.material && o.material.transparent)]) }) } const nearD = w._d < [10, 14, 20][K.q()]; if (w._near !== nearD) { w._near = nearD; for (const [o, sh, tp] of w._ms) { o.castShadow = sh && nearD; if (tp) o.visible = nearD } } }) }   /* + beyond ~14 m: no shadow, no transparent fur/hair shells */   /* Cinematic V1: only the nearest N people are drawn (crowded streets); the rest keep walking unseen */
+      if (frameI % 20 === 1) { const cap = opt.cap || [16, 24, 48][K.q()]; list.forEach(w => w._d = Math.hypot(w.x - cam.x, w.z - cam.z)); list.filter(w => w.h).sort((a, b) => a._d - b._d).forEach((w, i) => { w.rank = i < cap ? 0 : 1; if (!w._ms) { w._ms = []; w.h.traverse(o => { if (o.isMesh) w._ms.push([o, o.castShadow, !!(o.material && o.material.transparent)]) }) } const nearD = w._d < [10, 14, 20][K.q()]; if (w._near !== nearD) { w._near = nearD; for (const [o, sh, tp] of w._ms) { o.castShadow = sh && nearD; if (tp) o.visible = nearD } } }) }   /* + beyond ~14 m: no shadow, no transparent fur/hair shells */   /* Cinematic V1: only the nearest N people are drawn (crowded streets); the rest keep walking unseen */
+      const pf = opt.proxyFar || far * 1.7, pxOn = cr.px && frameI % 2 === 0; let built = false, pxDirty = false;
       for (const w of list) {
-        const d = Math.hypot(w.x - cam.x, w.z - cam.z), show = w.vis && d < far && !w.rank;
-        w.h.visible = show;
-        if (!show) { w.shown = false; if (w.vis && frameI % 4 === 0) step(w, dt * 4); continue }
+        const d = Math.hypot(w.x - cam.x, w.z - cam.z);
+        if (!w.h && w.lite && w.vis && d < 24 && !built && (cr.lazy || 0) < (opt.lazy || [4, 8, 14][K.q()])) { built = true; cr.lazy = (cr.lazy || 0) + 1; try { cr.makeActor(w); w.rank = 0 } catch (e) { w.lite = false } }
+        const show = !!w.h && w.vis && d < far && !w.rank;
+        if (w.h) w.h.visible = show;
+        if (!show) { w.shown = false; const pxd = cr.px && w.vis && d < pf;
+          if (pxd) { if (frameI % 2 === 0) step(w, dt * 2) } else if (w.vis && frameI % 4 === 0) step(w, dt * 4);
+          if (pxOn && (pxd || w._px)) { pxSet(w, pxd, t); pxDirty = true } continue }
+        if (w._px && cr.px) { pxSet(w, false, t); pxDirty = true }
         if (d > far * .6 && (frameI + w.si) % 3 !== 0 && w.shown) { step(w, dt); continue }   // distant: animate every 3rd frame
         w.shown = true; step(w, d > far * .6 ? dt * 3 : dt); if (opt.H) w.y = opt.H(w.x, w.z) + (w.dy || 0);
         w.h.position.set(w.x, w.y + (w.mode === 'sit' ? -.38 : 0), w.z); w.h.rotation.y = w.yaw;
         const active = w.react > 0 ? 'Wave' : (w.moving ? 'Walk' : (w.mode === 'dance' || w.v === 'dancer' ? 'Dance' : (w.mode === 'splash' || w.mode === 'drum' ? 'Wave' : 'Idle')));
         w.actor.play(active); if (w.react > 0) w.react = Math.max(0, w.react - dt); w.actor.mixer.update(dt);
       }
+      if (pxDirty) cr.px.forEach(im => im.instanceMatrix.needsUpdate = true);
   });
+  cr.stats = () => ({ people: list.length, rigged: list.filter(w => w.h).length, drawnRigged: list.filter(w => w.h && w.h.visible).length, standIns: list.filter(w => w._px).length });
   ctx.leave.push(() => list.forEach(w => { if (!w.actor) return; w.actor.mixer.stopAllAction(); w.body.traverse(o => { if (o.isSkinnedMesh && o.skeleton) o.skeleton.dispose() }) }));
   return cr;
 };
@@ -204,6 +223,8 @@ CY.traffic = function (ctx, loops, spec, opt) {
       const p = at(lp, c.s, c.two), ahead = at(lp, c.s + 3.2, c.two), dP = Math.hypot(ahead[0] - P.x, ahead[1] - P.z); let stop = dP < 2.4 || (api.stopAt && api.stopAt(p[0], p[1])), slow = 1e9; c.atCross = null;
       if (opt.crossings) for (const cr of opt.crossings) { const dA = Math.hypot(ahead[0] - cr.x, ahead[1] - cr.z), dIn = Math.hypot(p[0] - cr.x, p[1] - cr.z); if (dA > cr.r + 5 || dIn < cr.r * .6) continue; slow = Math.min(slow, 2.4); c.atCross = cr; if (dA > cr.r + 2.6) continue;
         let occ = Math.hypot(P.x - cr.x, P.z - cr.z) < cr.r + .8; if (!occ && opt.walkers) for (const w of opt.walkers()) if (Math.hypot(w.x - cr.x, w.z - cr.z) < cr.r + .6) { occ = true; break } if (occ) { if (!stop && c.v > .3) api.stats.crossStops++; stop = true } }
+      if (opt.lights) { const alongX = Math.abs(Math.sin(p[2])) > .7; for (const J of opt.lights.list) { const dA = Math.hypot(ahead[0] - J.x, ahead[1] - J.z), dIn = Math.max(Math.abs(p[0] - J.x), Math.abs(p[1] - J.z)); if (dIn < J.r || dA > J.r + 4) continue;
+          const s = opt.lights.state(J)[alongX ? 'x' : 'z']; if (s === 'r' || (s === 'a' && dA > J.r + 1.5)) { if (!stop && c.v > .3) api.stats.redStops = (api.stats.redStops || 0) + 1; stop = true; c.atLight = J } } }
       let gap = 1e9; for (const o of cars) { if (o === c || !o.active || o.li !== c.li || (!lp.mixed && o.two !== c.two)) continue; const d = (((o.s - c.s) % lp.len) + lp.len) % lp.len - (o.len + c.len) / 2; if (d < gap) gap = d }   // bumper-to-bumper distance to the vehicle ahead
       const want = stop ? 0 : Math.min(c.vmax, slow, gap < 1.8 ? 0 : gap < 9 ? c.vmax * (gap - 1.8) / 7.2 : c.vmax); if (slow < c.vmax && c.v > slow + .5) api.stats.crossSlow++; c.gap = gap;
       c.v += (want - c.v) * Math.min(1, dt * (want < c.v ? 4 : 1.2)); c.s += c.v * dt;
@@ -216,6 +237,19 @@ CY.traffic = function (ctx, loops, spec, opt) {
 };
 
 /* ======================= birds ======================= */
+/* 3.1 (any city): traffic lights at junctions.  list = [{ x, z, r (half-size of the junction box), off (s) }].  A 24 s cycle: traffic along
+   x has 9 s green + 3 s amber, then traffic along z the same.  Four corner poles, each with a lamp set facing each road.  Pass the
+   returned object to CY.traffic(..., { lights }) and vehicles stop at red (and at amber when they can).  state(J) -> { x, z } of 'g'|'a'|'r' */
+CY.lights = function (ctx, list, opt) { opt = opt || {}; const C0 = opt.cycle || 24, G = C0 / 2 - 3;
+  const state = J => { const t = (AV.now() + (J.off || 0)) % C0; return t < G ? { x: 'g', z: 'r' } : t < C0 / 2 ? { x: 'a', z: 'r' } : t < C0 / 2 + G ? { x: 'r', z: 'g' } : { x: 'r', z: 'a' } };
+  const post = new THREE.MeshStandardMaterial({ color: 0x2a2c30, roughness: .5, metalness: .6 }), lamps = [], HUE = { r: 0xff2a1a, a: 0xffb020, g: 0x2aff6a }, OFF = 0x1a1a1a;
+  for (const J of list) { const e = J.r + 1.2; for (const [sx, sz] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) { const px = J.x + sx * e, pz = J.z + sz * e, g = new THREE.Group(); g.position.set(px, 0, pz); ctx.group.add(g);
+      const pole = new THREE.Mesh(K.BG.cyl, post); pole.scale.set(.08, 3.4, .08); pole.position.y = 1.7; g.add(pole);
+      /* lamp sets: one faces the traffic coming along x (the face toward -sx), one faces traffic along z */
+      for (const ax of ['x', 'z']) { const head = new THREE.Mesh(K.BG.box, post); const fx = ax === 'x' ? -sx : 0, fz = ax === 'z' ? -sz : 0; head.scale.set(ax === 'x' ? .18 : .3, .82, ax === 'z' ? .18 : .3); head.position.set(fx * .2, 3.2, fz * .2); g.add(head);
+        ['r', 'a', 'g'].forEach((k, i) => { const m = new THREE.MeshBasicMaterial({ color: OFF }); m.userData.lin = 1; const l = new THREE.Mesh(K.BG.sph, m); l.scale.set(.1, .1, .1); l.position.set(fx * .31, 3.46 - i * .26, fz * .31); g.add(l); lamps.push({ J, ax, k, m }) }) } } }
+  ctx.upd.push(() => { for (const L0 of lamps) { const s = state(L0.J)[L0.ax]; L0.m.color.setHex(s === L0.k ? HUE[L0.k] : OFF) } });
+  return { list, state } };
 CY.birds = function (ctx, flocks) {
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute([0, 0, .25, -.6, .15, -.1, 0, 0, -.2, 0, 0, .25, .6, .15, -.1, 0, 0, -.2], 3)); g.computeVertexNormals();
   const n = flocks.reduce((a, f) => a + f.n, 0), im = new THREE.InstancedMesh(g, new THREE.MeshBasicMaterial({ color: 0x2a2228, side: THREE.DoubleSide }), n); im.frustumCulled = false; ctx.group.add(im);

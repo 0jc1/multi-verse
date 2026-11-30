@@ -29,6 +29,7 @@ const GEO = { legs: mg([[Bx, [-.1, .42, 0, .13, .84, .15]], [Bx, [.1, .42, 0, .1
   torso: mg([[Cy, [0, 1.12, 0, .2, .58, .14]], [Bx, [-.27, 1.06, 0, .09, .52, .1, 0, 0, .12]], [Bx, [.27, 1.06, 0, .09, .52, .1, 0, 0, -.12]]]),
   torsoUp: mg([[Cy, [0, 1.12, 0, .2, .58, .14]], [Bx, [-.26, 1.55, 0, .09, .52, .1, 0, 0, -.35]], [Bx, [.26, 1.55, 0, .09, .52, .1, 0, 0, .35]]]),
   head: mg([[Sp, [0, 1.58, 0, .13, .15, .13]]]), hair: mg([[Sp, [0, 1.64, -.02, .14, .1, .14]]]) };
+F.GEO = GEO;   /* 3.1: city_life.js crowds reuse these for their far / lite people */
 const COLS = [0xff4ad2, 0x3ad8ff, 0xffd23a, 0x3ad87a, 0xff6a3a, 0xf0ece4, 0x8a3ad8, 0x2a2a2e, 0xd83a3a, 0x00905a], SKIN = [0xf0c8a8, 0xe0ac69, 0xc68642, 0x8d5524, 0xd8a47a], PANTS = [0x2c3a5a, 0x2a2a2c, 0x5a6a3a, 0xc8b088, 0x3a3a52, 0x8a2a2a], HAIR = [0x14100c, 0x2a1a10, 0x4a2c18, 0xd8b860, 0xb0b0b0, 0xd84a8a];
 F.crowd = function (W, cx, cz, R, n) { const wet = W.ctx && W.ctx.isWater, pts = []; for (let k = 0; k < n * 6 && pts.length < n; k++) { const a = Math.random() * 6.283, r = Math.sqrt(Math.random()) * R, x = cx + Math.cos(a) * r, z = cz + Math.sin(a) * r; if (W.surface(x, z) === null || (wet && wet(x, z)) || !AV.isFree(W, x, z, .3) || W.T.some(t => Math.hypot(t.x - x, t.z - z) < 1.6)) continue; pts.push([x, z, W.surface(x, z) || 0, Math.random() * 6.28, Math.random(), Math.random() < .35]) }
   const mat = () => new THREE.MeshStandardMaterial({ roughness: .8 }), up = pts.filter(p => p[5]), dn = pts.filter(p => !p[5]);

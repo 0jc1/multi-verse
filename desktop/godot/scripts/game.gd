@@ -4,7 +4,7 @@ extends Node
 signal toast(msg)
 signal changed            # money / items / reputation changed (HUD refresh)
 
-const SAVE_PATH := "user://save.json"
+var SAVE_PATH = "user://save.json"            # automated runs (--smoke/--bench/--shots) use user://test_save.json
 const SETTINGS_PATH := "user://settings.json"
 const START_MONEY := 10000          # same start money as the browser 2.3 build (lw_core)
 const HOUR_SECONDS := 60.0          # one in-game hour = 60 real seconds (24-minute day)
@@ -21,6 +21,7 @@ var paused_ui = false              # a panel has focus: player input off
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_parse_args()
+	if args.has("smoke") or args.has("bench") or args.has("shots"): SAVE_PATH = "user://test_save.json"
 	content_dir = _find_content()
 	manifest = load_json(content_dir.path_join("manifest.json"))
 	shared = load_json(content_dir.path_join("shared.json"))

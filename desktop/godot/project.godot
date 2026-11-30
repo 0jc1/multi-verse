@@ -1,0 +1,26 @@
+; Apeverse Desktop - experimental native Windows edition (Godot 4.7). Content is loaded at runtime from ./content (see desktop/pipeline).
+config_version=5
+
+[application]
+
+config/name="Apeverse Desktop"
+config/description="Experimental native Windows edition of Apeverse"
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.7", "Forward Plus")
+config/icon="res://icon.svg"
+
+[autoload]
+
+Game="*res://scripts/game.gd"
+
+[display]
+
+window/size/viewport_width=1600
+window/size/viewport_height=900
+
+[rendering]
+
+renderer/rendering_method="forward_plus"
+lights_and_shadows/directional_shadow/size=4096
+lights_and_shadows/directional_shadow/soft_shadow_filter_quality=3
+environment/defaults/default_clear_color=Color(0.55, 0.75, 0.95, 1)

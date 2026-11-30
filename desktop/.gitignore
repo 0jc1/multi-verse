@@ -1,0 +1,7 @@
+# generated / large / local-only (rebuilt by the pipeline)
+exports/
+build/
+godot/.godot/
+godot/content/worlds/*/static.glb
+godot/content/music/
+*.tmp

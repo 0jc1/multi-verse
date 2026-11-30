@@ -1,0 +1,44 @@
+{
+ "format": "apeverse-desktop-content/1",
+ "builtAt": "2026-11-30T10:42:06.533Z",
+ "browserCommit": "225e192",
+ "worlds": [
+  {
+   "id": "ape_town",
+   "name": "Ape Town",
+   "from": "desktop export",
+   "playlist": "stone_ape_band",
+   "places": 28,
+   "npcs": 12,
+   "missions": 15,
+   "interactables": 143,
+   "heightfield": true,
+   "instancedNodes": 0,
+   "instances": 0,
+   "glbMB": 17.2,
+   "glb": "same"
+  },
+  {
+   "id": "chiang_mai",
+   "name": "Chiang Mai",
+   "from": "desktop export",
+   "playlist": "chiang_mai",
+   "places": 26,
+   "npcs": 14,
+   "missions": 12,
+   "interactables": 118,
+   "heightfield": true,
+   "instancedNodes": 352,
+   "instances": 2419,
+   "glbMB": 63.9,
+   "glb": "same"
+  }
+ ],
+ "music": {
+  "tracks": 47,
+  "missing": 0
+ },
+ "log": [
+  "shared: browser export"
+ ]
+}

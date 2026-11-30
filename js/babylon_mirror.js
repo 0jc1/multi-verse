@@ -82,7 +82,7 @@ function mat(m, vc, ic) { if (Array.isArray(m)) m = m[0]; const key = m.uuid + (
   bm.maxSimultaneousLights = BB.maxLights || 2; bm.sideOrientation = B.Material.CounterClockWiseSideOrientation;   /* Three's front faces are CCW (right-handed scene) */
   bm.backFaceCulling = m.side !== 2; bm.alpha = m.transparent ? (m.opacity == null ? 1 : m.opacity) : 1; if (m.transparent && bm.albedoTexture) bm.useAlphaFromAlbedoTexture = true; if (m.transparent && bm.diffuseTexture) bm.useAlphaFromDiffuseTexture = true; if (m.alphaTest) bm.transparencyMode = 1;
   if (vc || m.vertexColors) { /* Babylon multiplies vertex colours in when the mesh has them */ }
-  SIG.set(sk, bm); MAT.set(key, { bm, v: m.version }); BB.stats.mats++; FRZ.add(bm); return bm }
+  SIG.set(sk, bm); MAT.set(key, { bm, v: m.version }); BB.stats.mats++; if (!(m.userData && m.userData.noFreeze)) FRZ.add(bm); return bm }   /* 3.1: noFreeze = instanced crowds whose instances all start hidden: a frozen effect never drew them */
 const FRZ = new Set();   /* materials are frozen a few frames after creation/change (textures must load first) */
 /* ---------- mirror ---------- */
 const SEEN = new Set(); let tick = 0; BB.prof = { n: 0, scan: 0, sync: 0, render: 0 };
@@ -97,7 +97,7 @@ function make(o) { let n = null; if (o.userData.__baked || (BB._skipObj && BB._s
     if (o.isSkinnedMesh && o.skeleton && n.isVerticesDataPresent('matricesIndices')) skin(o, n);
     n.receiveShadows = true; if (csm && o.castShadow && !o.isInstancedMesh) csm.addShadowCaster(n, false) }
   else return null;
-  n.isPickable = false; n.doNotSyncBoundingInfo = false; n._m = new Float64Array(16);   /* Float64: a Float32 copy never equals Three's doubles, which made every mesh look 'moved' every frame */ n._bm = B.Matrix.Identity(); n._still = 0; BB.map.set(o, n); BB.stats.meshes++; return n }
+  n.isPickable = false; n.doNotSyncBoundingInfo = false; if (o.frustumCulled === false) n.alwaysSelectAsActiveMesh = true;   /* 3.1: e.g. crowd stand-ins, whose instances move far from the bounds they had when created */ n._m = new Float64Array(16);   /* Float64: a Float32 copy never equals Three's doubles, which made every mesh look 'moved' every frame */ n._bm = B.Matrix.Identity(); n._still = 0; BB.map.set(o, n); BB.stats.meshes++; return n }
 /* skinned characters: Three keeps animating its bones; Babylon gets the final bone matrices (bindMatrixInverse * bone * bindMatrix, the same
    maths as Three's skinning shader), computed only for meshes Babylon actually draws this frame */
 const _sm = new THREE.Matrix4(), _bm4 = new THREE.Matrix4();

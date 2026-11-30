@@ -41,8 +41,8 @@ CY.crowd = function (ctx, opt) {
       /* 3.1: the many extra people of a busy city are "lite": no rigged actor until you get close (a small budget is built lazily, one per
          frame); everyone the detailed cap does not cover is drawn as a low-poly instanced stand-in (4 draw calls for the whole crowd) */
       if (opt.proxies !== false) try { const G = AV.LW && AV.LW.fest && AV.LW.fest.GEO, n = Math.max(1, list.length), c = new THREE.Color();
-        if (G) { const mk = (geo, col) => { const m = new THREE.MeshStandardMaterial({ roughness: .85 }), im = new THREE.InstancedMesh(geo, m, n); im.frustumCulled = false; list.forEach((w, i) => { im.setMatrixAt(i, ZM); im.setColorAt(i, c.setHex(col(w))) }); im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true; ctx.group.add(im); return im };
-          cr.px = [mk(G.legs, w => w.cols.pants), mk(G.torso, w => w.cols.shirt), mk(G.head, w => w.cols.skin), mk(G.hair, w => w.cols.hair)] } } catch (e) { console.warn('crowd stand-ins', e) }
+        if (G) { let mi = 0; const mk = (geo, col) => { const m = new THREE.MeshStandardMaterial({ roughness: .84 + (mi++) * .01 });   /* distinct per part: the Babylon mirror merges identical materials, and a shared one drew only the first part */ m.userData.noFreeze = true; const im = new THREE.InstancedMesh(geo, m, n); im.frustumCulled = false; const M0 = new THREE.Matrix4(); list.forEach((w, i) => { im.setMatrixAt(i, M0.makeTranslation(w.x, w.y || 0, w.z)); im.setColorAt(i, c.setHex(col(w))) });   /* real positions at creation (Babylon thin instances created all-zero never drew); the frame loop hides who should not show */ im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true; ctx.group.add(im); return im };
+          list.forEach(w => w._px = true); cr.px = [mk(G.legs, w => w.cols.pants), mk(G.torso, w => w.cols.shirt), mk(G.head, w => w.cols.skin), mk(G.hair, w => w.cols.hair)] } } catch (e) { console.warn('crowd stand-ins', e) }
       cr.built = true; (ctx.crowds = ctx.crowds || []).push(cr);   /* 2.0: traffic sees pedestrians */ return cr;
     },
     setVisible(fn) { list.forEach(w => w.vis = fn(w)) }
@@ -72,13 +72,16 @@ CY.crowd = function (ctx, opt) {
   ctx.upd.push((dt, t) => {
     if (!cr.built) return; frameI++; const cam = AV.cam.position;
       if (frameI % 20 === 1) { const cap = opt.cap || [16, 24, 48][K.q()]; list.forEach(w => w._d = Math.hypot(w.x - cam.x, w.z - cam.z)); list.filter(w => w.h).sort((a, b) => a._d - b._d).forEach((w, i) => { w.rank = i < cap ? 0 : 1; if (!w._ms) { w._ms = []; w.h.traverse(o => { if (o.isMesh) w._ms.push([o, o.castShadow, !!(o.material && o.material.transparent)]) }) } const nearD = w._d < [10, 14, 20][K.q()]; if (w._near !== nearD) { w._near = nearD; for (const [o, sh, tp] of w._ms) { o.castShadow = sh && nearD; if (tp) o.visible = nearD } } }) }   /* + beyond ~14 m: no shadow, no transparent fur/hair shells */   /* Cinematic V1: only the nearest N people are drawn (crowded streets); the rest keep walking unseen */
-      const pf = opt.proxyFar || far * 1.7, pxOn = cr.px && frameI % 2 === 0; let built = false, pxDirty = false;
+      const pf = opt.proxyFar || far * 1.7, pxOn = cr.px && frameI % 2 === 0; let built = false, pxDirty = false, cand = null, candD = 1e9;
       for (const w of list) {
         const d = Math.hypot(w.x - cam.x, w.z - cam.z);
-        if (!w.h && w.lite && w.vis && d < 24 && !built && (cr.lazy || 0) < (opt.lazy || [4, 8, 14][K.q()])) { built = true; cr.lazy = (cr.lazy || 0) + 1; try { cr.makeActor(w); w.rank = 0 } catch (e) { w.lite = false } }
+        if (!w.h && w.lite && w.vis && d < 24 && (!cand || d < candD)) { cand = w; candD = d }
+        if (false) { if ((cr.lazy || 0) < (opt.lazy || [4, 8, 14][K.q()])) { cr.lazy = (cr.lazy || 0) + 1; try { cr.makeActor(w); w._lazy = true; w.rank = 0 } catch (e) { w.lite = false } }
+          else { let far = null; for (const o of list) if (o._lazy && o.h && o !== w && (o._d || 0) > 40 && (!far || o._d > far._d)) far = o;   /* 3.1: recycle: the far body walks on as a stand-in, this near one gets it */
+            if (far) { w.h = far.h; w.actor = far.actor; w.body = far.body; w._lazy = true; w._ms = null; w._near = null; far.h = far.actor = far.body = null; far._lazy = false; far._ms = null; w.h.position.set(w.x, w.y || 0, w.z); w.rank = 0 } } }
         const show = !!w.h && w.vis && d < far && !w.rank;
         if (w.h) w.h.visible = show;
-        if (!show) { w.shown = false; const pxd = cr.px && w.vis && d < pf;
+        if (!show) { w.shown = false; const pxd = cr.px && w.vis && d < pf && d > 6;
           if (pxd) { if (frameI % 2 === 0) step(w, dt * 2) } else if (w.vis && frameI % 4 === 0) step(w, dt * 4);
           if (pxOn && (pxd || w._px)) { pxSet(w, pxd, t); pxDirty = true } continue }
         if (w._px && cr.px) { pxSet(w, false, t); pxDirty = true }
@@ -88,6 +91,8 @@ CY.crowd = function (ctx, opt) {
         const active = w.react > 0 ? 'Wave' : (w.moving ? 'Walk' : (w.mode === 'dance' || w.v === 'dancer' ? 'Dance' : (w.mode === 'splash' || w.mode === 'drum' ? 'Wave' : 'Idle')));
         w.actor.play(active); if (w.react > 0) w.react = Math.max(0, w.react - dt); w.actor.mixer.update(dt);
       }
+      if (cand) { const w = cand; if ((cr.lazy || 0) < (opt.lazy || [4, 8, 14][K.q()])) { cr.lazy = (cr.lazy || 0) + 1; try { cr.makeActor(w); w._lazy = true; w.rank = 0 } catch (e) { w.lite = false } }   /* 3.1: the nearest lite person gets a body first */
+        else { let far = null; for (const o of list) if (o._lazy && o.h && o !== w && (o._d || 0) > 40 && (!far || o._d > far._d)) far = o; if (far && far._d > candD + 15) { w.h = far.h; w.actor = far.actor; w.body = far.body; w._lazy = true; w._ms = null; w._near = null; far.h = far.actor = far.body = null; far._lazy = false; far._ms = null; w.h.position.set(w.x, w.y || 0, w.z); w.rank = 0 } } }
       if (pxDirty) cr.px.forEach(im => im.instanceMatrix.needsUpdate = true);
   });
   cr.stats = () => ({ people: list.length, rigged: list.filter(w => w.h).length, drawnRigged: list.filter(w => w.h && w.h.visible).length, standIns: list.filter(w => w._px).length });

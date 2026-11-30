@@ -227,6 +227,20 @@ K.motes = function (ctx, o) {
 };
 
 /* ---------------- hand-drawn psychedelic sign (compatible with ctx.sign signature) ---------------- */
+/* 3.1 (owner: "remove generic floating neon text wherever realistic signage would look better"): real-world sign styles.
+   'board'  = a painted shop board (solid paint colour, thin pinstripe, clean serif lettering, slight weathering)
+   'street' = a municipal street-name plate (blue, white border, white sans lettering)
+   A world opts in with ctx.signStyle = 'board' (its nightlife signs pass { neon: true } to keep the glowing Apeverse style). */
+const PAINT = ['#7a1f2a', '#1f4a3a', '#20304e', '#5a3a1a', '#2a2a2e', '#8a5a1a', '#3a1f4a', '#1f5a5a'];
+K.realSignTex = function (txt, col, style) { const cv = document.createElement('canvas'); cv.width = 512; cv.height = 256; const c = cv.getContext('2d'), r = AV.rng(String(txt).length * 131 + 7), street = style === 'street';
+  const bg = street ? '#1d4f91' : PAINT[Math.floor(r() * PAINT.length)], ink = street ? '#ffffff' : (col && /^#/.test(col) ? col : '#f4e6c4');
+  c.fillStyle = bg; c.fillRect(0, 0, 512, 256); c.strokeStyle = street ? '#ffffff' : 'rgba(244,230,196,.85)'; c.lineWidth = street ? 10 : 4; c.strokeRect(street ? 14 : 18, street ? 14 : 18, street ? 484 : 476, street ? 228 : 220);
+  if (!street) { c.globalAlpha = .08; for (let i = 0; i < 40; i++) { c.fillStyle = i % 2 ? '#000' : '#fff'; c.fillRect(r() * 512, r() * 256, 2 + r() * 30, 1 + r() * 2) } c.globalAlpha = 1 }
+  const words = String(txt).split(' '), lines = []; let fs = 76, l = ''; const font = s => (street ? '600 ' : 'bold ') + s + (street ? 'px "Segoe UI","Helvetica Neue",Arial,sans-serif' : 'px Georgia,"Times New Roman",serif');
+  for (; fs > 24; fs -= 4) { c.font = font(fs); lines.length = 0; l = ''; for (const w of words) { const t = l ? l + ' ' + w : w; if (c.measureText(t).width > 430 && l) { lines.push(l); l = w } else l = t } lines.push(l); if (lines.length * fs * 1.1 < 190) break }
+  c.textAlign = 'center'; c.textBaseline = 'middle'; const y0 = 128 - (lines.length - 1) * fs * .55;
+  lines.forEach((s, i) => { const y = y0 + i * fs * 1.1; if (!street) { c.fillStyle = 'rgba(0,0,0,.35)'; c.fillText(s, 259, y + 3) } c.fillStyle = street ? '#ffffff' : ink; c.fillText(s, 256, y) });
+  const t = new THREE.CanvasTexture(cv); t.encoding = THREE.sRGBEncoding; t.anisotropy = 4; return t };
 K.signTex = function (txt, col, opt) {
   opt = opt || {}; const cv = document.createElement('canvas'); cv.width = 512; cv.height = 256; const c = cv.getContext('2d'), r = AV.rng(txt.length * 97 + 3);
   const rr = (x, y, w, h, k) => { c.beginPath(); c.moveTo(x + k, y); c.arcTo(x + w, y, x + w, y + h, k); c.arcTo(x + w, y + h, x, y + h, k); c.arcTo(x, y + h, x, y, k); c.arcTo(x, y, x + w, y, k); c.closePath() };
@@ -244,7 +258,15 @@ K.signTex = function (txt, col, opt) {
   const t = new THREE.CanvasTexture(cv); t.encoding = THREE.sRGBEncoding; t.anisotropy = 4; return t;
 };
 K.sign = function (ctx, txt, x, y, z, ry, w, col, opt) {
-  opt = opt || {}; const g = new THREE.Group(); g.position.set(x, y, z); g.rotation.y = ry || 0; ctx.group.add(g);
+  opt = opt || {}; const style = opt.style || (!opt.neon && ctx.signStyle);
+  if (style === 'board' || style === 'street') { const g = new THREE.Group(); g.position.set(x, y, z); g.rotation.y = ry || 0; ctx.group.add(g); const street = style === 'street', h = street ? w * .28 : w * .4;
+    const m = new THREE.MeshStandardMaterial({ map: K.realSignTex(txt, street ? null : col, style), roughness: .75, emissive: 0xffffff, emissiveMap: null, emissiveIntensity: 0 }); m.emissive.setHex(0x000000);
+    const face = new THREE.Mesh(AV.G.pln, m); face.scale.set(w, h, 1); face.position.z = .05; g.add(face);
+    /* timber frame (board) or a thin plate (street) + wall brackets, or posts when free-standing */
+    const fr = street ? 0xd8dce0 : 0x4a3220, parts = [[BG.box, fr, M(0, 0, -.01, w + .1, h + .1, street ? .03 : .08), 0]];
+    if (opt.posts) for (const s of [-1, 1]) parts.push([BG.cyl, street ? 0x7a8088 : 0x3a2414, M(s * w * .38, -y / 2, -.1, .06, y, .06), 0]); else if (!street) for (const s of [-1, 1]) parts.push([BG.box, 0x1a1a1a, M(s * w * .32, h * .5 + .06, -.18, .05, .05, .4), 0]);
+    if (!K._signMat) { K._signMat = K.floraMat(0, { rough: .8 }); K._signMat.userData.shared = true } const back = new THREE.Mesh(K.merge(parts), K._signMat); back.castShadow = true; g.add(back); return g }
+  const g = new THREE.Group(); g.position.set(x, y, z); g.rotation.y = ry || 0; ctx.group.add(g);
   const face = new THREE.Mesh(AV.G.pln, new THREE.MeshBasicMaterial({ map: K.signTex(txt, col, opt), transparent: true, side: THREE.FrontSide })); face.scale.set(w, w * .5, 1); face.position.z = .04; g.add(face);
   /* backing board + posts merged into one mesh (2 draw calls per sign) */
   const parts = [[BG.box, 0x2a1236, M(0, 0, -.01, w * .985, w * .49, .06), 0]];

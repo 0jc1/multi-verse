@@ -1,0 +1,108 @@
+# Apeverse overnight development report (2026-11-30 → 12-01)
+
+**Where:**
+- Branch `apeverse-3.1-chiangmai-demo`, worktree `C:\Users\Alejo\Downloads\ape multiverse 1\apeverse-chiangmai-wt`, served on **http://localhost:8105**.
+- Untouched: **http://localhost:8101** (Classic) and **http://localhost:8103** (Babylon fallback).
+- Other agents' work is left alone: the Unreal/Godot desktop editions, and `apeverse-3.2-street-life` on 8107.
+
+**How it was tested:**
+- Headed Chrome on the owner's Iris Xe laptop, real GPU, one GPU-heavy run at a time (`%TEMP%\apeverse_gpu.lock`).
+- Throwaway browser profiles and a separate demo save (`apeverse_demo_cm`).
+- All FPS figures below are from **this laptop** (not cloud).
+
+## Milestones
+
+### M0: Chiang Mai demo walk (commit 52cbd3c)
+
+- **Map and buildings:** two new blocks (Chang Khlan, Loi Kroh), pink Giant Hostel, Big Blues' lit stage straight across the street.
+- **Street life:**
+  - Nuni finishes her pool game, Steve walks over for the band, and guests head across in the evening.
+  - Zebra crossings where vehicles stop and queue.
+- **Mission:** "Soundcheck at Big Blues".
+- **Tour:** a title-screen "Chiang Mai tour (demo)" button.
+- **Test:** `suite_cm_tour` 41/41 (walks without teleporting).
+
+### M1: living city (commit 05cbe34)
+
+**More people, every city that uses `CY.crowd`:**
+- Extra "lite" people get a detailed rigged body only when you come close (a small lazy budget).
+- Everyone else is drawn as low-poly instanced stand-ins (4 draw calls).
+
+**Chiang Mai crowd sizes:**
+
+| | Before | After |
+|---|---|---|
+| Evening | about 76 | 171 |
+| Songkran | — | 271 |
+
+**Living NPCs** (`lw_life.js`, reusable by any city; `cm_life.js` is Chiang Mai's data):
+- Each person has a job, home, interests, a goal and friends; "💬 How's life?" lets you ask about them.
+- A memory diary records what you did together.
+- Friends chat when they meet.
+- People **walk up to you** with invitations: Dino's reggae night, Mai's Night Bazaar crawl, Zape painting at the gate.
+- They also offer paid jobs: Mud's check-ins pay 120, Nunyin's laundry pays 80.
+- Accepted dates are kept or broken, and they remember which.
+
+**Traffic lights** (`CY.lights`, reusable): a 24 s cycle; vehicles stop at red. Placed at the ring road / Tha Phae and Chang Khlan / Tha Phae junctions.
+
+**Test:** `suite_cm_life` 29/30. The single failure was a test route, since fixed.
+
+### M2: Chiang Mai expansions + Sunday Walking Street (this round)
+
+**Sunday Walking Street** is a new festival mode (F menu and festival board):
+- Ratchadamnoen closes to cars from Wat Phra Singh to Tha Phae Gate.
+- 52 stalls; every third one opens a real menu (food, crafts, desserts, drinks).
+- Festoon lights and red paper lanterns.
+- Four busker circles with dancers.
+- 150 strollers plus shoppers at the stalls.
+- You can **rent a stall and sell your merch** (an hour passes; earnings grow with your Chiang Mai reputation).
+
+**Daytime crowds**, out 07:00–18:30: Wat Chedi Luang visitors, worshippers at Wat Phra Singh, the Tha Phae Gate plaza, and walkers on the river promenade.
+
+**Ping riverside cafés** (bigger map: a new walkable promenade along the river):
+- Four cafés on timber decks with umbrellas, string lights and signboards: Bamboo Deck Coffee, Lanna Riverside Kitchen, Mango Pier Bar, Slow Boat Noodles.
+- Each has a real menu, café customers, and is registered as a map place.
+
+**Realistic signage** (`world_kit.js` `K.sign` styles, opt-in per world):
+- Chiang Mai now uses painted shop boards with a timber frame and wall brackets.
+- Street names use blue municipal plates.
+- Neon is kept only for nightlife and festival banners (Loi Kroh bars, Night Bazaar, Songkran, Lantern Field).
+
+**Crowd rendering bug found and fixed (affects every city):** the Babylon mirror merged identical materials, and several instanced meshes sharing one material drew only their first part. Crowd stand-ins showed legs only, or nothing. The same flaw hit the **festival crowds in every city** (`lw_festivals.js`). Each part now gets its own material. Stand-ins also start at real positions, and the closest people get detailed bodies first, with far bodies recycled to near people.
+Screenshots: `docs/shots_overnight/before_walking_street_no_crowd.png` → `after_walking_street_crowd.png`.
+
+**Measured (headed, laptop, Medium):**
+
+| What | Result |
+|---|---|
+| People in Chiang Mai, normal day | 244 (225 out in the evening, 167 at 10:00) |
+| People during Walking Street | 408 (359 out) at **45 FPS** |
+| Songkran crowd | 37 FPS |
+| Hostel door FPS with the bigger crowd (tour suite) | 38 |
+| Tour suite with all of this on | 41/41 |
+| `suite_cm_m2` | 19/19 |
+| `suite_cm_life` | 30/30 |
+
+## Business accessibility (`LW.bizCoverage()`, the game's own honest measure)
+
+| City | Businesses | Interactive | % | Walk-in interiors | % |
+|---|---|---|---|---|---|
+| Chiang Mai | 29 | 28 | **97 %** | 18 | 62 % |
+
+Other cities: not re-measured tonight. The 2.3 work targeted ≥ 40 % in every major city (`lw_interiors.js` fills in walk-in interiors).
+
+## Remaining bugs / limits (honest)
+
+- **WebGL context loss:** Chrome drops the graphics context under GPU memory pressure when other agents run GPU jobs at the same time. The tour now auto-resumes into its save.
+- **FPS noise:** frame rates on this laptop vary a lot between runs (20–38 at the same spot), so before/after comparisons need a quiet laptop.
+- **Not changed yet:**
+  - Characters, buildings and vehicles are still the procedural meshes. No new GLB assets were imported, because downloads need the owner's approval; candidates are in the purchase/asset docs on the desktop branch.
+  - Festivals in other cities, business progression, Creator Studio, sports and Club Graviton were not touched in this round.
+- **Branding:** the Tha Phae Rd convenience store copies the 7-Eleven look. Rename it before any public release.
+
+## Next milestone
+
+The next unfinished items in the owner's queue:
+1. Festival framework for other cities, starting with King's Day in Amsterdam and Día de Muertos in Oaxaca.
+2. Business progression: market stall, then shop, then brand.
+3. A Ape Town expansion.

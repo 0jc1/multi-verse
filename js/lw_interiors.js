@@ -21,7 +21,7 @@ LW.enclosed = function (W, x, z) { const near = W.cols.filter(c => c[1] > x - 8 
   let n = 0; for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { for (let t = .5; t <= 7; t += .1) if (blocked(x + dx * t, z + dz * t)) { n++; break } } return n >= 3 };
 /* ---------- palettes + fascia ---------- */
 const THEME = { cafe: ['#3a2416', '#f0d8a0', '☕'], bar: ['#1a1a2a', '#ff4ad2', '🍸'], restaurant: ['#5a1a1a', '#f4ead0', '🍽'], food: ['#e86a1a', '#ffffff', '🥢'], bakery: ['#f4e4c8', '#7a3a10', '🥐'], dessert: ['#ffd0e0', '#c8306a', '🍨'],
-  shop: ['#1d5fa8', '#ffffff', '🛍'], records: ['#111111', '#ffd23a', '💿'], gallery: ['#f6f4ee', '#1a1a1a', '🖼'], hostel: ['#2a6a5a', '#ffffff', '🛏'], pharmacy: ['#ffffff', '#1a8a4a', '✚'], canna: ['#0f3a1a', '#7aff6a', '🌿'] };
+  shop: ['#1d5fa8', '#ffffff', '🛍'], records: ['#111111', '#ffd23a', '💿'], gallery: ['#f6f4ee', '#1a1a1a', '🖼'], hostel: ['#2a6a5a', '#ffffff', '🛏'], pharmacy: ['#ffffff', '#1a8a4a', '✚'], police: ['#1a2a6a', '#ffffff', '🚔'], canna: ['#0f3a1a', '#7aff6a', '🌿'] };
 const TX = {};
 function fascia(name, kind) { const k = kind + '|' + name; if (TX[k]) return TX[k]; const [bg, fg, ic] = THEME[kind] || THEME.shop, c = document.createElement('canvas'); c.width = 1024; c.height = 160; const g = c.getContext('2d');
   g.fillStyle = bg; g.fillRect(0, 0, 1024, 160); g.strokeStyle = fg; g.globalAlpha = .5; g.lineWidth = 6; g.strokeRect(10, 10, 1004, 140); g.globalAlpha = 1; g.fillStyle = fg; g.textAlign = 'center'; g.textBaseline = 'middle';

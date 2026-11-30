@@ -1,0 +1,13 @@
+# Unreal generated / local folders - never commit
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+.vs/
+*.sln
+*.VC.db
+*.opensdf
+*.sdf
+*.suo
+# The staged copy of shared/export (regenerate with tools/desktop/sync_shared_to_unreal.ps1)
+Content/SharedContent/

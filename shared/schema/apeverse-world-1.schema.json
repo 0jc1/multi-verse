@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "apeverse-world-1",
+  "title": "Apeverse shared world file (shared/export/worlds/<id>.json)",
+  "description": "Browser frame: metres, right-handed, +Y up, yaw 0 faces -Z. Unreal conversion in shared/README.md and ApeCoords.h. Readers must ignore unknown fields.",
+  "type": "object",
+  "required": ["format", "world", "places", "arrivals", "colliders", "roads", "interactables", "npcSpawns", "blockout"],
+  "$defs": {
+    "text": { "oneOf": [ { "type": "string" }, { "type": "object", "required": ["en"], "properties": { "en": { "type": "string" }, "es": { "type": ["string", "null"] } } } ] },
+    "num": { "type": "number" },
+    "vec3": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 }
+  },
+  "properties": {
+    "format": { "const": "apeverse-world/1" },
+    "shared": { "const": "apeverse-shared/1" },
+    "world": { "type": "string" },
+    "name": { "type": "string" },
+    "frame": { "type": "object" },
+    "fog": { "type": ["array", "null"] },
+    "defaultArrival": { "type": ["string", "null"] },
+    "arrivals": { "type": "object", "additionalProperties": { "type": "object", "properties": { "x": { "$ref": "#/$defs/num" }, "z": { "$ref": "#/$defs/num" }, "yaw": { "$ref": "#/$defs/num" } } } },
+    "places": { "type": "array", "items": { "type": "object", "required": ["id", "x", "z"],
+      "properties": { "id": { "type": "string" }, "name": { "$ref": "#/$defs/text" }, "x": { "$ref": "#/$defs/num" }, "z": { "$ref": "#/$defs/num" }, "yaw": { "$ref": "#/$defs/num" } } } },
+    "colliders": { "type": "object", "required": ["boxes"], "properties": {
+      "boxes": { "type": "array", "items": { "type": "array", "items": { "type": "number" }, "minItems": 4, "maxItems": 4 }, "description": "[minX, maxX, minZ, maxZ]" },
+      "circles": { "type": "array", "description": "[x, z, r]" } } },
+    "roads": { "type": "array", "items": { "type": "array", "items": { "type": "number" }, "minItems": 5 }, "description": "[x0, z0, x1, z1, width]" },
+    "nav": {},
+    "interactables": { "type": "array", "items": { "type": "object", "required": ["x", "z"], "properties": {
+      "x": { "$ref": "#/$defs/num" }, "z": { "$ref": "#/$defs/num" }, "r": { "type": ["number", "null"] }, "label": { "type": "string" },
+      "npc": { "type": ["string", "null"] }, "venue": { "type": ["string", "null"] }, "inside": { "type": "boolean" } } } },
+    "npcSpawns": { "type": "array", "items": { "type": "object", "required": ["id", "x", "z"], "properties": { "id": { "type": "string" }, "x": { "$ref": "#/$defs/num" }, "z": { "$ref": "#/$defs/num" } } } },
+    "missions": { "type": "array", "items": { "type": "string" } },
+    "homes": { "type": "array", "items": { "type": "string" } },
+    "businesses": { "type": "array" },
+    "surface": { "type": ["object", "null"], "properties": { "origin": { "type": "array" }, "step": { "type": "number" }, "rows": { "type": "array", "items": { "type": "array", "items": { "type": "number" } } } } },
+    "blockout": { "type": "array", "items": { "type": "object", "required": ["min", "max"], "properties": {
+      "min": { "$ref": "#/$defs/vec3" }, "max": { "$ref": "#/$defs/vec3" }, "color": { "type": ["string", "null"] }, "measured": { "type": "boolean" } } } },
+    "buildWarnings": { "type": "array", "items": { "type": "string" } }
+  }
+}

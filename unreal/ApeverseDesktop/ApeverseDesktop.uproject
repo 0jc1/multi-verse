@@ -1,0 +1,22 @@
+{
+	"FileVersion": 3,
+	"EngineAssociation": "5.8",
+	"Category": "",
+	"Description": "Apeverse Desktop - native Windows edition of Apeverse (Unreal Engine 5).",
+	"Modules": [
+		{ "Name": "ApeverseWorldData", "Type": "Runtime", "LoadingPhase": "PreDefault" },
+		{ "Name": "ApeverseEconomy",   "Type": "Runtime", "LoadingPhase": "PreDefault" },
+		{ "Name": "ApeverseSave",      "Type": "Runtime", "LoadingPhase": "Default" },
+		{ "Name": "ApeverseNPCSim",    "Type": "Runtime", "LoadingPhase": "Default" },
+		{ "Name": "ApeverseTraffic",   "Type": "Runtime", "LoadingPhase": "Default" },
+		{ "Name": "ApeverseDesktop",   "Type": "Runtime", "LoadingPhase": "Default" }
+	],
+	"Plugins": [
+		{ "Name": "ChaosVehiclesPlugin", "Enabled": true },
+		{ "Name": "EnhancedInput", "Enabled": true },
+		{ "Name": "ModelingToolsEditorMode", "Enabled": true, "TargetAllowList": [ "Editor" ] },
+		{ "Name": "Interchange", "Enabled": true },
+		{ "Name": "GLTFImporter", "Enabled": true, "TargetAllowList": [ "Editor" ] }
+	],
+	"TargetPlatforms": [ "Windows" ]
+}

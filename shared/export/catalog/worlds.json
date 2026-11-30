@@ -1,0 +1,722 @@
+{
+ "format": "apeverse-shared/1",
+ "worlds": [
+  {
+   "id": "ape_town",
+   "name": "Ape Town",
+   "roadmapNo": 1,
+   "identity": "Main home hub: music, art, galleries, cinema",
+   "music": "Boom-bap hip-hop, mellow bass, Rhodes, tropical groove",
+   "status": "playable",
+   "playable": true,
+   "landmarks": [
+    "La Finca gateway",
+    "Circular Plaza",
+    "Lotus Canal stage (Stone Ape Band)",
+    "Gallery Gardens (Living Paintings)",
+    "Outdoor Cinema",
+    "Zil's Cafe",
+    "Eco-lodge apartment",
+    "Portal Grove",
+    "Waterfalls and bridges"
+   ],
+   "artRefs": [
+    "Apeverse Town_ Psychedelic Garden Masterplan.png",
+    "Psychedelic Stone Ape Festival Valley Map-1.png"
+   ],
+   "hasThumb": true
+  },
+  {
+   "id": "jungle_dub",
+   "name": "Jungle Dub Party Planet",
+   "roadmapNo": 2,
+   "identity": "Jungle raves, reggae, dub, nature",
+   "music": "Dub reggae, deep bass, percussion",
+   "status": "playable",
+   "playable": true,
+   "landmarks": [
+    "Jungle Rave main stage",
+    "Roots Village",
+    "Dub Lab",
+    "Bamboo Bazaar",
+    "River Bar",
+    "Floating Bungalows",
+    "Lotus Lagoon",
+    "Treehouse lodging",
+    "Jungle Cinema",
+    "Crystal waterfalls"
+   ],
+   "artRefs": [
+    "Apeverse Jungle Rave Map.png",
+    "Neon Jungle Festival Map-2.png"
+   ],
+   "hasThumb": true
+  },
+  {
+   "id": "cyberpunk",
+   "name": "Cyberpunk Metropolis",
+   "roadmapNo": 3,
+   "identity": "Neon skyscrapers and futuristic nightlife",
+   "music": "Dark synth funk",
+   "status": "planned",
+   "playable": false,
+   "landmarks": [
+    "Neon avenues",
+    "Rooftop club",
+    "Screening room"
+   ],
+   "artRefs": [
+    "Neon Cyberpunk Festival City Map-3.png"
+   ],
+   "hasThumb": true
+  },
+  {
+   "id": "astro9",
+   "name": "Astro-9 Market World",
+   "roadmapNo": 4,
+   "identity": "Intergalactic bazaar and Club Graviton",
+   "music": "Cosmic funk, space jazz",
+   "status": "playable",
+   "playable": true,
+   "landmarks": [
+    "Central Plaza",
+    "Intergalactic Bazaar",
+    "Astro Cafe",
+    "Orbit Lounge",
+    "Docking Bay",
+    "Cinema 9",
+    "Glassopy observatory",
+    "Club Graviton",
+    "Portals"
+   ],
+   "artRefs": [
+    "Astro-9_ Intergalactic Market World.png"
+   ],
+   "hasThumb": true
+  },
+  {
+   "id": "bio_jungle",
+   "name": "Bioluminescent Jungle World",
+   "roadmapNo": 5,
+   "identity": "Original luminous creatures and ecosystems",
+   "music": "Ambient fantasy percussion",
+   "status": "planned",
+   "playable": false,
+   "landmarks": [],
+   "artRefs": [
+    "Bioluminescent Jungle Festival Map-5.png"
+   ],
+   "hasThumb": true
+  },
+  {
+   "id": "mayan",
+   "name": "Mayan Canal Kingdom",
+   "roadmapNo": 6,
+   "identity": "Temples, canals, boats and jungles",
+   "music": "Percussion and flutes",
+   "status": "planned",
+   "playable": false,
+   "landmarks": [],
+   "artRefs": [
+    "Mesoamerican Jungle City at Sunrise-6.png"
+   ],
+   "hasThumb": true
+  },
+  {
+   "id": "robot",
+   "name": "Robot World",
+   "roadmapNo": 7,
+   "identity": "Mechanical cities and robotic life",
+   "music": "Mechanical funk",
+   "status": "planned",
+   "playable": false,
+   "landmarks": [],
+   "artRefs": [],
+   "hasThumb": false
+  },
+  {
+   "id": "weird_alien",
+   "name": "Weird Alien Planet",
+   "roadmapNo": 8,
+   "identity": "Impossible biology and mysterious terrain",
+   "music": "Experimental ambient",
+   "status": "planned",
+   "playable": false,
+   "landmarks": [],
+   "artRefs": [],
+   "hasThumb": false
+  },
+  {
+   "id": "madrid",
+   "name": "Madrid / Pinar Universe",
+   "roadmapNo": 9,
+   "identity": "Urban memories, neighborhoods and culture",
+   "music": "Hip-hop, jazz, street music",
+   "status": "playable",
+   "playable": true,
+   "landmarks": [],
+   "artRefs": [
+    "Apeverse Madrid_ Psychedelic City Map.png"
+   ],
+   "hasThumb": true
+  },
+  {
+   "id": "london",
+   "name": "London Traveler World",
+   "roadmapNo": 10,
+   "identity": "Streets, markets, pubs and music culture",
+   "music": "Rhodes jazz-hop",
+   "status": "planned",
+   "playable": false,
+   "landmarks": [],
+   "artRefs": [],
+   "hasThumb": false
+  },
+  {
+   "id": "chiang_mai",
+   "name": "Chiang Mai Universe",
+   "roadmapNo": 11,
+   "identity": "Giant Hostel, temples, music, markets",
+   "music": "Relaxed fusion, acoustic travel beats",
+   "status": "playable",
+   "playable": true,
+   "landmarks": [
+    "Giant Hostel",
+    "Blue's Live Music Bar",
+    "Pineapple Express",
+    "Chada's Vegetarian",
+    "Khun Kae's Juice Bar",
+    "Tha Phae Gate",
+    "Night Bazaar",
+    "Doi Suthep",
+    "Ping River",
+    "Route to Pai"
+   ],
+   "artRefs": [
+    "Chiang Mai Old City Adventure Map.png"
+   ],
+   "hasThumb": true
+  },
+  {
+   "id": "pai",
+   "name": "Pai World",
+   "roadmapNo": 12,
+   "identity": "Mountain town, river and nature",
+   "music": "Acoustic fusion",
+   "status": "playable",
+   "playable": true,
+   "landmarks": [],
+   "artRefs": [],
+   "hasThumb": false
+  },
+  {
+   "id": "acid_dmt",
+   "name": "Acid-DMT Dimension",
+   "roadmapNo": 13,
+   "identity": "Surreal psychedelic geometry",
+   "music": "Experimental electronics",
+   "status": "planned",
+   "playable": false,
+   "landmarks": [],
+   "artRefs": [],
+   "hasThumb": false
+  },
+  {
+   "id": "ibiza",
+   "name": "Ibiza 60s Island City",
+   "roadmapNo": 14,
+   "identity": "Vintage island, flower-power atmosphere",
+   "music": "60s psychedelic soul",
+   "status": "planned",
+   "playable": false,
+   "landmarks": [],
+   "artRefs": [],
+   "hasThumb": false
+  },
+  {
+   "id": "burning_pyramid",
+   "name": "Burning Pyramid Festival World",
+   "roadmapNo": 15,
+   "identity": "Desert festivals and pyramids",
+   "music": "Downtempo desert grooves",
+   "status": "planned",
+   "playable": false,
+   "landmarks": [],
+   "artRefs": [],
+   "hasThumb": false
+  },
+  {
+   "id": "atlantis",
+   "name": "Underwater City / Atlantis",
+   "roadmapNo": 16,
+   "identity": "Coral cities and marine life",
+   "music": "Aquatic ambient",
+   "status": "planned",
+   "playable": false,
+   "landmarks": [],
+   "artRefs": [
+    "Apeverse Atlantis Underwater City Map.png"
+   ],
+   "hasThumb": true
+  },
+  {
+   "id": "vienna",
+   "name": "Vienna 2000s Memory World",
+   "roadmapNo": 17,
+   "identity": "Nostalgic city, music, nightlife, school",
+   "music": "Nostalgic urban nightlife",
+   "status": "playable",
+   "playable": true,
+   "landmarks": [
+    "Stephansplatz",
+    "Donaukanal (LEGENDARY HAPPENS graffiti)",
+    "Flex",
+    "Badeschiff",
+    "Naschmarkt",
+    "Prater",
+    "Schonbrunn",
+    "Belvedere",
+    "Vienna International School (22nd district, near Alte Donau)"
+   ],
+   "artRefs": [
+    "Apeverse Vienna 2000s Memory Map (1).png"
+   ],
+   "hasThumb": true
+  },
+  {
+   "id": "space_jazz",
+   "name": "Space Jazz Lounge Planet",
+   "roadmapNo": 18,
+   "identity": "Peaceful interstellar music world",
+   "music": "Space jazz",
+   "status": "planned",
+   "playable": false,
+   "landmarks": [],
+   "artRefs": [],
+   "hasThumb": false
+  },
+  {
+   "id": "koh_samui_jurassic",
+   "name": "Jurassic Koh Samui",
+   "roadmapNo": null,
+   "identity": "Fantastical ancient Koh Samui-shaped island: primordial jungle, enormous ferns, volcano ridges, lagoons, dinosaurs and a tiny futuristic time gate",
+   "music": "Primordial ambient, tribal percussion, distant sauropod calls",
+   "status": "playable",
+   "playable": true,
+   "landmarks": [
+    "Dino Valley",
+    "Fern Cathedral",
+    "Great Lagoon",
+    "Nesting Cliffs",
+    "River Canyon",
+    "Crystal Cave",
+    "High Canopy Trail",
+    "Time Gate"
+   ],
+   "artRefs": [],
+   "hasThumb": false
+  },
+  {
+   "id": "prehistoric",
+   "name": "Prehistoric Dinosaur World",
+   "roadmapNo": 19,
+   "identity": "Ancient nature and dinosaurs",
+   "music": "Tribal percussion",
+   "status": "planned",
+   "playable": false,
+   "landmarks": [],
+   "artRefs": [],
+   "hasThumb": false
+  },
+  {
+   "id": "volcanic_funk",
+   "name": "Volcanic Funk Planet",
+   "roadmapNo": 20,
+   "identity": "Lava, music and volcanic landscapes",
+   "music": "Heavy funk",
+   "status": "planned",
+   "playable": false,
+   "landmarks": [],
+   "artRefs": [],
+   "hasThumb": false
+  },
+  {
+   "id": "da_nang",
+   "name": "Đà Nẵng — river city by the sea",
+   "roadmapNo": 21,
+   "identity": "Vietnamese coastal city: Hàn River, Dragon Bridge, My Khe beach",
+   "music": "Sunny travel beats, sea breeze",
+   "status": "playable",
+   "playable": true,
+   "landmarks": [
+    "Dragon Bridge (Cầu Rồng)",
+    "Hàn River & Love Pier",
+    "My Khe Beach (Biển Mỹ Khê)",
+    "Hàn Market",
+    "Da Nang Cathedral (Rooster Church)",
+    "Sơn Trà Night Market",
+    "Sun Wheel · Asia Park",
+    "Cồn Market",
+    "Sơn Trà peninsula & Lady Buddha",
+    "Marble Mountains"
+   ],
+   "artRefs": [],
+   "hasThumb": false
+  },
+  {
+   "id": "jerusalem",
+   "name": "Jerusalem · City of Gold",
+   "roadmapNo": 22,
+   "identity": "The real Old City: four quarters, 7 gates, holy sites, Mamilla, Mahane Yehuda, Mount of Olives",
+   "music": "Maqam Hijaz, oud plucks, darbuka",
+   "status": "playable",
+   "playable": true,
+   "landmarks": [
+    "Jaffa Gate",
+    "Old City walls & 4 quarters",
+    "Temple Mount · Dome of the Rock",
+    "Western Wall plaza",
+    "Church of the Holy Sepulchre",
+    "Tower of David",
+    "Covered souk alleys",
+    "Mamilla Avenue",
+    "Mahane Yehuda Market",
+    "Mount Zion",
+    "Mount of Olives & Kidron"
+   ],
+   "artRefs": [],
+   "hasThumb": false
+  },
+  {
+   "id": "judean_desert",
+   "name": "Judean Desert · Dead Sea",
+   "roadmapNo": 23,
+   "identity": "Salt shore, Ein Gedi oasis, Masada, Qumran caves, Bedouin camp, desert patrol",
+   "music": "Desert maqam, sparse darbuka",
+   "status": "playable",
+   "playable": true,
+   "landmarks": [
+    "Dead Sea shore (float!)",
+    "Ein Gedi oasis & waterfall",
+    "Masada mesa & Roman ramp",
+    "Cable car",
+    "Qumran caves",
+    "Bedouin camp (sage tea, camel)",
+    "Desert patrol outpost",
+    "Beach kiosk & mud baths",
+    "Salt pillars",
+    "Route 90 bus stop"
+   ],
+   "artRefs": [],
+   "hasThumb": false
+  },
+  {
+   "id": "somatra",
+   "name": "Somatra - The Flower Maze Planet",
+   "roadmapNo": null,
+   "identity": "Flower labyrinths, giant plants, crystal caves",
+   "music": "Psychedelic jungle percussion",
+   "status": "planned",
+   "playable": false,
+   "landmarks": [
+    "Orchid Labyrinth",
+    "Lotus Spire",
+    "Mushroom Gardens",
+    "Emerald Falls",
+    "River of Colors",
+    "Crystal Caves",
+    "Skyroot Village",
+    "Canopy Rave",
+    "Portal"
+   ],
+   "artRefs": [
+    "Apeverse Somatra_ The Flower Maze Planet.png"
+   ],
+   "hasThumb": true
+  },
+  {
+   "id": "neon_nexus",
+   "name": "Neon Nexus - Virtual Vegas",
+   "roadmapNo": null,
+   "identity": "Neon arcades and holographic arenas (fictional points only)",
+   "music": "Neon funk",
+   "status": "planned",
+   "playable": false,
+   "landmarks": [],
+   "artRefs": [
+    "Galactic Neon Market City-4.png"
+   ],
+   "hasThumb": true
+  },
+  {
+   "id": "quantum_ziggurat",
+   "name": "Quantum Ziggurat",
+   "roadmapNo": null,
+   "identity": "Galactic casino pyramids (fictional points only)",
+   "music": "Space lounge",
+   "status": "planned",
+   "playable": false,
+   "landmarks": [],
+   "artRefs": [
+    "Quantum Ziggurat_ Galactic Casino World.png"
+   ],
+   "hasThumb": true
+  },
+  {
+   "id": "alien_maze_x9",
+   "name": "Alien Maze Planet X-9",
+   "roadmapNo": null,
+   "identity": "Twisting routes, Crystal Gardens, Gravity Club",
+   "music": "Strange harmonies",
+   "status": "planned",
+   "playable": false,
+   "landmarks": [],
+   "artRefs": [
+    "Apeverse Alien Maze Planet X-9.png"
+   ],
+   "hasThumb": true
+  },
+  {
+   "id": "verdalux",
+   "name": "Verdalux (jungle moon, V0.8 legacy)",
+   "roadmapNo": null,
+   "identity": "Preserved V0.8 location: Grakk and the Drum Log",
+   "music": "Drum log and moss tones",
+   "status": "playable",
+   "playable": true,
+   "landmarks": [
+    "Glow-trees",
+    "Drum Log",
+    "Grakk",
+    "Portal gate"
+   ],
+   "artRefs": [],
+   "hasThumb": false
+  },
+  {
+   "id": "koh_tao",
+   "name": "Koh Tao",
+   "roadmapNo": null,
+   "identity": "Small Thai dive island: Sairee Beach, the walking lane, a snorkel reef off the sand, granite boulders, Mae Haad pier",
+   "music": "Beach-bar reggae, waves, longtail engines, geckos at night",
+   "status": "playable",
+   "playable": true,
+   "landmarks": [
+    "Sairee Beach",
+    "Sairee walking lane",
+    "Blue Turtle Divers",
+    "House reef",
+    "Firefly Beach Bar (fire show)",
+    "Sairee viewpoint",
+    "Mae Haad pier"
+   ],
+   "artRefs": [],
+   "hasThumb": false
+  },
+  {
+   "id": "amsterdam",
+   "name": "Amsterdam",
+   "roadmapNo": null,
+   "identity": "Present-day canal city: Centraal Station, Damrak, Dam Square, the Singel and Herengracht canals with walkable bridges, the Jordaan lane",
+   "music": "Brown-café acoustic sets, live bands at De Waterkant, King’s Day DJ boats, tram bells and bike bells",
+   "status": "playable",
+   "playable": true,
+   "landmarks": [
+    "Centraal Station",
+    "Damrak + the Damrak basin",
+    "Dam Square (palace, monument)",
+    "Singel + Herengracht canals (7 bridges)",
+    "Jordaan lane",
+    "Café 't Gouden Kraantje",
+    "Coffeeshop De Blauwe Lantaarn",
+    "Groove Dealers Platen",
+    "De Waterkant"
+   ],
+   "artRefs": [
+    "atlas/REFERENCE_MAPS/amsterdam_present.png (mood only)"
+   ],
+   "hasThumb": false
+  },
+  {
+   "id": "tokyo",
+   "name": "Tokyo",
+   "roadmapNo": null,
+   "identity": "Present-day Shibuya: the scramble crossing under giant screens, Center Gai, lantern-lit yokochō under the railway, an Inari shrine; one stop up the Loop Line to Harajuku and Takeshita Street",
+   "music": "Live-house rock, late DJ sets, jazz-kissa records, taiko and Bon Odori, crossing chirps and train jingles",
+   "status": "playable",
+   "playable": true,
+   "landmarks": [
+    "Shibuya Scramble Crossing",
+    "Haru statue",
+    "Center Gai",
+    "Chōchin Yokochō",
+    "Inari shrine",
+    "Live House SPACE NEKO",
+    "Jazz Kissa Kuroneko",
+    "Harajuku Station",
+    "Takeshita Street",
+    "Mori-no-Miya forest shrine"
+   ],
+   "artRefs": [
+    "Apeverse Tokyo_ Tradition Meets Futurism.png (mood only)"
+   ],
+   "hasThumb": false
+  },
+  {
+   "id": "paris",
+   "name": "Paris",
+   "roadmapNo": null,
+   "identity": "Present-day Seine + Saint-Germain: high stone quays and bouquinistes, the Pont Neuf, the Île with its cathedral, Haussmann boulevards, café terraces, a jazz cellar, Rue de Buci market, the Luxembourg garden, the Eiffel Tower on the skyline",
+   "music": "Jazz cellars, accordion on the métro, church bells, the Fête de la Musique on every corner",
+   "status": "playable",
+   "playable": true,
+   "landmarks": [
+    "Seine quays + bouquinistes",
+    "Pont Neuf",
+    "Cathedral on the Île",
+    "Boulevard Saint-Germain",
+    "Place + Café des Singes",
+    "Le Caveau des Singes (jazz)",
+    "Rue de Buci",
+    "Luxembourg garden",
+    "Eiffel Tower (skyline)"
+   ],
+   "artRefs": [
+    "Apeverse Paris_ Psychedelic Landmark Map.png (mood only)"
+   ],
+   "hasThumb": false
+  },
+  {
+   "id": "barcelona",
+   "name": "Barcelona",
+   "roadmapNo": null,
+   "identity": "Present-day Barcelona: the Eixample grid of chamfered blocks and Passeig de Gràcia, Plaça de Catalunya, La Rambla down to the port, the Gothic Quarter lanes and squares (cathedral, Pi, Sant Jaume, Reial), the Raval market hall, Via Laietana and the Born",
+   "music": "Rumba catalana, jazz in Plaça Reial, flamenco, the gralla and drums of La Mercè",
+   "status": "playable",
+   "playable": true,
+   "landmarks": [
+    "Plaça de Catalunya",
+    "Passeig de Gràcia + Casa Simi",
+    "La Rambla",
+    "Market hall",
+    "Cathedral",
+    "Plaça del Pi",
+    "Plaça Sant Jaume",
+    "Plaça Reial",
+    "Columbus column + Port Vell"
+   ],
+   "artRefs": [],
+   "hasThumb": false
+  },
+  {
+   "id": "sevilla",
+   "name": "Sevilla",
+   "roadmapNo": null,
+   "identity": "Present-day Sevilla: the Cathedral and Giralda, the Real Alcázar (walk in), the maze of Santa Cruz, Sierpes and the shopping streets, the Arenal and the Torre del Oro, Triana across the bridge, and the Real de la Feria",
+   "music": "Flamenco guitar and palmas from the tablao, sevillanas at the Feria, the Giralda’s bells, swifts over the plazas",
+   "status": "playable",
+   "playable": true,
+   "landmarks": [
+    "Catedral + La Giralda",
+    "Real Alcázar",
+    "Barrio de Santa Cruz",
+    "Plaza Nueva",
+    "Calle Sierpes",
+    "Torre del Oro",
+    "Puente de Triana",
+    "Mercado de Triana",
+    "Calle Betis",
+    "Real de la Feria"
+   ],
+   "artRefs": [],
+   "hasThumb": false
+  },
+  {
+   "id": "cadiz",
+   "name": "Cádiz",
+   "roadmapNo": null,
+   "identity": "The old town of Cádiz on its peninsula: a sea promenade all the way round, the 18th-century grid of narrow streets that end at the sea, El Pópulo's arches, La Viña, the golden-domed cathedral, Torre Tavira, La Caleta between two castles",
+   "music": "Chirigotas and comparsas, kazoos and bombo, alegrías at the peña, waves and gulls",
+   "status": "playable",
+   "playable": true,
+   "landmarks": [
+    "Catedral de Cádiz",
+    "Torre Tavira",
+    "Plaza de San Juan de Dios",
+    "Mercado Central",
+    "Gran Teatro Falla",
+    "Puerta de Tierra",
+    "Campo del Sur",
+    "La Caleta",
+    "Castillo de San Sebastián",
+    "Castillo de Santa Catalina"
+   ],
+   "artRefs": [],
+   "hasThumb": false
+  },
+  {
+   "id": "oaxaca",
+   "name": "Oaxaca",
+   "roadmapNo": null,
+   "identity": "Oaxaca de Juárez: the colonial grid in strong colours, the Zócalo and its bandstand, Macedonio Alcalá up to Santo Domingo, the markets (chapulines, mole, the grill aisle), barrio Jalatlaco's murals, the Cerro del Fortín, the Panteón General",
+   "music": "Banda in the bandstand, son istmeño and marimba, the comparsa's brass in Día de Muertos",
+   "status": "playable",
+   "playable": true,
+   "landmarks": [
+    "Zócalo",
+    "Catedral",
+    "Andador Macedonio Alcalá",
+    "Santo Domingo",
+    "Jardín Etnobotánico",
+    "Mercado Benito Juárez",
+    "Mercado 20 de Noviembre",
+    "Basílica de la Soledad",
+    "Jalatlaco",
+    "Cerro del Fortín",
+    "Panteón General"
+   ],
+   "artRefs": [],
+   "hasThumb": false
+  },
+  {
+   "id": "chefchaouen",
+   "name": "Chefchaouen",
+   "roadmapNo": null,
+   "identity": "The blue medina of Chefchaouen on its hillside: Bab el-Ain, the souk, Plaza Uta el-Hammam with the Kasbah and the Grand Mosque, winding blue lanes up to Ras El Maa's spring, the path to the Spanish Mosque",
+   "music": "Oud and darbuka, Andalusian nuba and Gnawa at Festival Alegría, the river at Ras El Maa",
+   "status": "playable",
+   "playable": true,
+   "landmarks": [
+    "Bab el-Ain",
+    "Souk",
+    "Plaza Uta el-Hammam",
+    "Kasbah",
+    "Grand Mosque",
+    "Ras El Maa",
+    "Spanish Mosque"
+   ],
+   "artRefs": [],
+   "hasThumb": false
+  },
+  {
+   "id": "rio",
+   "name": "Rio de Janeiro",
+   "roadmapNo": null,
+   "identity": "Copacabana and Leme: the beach and its wave-mosaic calçadão, Avenida Atlântica, the apartment-block grid, the Forte, the Pedra do Leme, the morros, the Sugar Loaf out to sea",
+   "music": "Samba de roda at the bar, the bateria of the Carnival bloco, waves and beach vendors",
+   "status": "playable",
+   "playable": true,
+   "landmarks": [
+    "Praia de Copacabana",
+    "Calçadão",
+    "Avenida Atlântica",
+    "Copacabana Palace",
+    "Forte de Copacabana",
+    "Pedra do Leme",
+    "Praça do Lido"
+   ],
+   "artRefs": [],
+   "hasThumb": false
+  }
+ ]
+}

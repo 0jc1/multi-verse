@@ -1,0 +1,2648 @@
+{
+ "format": "apeverse-shared/1",
+ "available": true,
+ "hair": [
+  {
+   "id": "short",
+   "name": {
+    "en": "Short",
+    "es": "Corto"
+   }
+  },
+  {
+   "id": "messy",
+   "name": {
+    "en": "Messy",
+    "es": "Despeinado"
+   }
+  },
+  {
+   "id": "blond",
+   "name": {
+    "en": "Surfer",
+    "es": "Surfero"
+   }
+  },
+  {
+   "id": "bun",
+   "name": {
+    "en": "Bun",
+    "es": "Moño"
+   }
+  },
+  {
+   "id": "long",
+   "name": {
+    "en": "Long",
+    "es": "Largo"
+   }
+  },
+  {
+   "id": "afro",
+   "name": {
+    "en": "Afro",
+    "es": "Afro"
+   }
+  },
+  {
+   "id": "bald",
+   "name": {
+    "en": "Bald",
+    "es": "Calvo"
+   }
+  },
+  {
+   "id": "cap",
+   "name": {
+    "en": "Cap + short",
+    "es": "Gorra + corto"
+   }
+  },
+  {
+   "id": "h_buzz",
+   "name": {
+    "en": "Buzz cut",
+    "es": "Rapado"
+   }
+  },
+  {
+   "id": "h_crew",
+   "name": {
+    "en": "Crew cut",
+    "es": "Corte militar"
+   }
+  },
+  {
+   "id": "h_fade",
+   "name": {
+    "en": "Fade",
+    "es": "Degradado"
+   }
+  },
+  {
+   "id": "h_undercut",
+   "name": {
+    "en": "Undercut",
+    "es": "Undercut"
+   }
+  },
+  {
+   "id": "h_quiff",
+   "name": {
+    "en": "Quiff",
+    "es": "Tupé"
+   }
+  },
+  {
+   "id": "h_pompadour",
+   "name": {
+    "en": "Pompadour",
+    "es": "Pompadour"
+   }
+  },
+  {
+   "id": "h_mohawk",
+   "name": {
+    "en": "Mohawk",
+    "es": "Cresta"
+   }
+  },
+  {
+   "id": "h_spiky",
+   "name": {
+    "en": "Spiky",
+    "es": "Pincho"
+   }
+  },
+  {
+   "id": "h_curly",
+   "name": {
+    "en": "Curls",
+    "es": "Rizos"
+   }
+  },
+  {
+   "id": "h_curlyTop",
+   "name": {
+    "en": "Curly top",
+    "es": "Rizos arriba"
+   }
+  },
+  {
+   "id": "h_afroPuffs",
+   "name": {
+    "en": "Afro puffs",
+    "es": "Moños afro"
+   }
+  },
+  {
+   "id": "h_topKnot",
+   "name": {
+    "en": "Top knot",
+    "es": "Moño alto"
+   }
+  },
+  {
+   "id": "h_ponytail",
+   "name": {
+    "en": "Ponytail",
+    "es": "Coleta"
+   }
+  },
+  {
+   "id": "h_highPony",
+   "name": {
+    "en": "High ponytail",
+    "es": "Coleta alta"
+   }
+  },
+  {
+   "id": "h_pigtails",
+   "name": {
+    "en": "Pigtails",
+    "es": "Dos coletas"
+   }
+  },
+  {
+   "id": "h_boxBraids",
+   "name": {
+    "en": "Box braids",
+    "es": "Trenzas"
+   }
+  },
+  {
+   "id": "h_cornrows",
+   "name": {
+    "en": "Cornrows",
+    "es": "Trenzas pegadas"
+   }
+  },
+  {
+   "id": "h_dreads",
+   "name": {
+    "en": "Dreadlocks",
+    "es": "Rastas"
+   }
+  },
+  {
+   "id": "h_locsUp",
+   "name": {
+    "en": "Locs up",
+    "es": "Rastas recogidas"
+   }
+  },
+  {
+   "id": "h_bob",
+   "name": {
+    "en": "Bob",
+    "es": "Bob"
+   }
+  },
+  {
+   "id": "h_longWavy",
+   "name": {
+    "en": "Long wavy",
+    "es": "Largo ondulado"
+   }
+  },
+  {
+   "id": "h_sidePart",
+   "name": {
+    "en": "Side part",
+    "es": "Raya al lado"
+   }
+  },
+  {
+   "id": "h_mullet",
+   "name": {
+    "en": "Mullet",
+    "es": "Mullet"
+   }
+  },
+  {
+   "id": "h_bangs",
+   "name": {
+    "en": "Bangs",
+    "es": "Flequillo"
+   }
+  },
+  {
+   "id": "h_shag",
+   "name": {
+    "en": "Shag",
+    "es": "Shag"
+   }
+  }
+ ],
+ "beards": [
+  {
+   "id": "",
+   "name": {
+    "en": "Clean shaven",
+    "es": "Afeitado"
+   }
+  },
+  {
+   "id": "stubble",
+   "name": {
+    "en": "Stubble",
+    "es": "Barba de días"
+   }
+  },
+  {
+   "id": "short",
+   "name": {
+    "en": "Short beard",
+    "es": "Barba corta"
+   }
+  },
+  {
+   "id": "full",
+   "name": {
+    "en": "Full beard",
+    "es": "Barba completa"
+   }
+  },
+  {
+   "id": "long",
+   "name": {
+    "en": "Long beard",
+    "es": "Barba larga"
+   }
+  },
+  {
+   "id": "boxed",
+   "name": {
+    "en": "Boxed beard",
+    "es": "Barba recortada"
+   }
+  },
+  {
+   "id": "goatee",
+   "name": {
+    "en": "Goatee",
+    "es": "Perilla"
+   }
+  },
+  {
+   "id": "vanDyke",
+   "name": {
+    "en": "Van Dyke",
+    "es": "Van Dyke"
+   }
+  },
+  {
+   "id": "circle",
+   "name": {
+    "en": "Circle beard",
+    "es": "Candado"
+   }
+  },
+  {
+   "id": "anchor",
+   "name": {
+    "en": "Anchor",
+    "es": "Ancla"
+   }
+  },
+  {
+   "id": "mustache",
+   "name": {
+    "en": "Mustache",
+    "es": "Bigote"
+   }
+  },
+  {
+   "id": "handlebar",
+   "name": {
+    "en": "Handlebar",
+    "es": "Manillar"
+   }
+  },
+  {
+   "id": "chevron",
+   "name": {
+    "en": "Chevron",
+    "es": "Chevron"
+   }
+  },
+  {
+   "id": "horseshoe",
+   "name": {
+    "en": "Horseshoe",
+    "es": "Herradura"
+   }
+  },
+  {
+   "id": "chinstrap",
+   "name": {
+    "en": "Chinstrap",
+    "es": "Barba de collar"
+   }
+  },
+  {
+   "id": "soulPatch",
+   "name": {
+    "en": "Soul patch",
+    "es": "Mosca"
+   }
+  },
+  {
+   "id": "muttonChops",
+   "name": {
+    "en": "Mutton chops",
+    "es": "Patillas"
+   }
+  },
+  {
+   "id": "viking",
+   "name": {
+    "en": "Viking braids",
+    "es": "Trenzas vikingas"
+   }
+  }
+ ],
+ "tops": [
+  {
+   "id": "ztoned",
+   "name": {
+    "en": "ZtonedApe tee",
+    "es": "Camiseta ZtonedApe"
+   },
+   "spec": {
+    "decal": "ztoned",
+    "col": "#f0ece4"
+   },
+   "price": 35,
+   "tag": "tee"
+  },
+  {
+   "id": "giant",
+   "name": {
+    "en": "Giant Hostel tee",
+    "es": "Camiseta Giant Hostel"
+   },
+   "spec": {
+    "decal": "giant",
+    "col": "#f0ece4"
+   },
+   "price": 30,
+   "tag": "tee"
+  },
+  {
+   "id": "oneLove",
+   "name": {
+    "en": "One Love tee",
+    "es": "Camiseta One Love"
+   },
+   "spec": {
+    "decal": "oneLove",
+    "fab": "reggae"
+   },
+   "price": 30,
+   "tag": "tee"
+  },
+  {
+   "id": "plain",
+   "name": {
+    "en": "Plain tee",
+    "es": "Camiseta lisa"
+   },
+   "spec": {
+    "col": "C"
+   },
+   "price": 15,
+   "tag": "tee"
+  },
+  {
+   "id": "hawaii",
+   "name": {
+    "en": "Hawaiian shirt",
+    "es": "Camisa hawaiana"
+   },
+   "spec": {
+    "fab": "hawaii"
+   },
+   "price": 40,
+   "tag": "shirt"
+  },
+  {
+   "id": "floral",
+   "name": {
+    "en": "Floral shirt",
+    "es": "Camisa de flores"
+   },
+   "spec": {
+    "fab": "floral"
+   },
+   "price": 40,
+   "tag": "shirt"
+  },
+  {
+   "id": "tiedye",
+   "name": {
+    "en": "Tie-dye",
+    "es": "Tie-dye"
+   },
+   "spec": {
+    "fab": "tiedye"
+   },
+   "price": 35,
+   "tag": "tee"
+  },
+  {
+   "id": "reggae",
+   "name": {
+    "en": "Reggae stripes",
+    "es": "Rayas reggae"
+   },
+   "spec": {
+    "fab": "reggae"
+   },
+   "price": 30,
+   "tag": "tee"
+  },
+  {
+   "id": "tank",
+   "name": {
+    "en": "Tank top",
+    "es": "Camiseta de tirantes"
+   },
+   "spec": {
+    "fab": "tank",
+    "sleeveless": true
+   },
+   "price": 20,
+   "tag": "tee"
+  },
+  {
+   "id": "tankPlain",
+   "name": {
+    "en": "Plain tank",
+    "es": "Tirantes lisa"
+   },
+   "spec": {
+    "col": "C",
+    "sleeveless": true,
+    "loose": 1.02
+   },
+   "price": 15,
+   "tag": "tee"
+  },
+  {
+   "id": "jersey",
+   "name": {
+    "en": "Basketball jersey",
+    "es": "Camiseta de baloncesto"
+   },
+   "spec": {
+    "col": "C",
+    "sleeveless": true,
+    "loose": 1.16
+   },
+   "price": 45,
+   "tag": "sport"
+  },
+  {
+   "id": "hoodie",
+   "name": {
+    "en": "Hoodie",
+    "es": "Sudadera"
+   },
+   "spec": {
+    "col": "C",
+    "o": {
+     "long": true,
+     "loose": 1.16
+    }
+   },
+   "price": 55,
+   "tag": "street"
+  },
+  {
+   "id": "trackTop",
+   "name": {
+    "en": "Track jacket",
+    "es": "Chaqueta de chándal"
+   },
+   "spec": {
+    "col": "C",
+    "o": {
+     "long": true,
+     "loose": 1.1
+    }
+   },
+   "price": 50,
+   "tag": "sport"
+  },
+  {
+   "id": "longsleeve",
+   "name": {
+    "en": "Long-sleeve tee",
+    "es": "Camiseta manga larga"
+   },
+   "spec": {
+    "col": "C",
+    "o": {
+     "long": true,
+     "loose": 1.06
+    }
+   },
+   "price": 25,
+   "tag": "tee"
+  },
+  {
+   "id": "oversize",
+   "name": {
+    "en": "Oversized tee",
+    "es": "Camiseta oversize"
+   },
+   "spec": {
+    "col": "C",
+    "loose": 1.2
+   },
+   "price": 30,
+   "tag": "street"
+  },
+  {
+   "id": "dressShirt",
+   "name": {
+    "en": "Dress shirt",
+    "es": "Camisa de vestir"
+   },
+   "spec": {
+    "col": "#f4f4f0",
+    "o": {
+     "long": true,
+     "loose": 1.03
+    }
+   },
+   "price": 45,
+   "tag": "formal"
+  },
+  {
+   "id": "suit",
+   "name": {
+    "en": "Suit jacket",
+    "es": "Americana"
+   },
+   "spec": {
+    "col": "C",
+    "o": {
+     "jacket": true
+    }
+   },
+   "price": 120,
+   "tag": "formal"
+  },
+  {
+   "id": "denimJacket",
+   "name": {
+    "en": "Denim jacket",
+    "es": "Chaqueta vaquera"
+   },
+   "spec": {
+    "col": "#3a5a8a",
+    "o": {
+     "jacket": true,
+     "loose": 1.12
+    }
+   },
+   "price": 85,
+   "tag": "street"
+  },
+  {
+   "id": "leather",
+   "name": {
+    "en": "Leather jacket",
+    "es": "Chaqueta de cuero"
+   },
+   "spec": {
+    "col": "#1a1412",
+    "o": {
+     "jacket": true,
+     "loose": 1.1
+    }
+   },
+   "price": 140,
+   "tag": "street"
+  },
+  {
+   "id": "summerDress",
+   "name": {
+    "en": "Summer dress",
+    "es": "Vestido de verano"
+   },
+   "spec": {
+    "fab": "floral",
+    "o": {
+     "robe": 0.55
+    }
+   },
+   "price": 70,
+   "tag": "dress"
+  },
+  {
+   "id": "dress",
+   "name": {
+    "en": "Dress",
+    "es": "Vestido"
+   },
+   "spec": {
+    "col": "C",
+    "o": {
+     "robe": 0.6
+    }
+   },
+   "price": 70,
+   "tag": "dress"
+  },
+  {
+   "id": "kaftan",
+   "name": {
+    "en": "Tie-dye kaftan",
+    "es": "Caftán tie-dye"
+   },
+   "spec": {
+    "fab": "tiedye",
+    "o": {
+     "robe": 0.9
+    }
+   },
+   "price": 60,
+   "tag": "dress"
+  },
+  {
+   "id": "eveningDress",
+   "name": {
+    "en": "Evening dress",
+    "es": "Vestido de noche"
+   },
+   "spec": {
+    "col": "C",
+    "o": {
+     "robe": 1
+    }
+   },
+   "price": 150,
+   "tag": "formal"
+  },
+  {
+   "id": "m_moonmelt_stay_mellow_tee",
+   "name": {
+    "en": "Stay Mellow",
+    "es": "Stay Mellow"
+   },
+   "spec": {
+    "print": "moonmelt_stay_mellow",
+    "col": "#f0ece4"
+   },
+   "price": 45,
+   "tag": "brand"
+  },
+  {
+   "id": "m_moonmelt_stay_mellow_hoodie",
+   "name": {
+    "en": "Stay Mellow",
+    "es": "Stay Mellow"
+   },
+   "spec": {
+    "print": "moonmelt_stay_mellow",
+    "col": "#f0ece4",
+    "o": {
+     "long": true,
+     "loose": 1.16
+    }
+   },
+   "price": 85,
+   "tag": "brand"
+  },
+  {
+   "id": "m_moonmelt_cosmic_campout_tee",
+   "name": {
+    "en": "Cosmic Campout",
+    "es": "Cosmic Campout"
+   },
+   "spec": {
+    "print": "moonmelt_cosmic_campout",
+    "col": "#f0ece4"
+   },
+   "price": 45,
+   "tag": "brand"
+  },
+  {
+   "id": "m_moonmelt_cosmic_campout_hoodie",
+   "name": {
+    "en": "Cosmic Campout",
+    "es": "Cosmic Campout"
+   },
+   "spec": {
+    "print": "moonmelt_cosmic_campout",
+    "col": "#f0ece4",
+    "o": {
+     "long": true,
+     "loose": 1.16
+    }
+   },
+   "price": 85,
+   "tag": "brand"
+  },
+  {
+   "id": "m_moonmelt_dream_route_tee",
+   "name": {
+    "en": "Dream Route",
+    "es": "Dream Route"
+   },
+   "spec": {
+    "print": "moonmelt_dream_route",
+    "col": "#f0ece4"
+   },
+   "price": 45,
+   "tag": "brand"
+  },
+  {
+   "id": "m_moonmelt_dream_route_hoodie",
+   "name": {
+    "en": "Dream Route",
+    "es": "Dream Route"
+   },
+   "spec": {
+    "print": "moonmelt_dream_route",
+    "col": "#f0ece4",
+    "o": {
+     "long": true,
+     "loose": 1.16
+    }
+   },
+   "price": 85,
+   "tag": "brand"
+  },
+  {
+   "id": "m_moonmelt_slow_orbit_tee",
+   "name": {
+    "en": "Slow Orbit",
+    "es": "Slow Orbit"
+   },
+   "spec": {
+    "print": "moonmelt_slow_orbit",
+    "col": "#f0ece4"
+   },
+   "price": 45,
+   "tag": "brand"
+  },
+  {
+   "id": "m_moonmelt_slow_orbit_hoodie",
+   "name": {
+    "en": "Slow Orbit",
+    "es": "Slow Orbit"
+   },
+   "spec": {
+    "print": "moonmelt_slow_orbit",
+    "col": "#f0ece4",
+    "o": {
+     "long": true,
+     "loose": 1.16
+    }
+   },
+   "price": 85,
+   "tag": "brand"
+  },
+  {
+   "id": "m_moonmelt_low_tide_high_mind_tee",
+   "name": {
+    "en": "Low Tide High Mind",
+    "es": "Low Tide High Mind"
+   },
+   "spec": {
+    "print": "moonmelt_low_tide_high_mind",
+    "col": "#f0ece4"
+   },
+   "price": 45,
+   "tag": "brand"
+  },
+  {
+   "id": "m_moonmelt_low_tide_high_mind_hoodie",
+   "name": {
+    "en": "Low Tide High Mind",
+    "es": "Low Tide High Mind"
+   },
+   "spec": {
+    "print": "moonmelt_low_tide_high_mind",
+    "col": "#f0ece4",
+    "o": {
+     "long": true,
+     "loose": 1.16
+    }
+   },
+   "price": 85,
+   "tag": "brand"
+  },
+  {
+   "id": "m_world_tokyo_tee",
+   "name": {
+    "en": "Tokyo",
+    "es": "Tokio"
+   },
+   "spec": {
+    "print": "world_tokyo",
+    "col": "#f0ece4"
+   },
+   "price": 45,
+   "tag": "brand"
+  },
+  {
+   "id": "m_world_tokyo_hoodie",
+   "name": {
+    "en": "Tokyo",
+    "es": "Tokio"
+   },
+   "spec": {
+    "print": "world_tokyo",
+    "col": "#f0ece4",
+    "o": {
+     "long": true,
+     "loose": 1.16
+    }
+   },
+   "price": 85,
+   "tag": "brand"
+  },
+  {
+   "id": "m_world_sevilla_tee",
+   "name": {
+    "en": "Sevilla",
+    "es": "Sevilla"
+   },
+   "spec": {
+    "print": "world_sevilla",
+    "col": "#f0ece4"
+   },
+   "price": 45,
+   "tag": "brand"
+  },
+  {
+   "id": "m_world_sevilla_hoodie",
+   "name": {
+    "en": "Sevilla",
+    "es": "Sevilla"
+   },
+   "spec": {
+    "print": "world_sevilla",
+    "col": "#f0ece4",
+    "o": {
+     "long": true,
+     "loose": 1.16
+    }
+   },
+   "price": 85,
+   "tag": "brand"
+  },
+  {
+   "id": "m_world_chefchaouen_tee",
+   "name": {
+    "en": "Chefchaouen",
+    "es": "Chefchaouen"
+   },
+   "spec": {
+    "print": "world_chefchaouen",
+    "col": "#f0ece4"
+   },
+   "price": 45,
+   "tag": "brand"
+  },
+  {
+   "id": "m_world_chefchaouen_hoodie",
+   "name": {
+    "en": "Chefchaouen",
+    "es": "Chefchaouen"
+   },
+   "spec": {
+    "print": "world_chefchaouen",
+    "col": "#f0ece4",
+    "o": {
+     "long": true,
+     "loose": 1.16
+    }
+   },
+   "price": 85,
+   "tag": "brand"
+  },
+  {
+   "id": "m_world_cadiz_tee",
+   "name": {
+    "en": "Cádiz",
+    "es": "Cádiz"
+   },
+   "spec": {
+    "print": "world_cadiz",
+    "col": "#f0ece4"
+   },
+   "price": 45,
+   "tag": "brand"
+  },
+  {
+   "id": "m_world_cadiz_hoodie",
+   "name": {
+    "en": "Cádiz",
+    "es": "Cádiz"
+   },
+   "spec": {
+    "print": "world_cadiz",
+    "col": "#f0ece4",
+    "o": {
+     "long": true,
+     "loose": 1.16
+    }
+   },
+   "price": 85,
+   "tag": "brand"
+  },
+  {
+   "id": "m_world_medellin_tee",
+   "name": {
+    "en": "Medellín",
+    "es": "Medellín"
+   },
+   "spec": {
+    "print": "world_medellin",
+    "col": "#f0ece4"
+   },
+   "price": 45,
+   "tag": "brand"
+  },
+  {
+   "id": "m_world_medellin_hoodie",
+   "name": {
+    "en": "Medellín",
+    "es": "Medellín"
+   },
+   "spec": {
+    "print": "world_medellin",
+    "col": "#f0ece4",
+    "o": {
+     "long": true,
+     "loose": 1.16
+    }
+   },
+   "price": 85,
+   "tag": "brand"
+  },
+  {
+   "id": "m_world_rio_tee",
+   "name": {
+    "en": "Rio de Janeiro",
+    "es": "Río de Janeiro"
+   },
+   "spec": {
+    "print": "world_rio",
+    "col": "#f0ece4"
+   },
+   "price": 45,
+   "tag": "brand"
+  },
+  {
+   "id": "m_world_rio_hoodie",
+   "name": {
+    "en": "Rio de Janeiro",
+    "es": "Río de Janeiro"
+   },
+   "spec": {
+    "print": "world_rio",
+    "col": "#f0ece4",
+    "o": {
+     "long": true,
+     "loose": 1.16
+    }
+   },
+   "price": 85,
+   "tag": "brand"
+  },
+  {
+   "id": "m_world_oaxaca_tee",
+   "name": {
+    "en": "Oaxaca",
+    "es": "Oaxaca"
+   },
+   "spec": {
+    "print": "world_oaxaca",
+    "col": "#f0ece4"
+   },
+   "price": 45,
+   "tag": "brand"
+  },
+  {
+   "id": "m_world_oaxaca_hoodie",
+   "name": {
+    "en": "Oaxaca",
+    "es": "Oaxaca"
+   },
+   "spec": {
+    "print": "world_oaxaca",
+    "col": "#f0ece4",
+    "o": {
+     "long": true,
+     "loose": 1.16
+    }
+   },
+   "price": 85,
+   "tag": "brand"
+  },
+  {
+   "id": "m_world_paris_tee",
+   "name": {
+    "en": "Paris",
+    "es": "París"
+   },
+   "spec": {
+    "print": "world_paris",
+    "col": "#f0ece4"
+   },
+   "price": 45,
+   "tag": "brand"
+  },
+  {
+   "id": "m_world_paris_hoodie",
+   "name": {
+    "en": "Paris",
+    "es": "París"
+   },
+   "spec": {
+    "print": "world_paris",
+    "col": "#f0ece4",
+    "o": {
+     "long": true,
+     "loose": 1.16
+    }
+   },
+   "price": 85,
+   "tag": "brand"
+  },
+  {
+   "id": "m_apeverse_coastal_daydream_tee",
+   "name": {
+    "en": "Coastal Daydream",
+    "es": "Ensueño Costero"
+   },
+   "spec": {
+    "print": "apeverse_coastal_daydream",
+    "col": "#f0ece4"
+   },
+   "price": 45,
+   "tag": "brand"
+  },
+  {
+   "id": "m_apeverse_coastal_daydream_hoodie",
+   "name": {
+    "en": "Coastal Daydream",
+    "es": "Ensueño Costero"
+   },
+   "spec": {
+    "print": "apeverse_coastal_daydream",
+    "col": "#f0ece4",
+    "o": {
+     "long": true,
+     "loose": 1.16
+    }
+   },
+   "price": 85,
+   "tag": "brand"
+  },
+  {
+   "id": "m_apeverse_sun_moon_tee",
+   "name": {
+    "en": "Sun & Moon",
+    "es": "Sol y Luna"
+   },
+   "spec": {
+    "print": "apeverse_sun_moon",
+    "col": "#f0ece4"
+   },
+   "price": 45,
+   "tag": "brand"
+  },
+  {
+   "id": "m_apeverse_sun_moon_hoodie",
+   "name": {
+    "en": "Sun & Moon",
+    "es": "Sol y Luna"
+   },
+   "spec": {
+    "print": "apeverse_sun_moon",
+    "col": "#f0ece4",
+    "o": {
+     "long": true,
+     "loose": 1.16
+    }
+   },
+   "price": 85,
+   "tag": "brand"
+  },
+  {
+   "id": "m_apeverse_tropical_fruits_tee",
+   "name": {
+    "en": "Tropical Fruits",
+    "es": "Frutas Tropicales"
+   },
+   "spec": {
+    "print": "apeverse_tropical_fruits",
+    "col": "#f0ece4"
+   },
+   "price": 45,
+   "tag": "brand"
+  },
+  {
+   "id": "m_apeverse_tropical_fruits_hoodie",
+   "name": {
+    "en": "Tropical Fruits",
+    "es": "Frutas Tropicales"
+   },
+   "spec": {
+    "print": "apeverse_tropical_fruits",
+    "col": "#f0ece4",
+    "o": {
+     "long": true,
+     "loose": 1.16
+    }
+   },
+   "price": 85,
+   "tag": "brand"
+  },
+  {
+   "id": "m_apeverse_blue_tides_tee",
+   "name": {
+    "en": "Blue Tides",
+    "es": "Mareas Azules"
+   },
+   "spec": {
+    "print": "apeverse_blue_tides",
+    "col": "#f0ece4"
+   },
+   "price": 45,
+   "tag": "brand"
+  },
+  {
+   "id": "m_apeverse_blue_tides_hoodie",
+   "name": {
+    "en": "Blue Tides",
+    "es": "Mareas Azules"
+   },
+   "spec": {
+    "print": "apeverse_blue_tides",
+    "col": "#f0ece4",
+    "o": {
+     "long": true,
+     "loose": 1.16
+    }
+   },
+   "price": 85,
+   "tag": "brand"
+  },
+  {
+   "id": "m_apeverse_sunny_groove_tee",
+   "name": {
+    "en": "Sunny Groove",
+    "es": "Ritmo Soleado"
+   },
+   "spec": {
+    "print": "apeverse_sunny_groove",
+    "col": "#f0ece4"
+   },
+   "price": 45,
+   "tag": "brand"
+  },
+  {
+   "id": "m_apeverse_sunny_groove_hoodie",
+   "name": {
+    "en": "Sunny Groove",
+    "es": "Ritmo Soleado"
+   },
+   "spec": {
+    "print": "apeverse_sunny_groove",
+    "col": "#f0ece4",
+    "o": {
+     "long": true,
+     "loose": 1.16
+    }
+   },
+   "price": 85,
+   "tag": "brand"
+  },
+  {
+   "id": "m_apeverse_ape_summer_tee",
+   "name": {
+    "en": "Ape Summer",
+    "es": "Verano Simio"
+   },
+   "spec": {
+    "print": "apeverse_ape_summer",
+    "col": "#f0ece4"
+   },
+   "price": 45,
+   "tag": "brand"
+  },
+  {
+   "id": "m_apeverse_ape_summer_hoodie",
+   "name": {
+    "en": "Ape Summer",
+    "es": "Verano Simio"
+   },
+   "spec": {
+    "print": "apeverse_ape_summer",
+    "col": "#f0ece4",
+    "o": {
+     "long": true,
+     "loose": 1.16
+    }
+   },
+   "price": 85,
+   "tag": "brand"
+  },
+  {
+   "id": "m_city_chiang_mai_tee",
+   "name": {
+    "en": "Chiang Mai",
+    "es": "Chiang Mai"
+   },
+   "spec": {
+    "print": "city_chiang_mai",
+    "col": "#f0ece4"
+   },
+   "price": 45,
+   "tag": "brand"
+  },
+  {
+   "id": "m_city_chiang_mai_hoodie",
+   "name": {
+    "en": "Chiang Mai",
+    "es": "Chiang Mai"
+   },
+   "spec": {
+    "print": "city_chiang_mai",
+    "col": "#f0ece4",
+    "o": {
+     "long": true,
+     "loose": 1.16
+    }
+   },
+   "price": 85,
+   "tag": "brand"
+  },
+  {
+   "id": "m_city_madrid_tee",
+   "name": {
+    "en": "Madrid",
+    "es": "Madrid"
+   },
+   "spec": {
+    "print": "city_madrid",
+    "col": "#f0ece4"
+   },
+   "price": 45,
+   "tag": "brand"
+  },
+  {
+   "id": "m_city_madrid_hoodie",
+   "name": {
+    "en": "Madrid",
+    "es": "Madrid"
+   },
+   "spec": {
+    "print": "city_madrid",
+    "col": "#f0ece4",
+    "o": {
+     "long": true,
+     "loose": 1.16
+    }
+   },
+   "price": 85,
+   "tag": "brand"
+  },
+  {
+   "id": "m_city_da_nang_tee",
+   "name": {
+    "en": "Da Nang",
+    "es": "Da Nang"
+   },
+   "spec": {
+    "print": "city_da_nang",
+    "col": "#f0ece4"
+   },
+   "price": 45,
+   "tag": "brand"
+  },
+  {
+   "id": "m_city_da_nang_hoodie",
+   "name": {
+    "en": "Da Nang",
+    "es": "Da Nang"
+   },
+   "spec": {
+    "print": "city_da_nang",
+    "col": "#f0ece4",
+    "o": {
+     "long": true,
+     "loose": 1.16
+    }
+   },
+   "price": 85,
+   "tag": "brand"
+  },
+  {
+   "id": "m_city_pai_tee",
+   "name": {
+    "en": "Pai",
+    "es": "Pai"
+   },
+   "spec": {
+    "print": "city_pai",
+    "col": "#f0ece4"
+   },
+   "price": 45,
+   "tag": "brand"
+  },
+  {
+   "id": "m_city_pai_hoodie",
+   "name": {
+    "en": "Pai",
+    "es": "Pai"
+   },
+   "spec": {
+    "print": "city_pai",
+    "col": "#f0ece4",
+    "o": {
+     "long": true,
+     "loose": 1.16
+    }
+   },
+   "price": 85,
+   "tag": "brand"
+  },
+  {
+   "id": "m_city_barcelona_tee",
+   "name": {
+    "en": "Barcelona",
+    "es": "Barcelona"
+   },
+   "spec": {
+    "print": "city_barcelona",
+    "col": "#f0ece4"
+   },
+   "price": 45,
+   "tag": "brand"
+  },
+  {
+   "id": "m_city_barcelona_hoodie",
+   "name": {
+    "en": "Barcelona",
+    "es": "Barcelona"
+   },
+   "spec": {
+    "print": "city_barcelona",
+    "col": "#f0ece4",
+    "o": {
+     "long": true,
+     "loose": 1.16
+    }
+   },
+   "price": 85,
+   "tag": "brand"
+  },
+  {
+   "id": "m_city_ibiza_tee",
+   "name": {
+    "en": "Ibiza",
+    "es": "Ibiza"
+   },
+   "spec": {
+    "print": "city_ibiza",
+    "col": "#f0ece4"
+   },
+   "price": 45,
+   "tag": "brand"
+  },
+  {
+   "id": "m_city_ibiza_hoodie",
+   "name": {
+    "en": "Ibiza",
+    "es": "Ibiza"
+   },
+   "spec": {
+    "print": "city_ibiza",
+    "col": "#f0ece4",
+    "o": {
+     "long": true,
+     "loose": 1.16
+    }
+   },
+   "price": 85,
+   "tag": "brand"
+  },
+  {
+   "id": "m_city_amsterdam_tee",
+   "name": {
+    "en": "Amsterdam",
+    "es": "Ámsterdam"
+   },
+   "spec": {
+    "print": "city_amsterdam",
+    "col": "#f0ece4"
+   },
+   "price": 45,
+   "tag": "brand"
+  },
+  {
+   "id": "m_city_amsterdam_hoodie",
+   "name": {
+    "en": "Amsterdam",
+    "es": "Ámsterdam"
+   },
+   "spec": {
+    "print": "city_amsterdam",
+    "col": "#f0ece4",
+    "o": {
+     "long": true,
+     "loose": 1.16
+    }
+   },
+   "price": 85,
+   "tag": "brand"
+  },
+  {
+   "id": "m_apeverse_same_sky_tee",
+   "name": {
+    "en": "Same Sky, Different Places",
+    "es": "Mismo Cielo, Distintos Lugares"
+   },
+   "spec": {
+    "print": "apeverse_same_sky",
+    "col": "#f0ece4"
+   },
+   "price": 45,
+   "tag": "brand"
+  },
+  {
+   "id": "m_apeverse_same_sky_hoodie",
+   "name": {
+    "en": "Same Sky, Different Places",
+    "es": "Mismo Cielo, Distintos Lugares"
+   },
+   "spec": {
+    "print": "apeverse_same_sky",
+    "col": "#f0ece4",
+    "o": {
+     "long": true,
+     "loose": 1.16
+    }
+   },
+   "price": 85,
+   "tag": "brand"
+  },
+  {
+   "id": "m_solterra_more_sun_tee",
+   "name": {
+    "en": "More Sun, Less Worries",
+    "es": "Más Sol, Menos Preocupaciones"
+   },
+   "spec": {
+    "print": "solterra_more_sun",
+    "col": "#f0ece4"
+   },
+   "price": 45,
+   "tag": "brand"
+  },
+  {
+   "id": "m_solterra_more_sun_hoodie",
+   "name": {
+    "en": "More Sun, Less Worries",
+    "es": "Más Sol, Menos Preocupaciones"
+   },
+   "spec": {
+    "print": "solterra_more_sun",
+    "col": "#f0ece4",
+    "o": {
+     "long": true,
+     "loose": 1.16
+    }
+   },
+   "price": 85,
+   "tag": "brand"
+  },
+  {
+   "id": "m_solterra_bloom_tee",
+   "name": {
+    "en": "Bloom Where You Are",
+    "es": "Florece Donde Estés"
+   },
+   "spec": {
+    "print": "solterra_bloom",
+    "col": "#f0ece4"
+   },
+   "price": 45,
+   "tag": "brand"
+  },
+  {
+   "id": "m_solterra_bloom_hoodie",
+   "name": {
+    "en": "Bloom Where You Are",
+    "es": "Florece Donde Estés"
+   },
+   "spec": {
+    "print": "solterra_bloom",
+    "col": "#f0ece4",
+    "o": {
+     "long": true,
+     "loose": 1.16
+    }
+   },
+   "price": 85,
+   "tag": "brand"
+  },
+  {
+   "id": "m_solterra_good_energy_club_tee",
+   "name": {
+    "en": "Good Energy Club",
+    "es": "Club de la Buena Energía"
+   },
+   "spec": {
+    "print": "solterra_good_energy_club",
+    "col": "#f0ece4"
+   },
+   "price": 45,
+   "tag": "brand"
+  },
+  {
+   "id": "m_solterra_good_energy_club_hoodie",
+   "name": {
+    "en": "Good Energy Club",
+    "es": "Club de la Buena Energía"
+   },
+   "spec": {
+    "print": "solterra_good_energy_club",
+    "col": "#f0ece4",
+    "o": {
+     "long": true,
+     "loose": 1.16
+    }
+   },
+   "price": 85,
+   "tag": "brand"
+  },
+  {
+   "id": "m_solterra_nature_heals_tee",
+   "name": {
+    "en": "Nature Heals",
+    "es": "La Naturaleza Sana"
+   },
+   "spec": {
+    "print": "solterra_nature_heals",
+    "col": "#f0ece4"
+   },
+   "price": 45,
+   "tag": "brand"
+  },
+  {
+   "id": "m_solterra_nature_heals_hoodie",
+   "name": {
+    "en": "Nature Heals",
+    "es": "La Naturaleza Sana"
+   },
+   "spec": {
+    "print": "solterra_nature_heals",
+    "col": "#f0ece4",
+    "o": {
+     "long": true,
+     "loose": 1.16
+    }
+   },
+   "price": 85,
+   "tag": "brand"
+  },
+  {
+   "id": "m_solterra_slow_travel_tee",
+   "name": {
+    "en": "Slow Travel, Deeper Moments",
+    "es": "Viaje Lento, Momentos Profundos"
+   },
+   "spec": {
+    "print": "solterra_slow_travel",
+    "col": "#f0ece4"
+   },
+   "price": 45,
+   "tag": "brand"
+  },
+  {
+   "id": "m_solterra_slow_travel_hoodie",
+   "name": {
+    "en": "Slow Travel, Deeper Moments",
+    "es": "Viaje Lento, Momentos Profundos"
+   },
+   "spec": {
+    "print": "solterra_slow_travel",
+    "col": "#f0ece4",
+    "o": {
+     "long": true,
+     "loose": 1.16
+    }
+   },
+   "price": 85,
+   "tag": "brand"
+  },
+  {
+   "id": "m_solterra_stay_wild_tee",
+   "name": {
+    "en": "Stay Wild",
+    "es": "Sigue Salvaje"
+   },
+   "spec": {
+    "print": "solterra_stay_wild",
+    "col": "#f0ece4"
+   },
+   "price": 45,
+   "tag": "brand"
+  },
+  {
+   "id": "m_solterra_stay_wild_hoodie",
+   "name": {
+    "en": "Stay Wild",
+    "es": "Sigue Salvaje"
+   },
+   "spec": {
+    "print": "solterra_stay_wild",
+    "col": "#f0ece4",
+    "o": {
+     "long": true,
+     "loose": 1.16
+    }
+   },
+   "price": 85,
+   "tag": "brand"
+  },
+  {
+   "id": "m_solterra_life_outside_tee",
+   "name": {
+    "en": "Life Is Better Outside",
+    "es": "La Vida Es Mejor Fuera"
+   },
+   "spec": {
+    "print": "solterra_life_outside",
+    "col": "#f0ece4"
+   },
+   "price": 45,
+   "tag": "brand"
+  },
+  {
+   "id": "m_solterra_life_outside_hoodie",
+   "name": {
+    "en": "Life Is Better Outside",
+    "es": "La Vida Es Mejor Fuera"
+   },
+   "spec": {
+    "print": "solterra_life_outside",
+    "col": "#f0ece4",
+    "o": {
+     "long": true,
+     "loose": 1.16
+    }
+   },
+   "price": 85,
+   "tag": "brand"
+  },
+  {
+   "id": "m_solterra_good_people_tee",
+   "name": {
+    "en": "Good People, Better Days",
+    "es": "Buena Gente, Mejores Días"
+   },
+   "spec": {
+    "print": "solterra_good_people",
+    "col": "#f0ece4"
+   },
+   "price": 45,
+   "tag": "brand"
+  },
+  {
+   "id": "m_solterra_good_people_hoodie",
+   "name": {
+    "en": "Good People, Better Days",
+    "es": "Buena Gente, Mejores Días"
+   },
+   "spec": {
+    "print": "solterra_good_people",
+    "col": "#f0ece4",
+    "o": {
+     "long": true,
+     "loose": 1.16
+    }
+   },
+   "price": 85,
+   "tag": "brand"
+  },
+  {
+   "id": "m_ztonedape_bud_tee",
+   "name": {
+    "en": "Boombox Bud",
+    "es": "Cogollo Boombox"
+   },
+   "spec": {
+    "print": "ztonedape_bud",
+    "col": "#f0ece4"
+   },
+   "price": 45,
+   "tag": "brand"
+  },
+  {
+   "id": "m_ztonedape_bud_hoodie",
+   "name": {
+    "en": "Boombox Bud",
+    "es": "Cogollo Boombox"
+   },
+   "spec": {
+    "print": "ztonedape_bud",
+    "col": "#f0ece4",
+    "o": {
+     "long": true,
+     "loose": 1.16
+    }
+   },
+   "price": 85,
+   "tag": "brand"
+  },
+  {
+   "id": "m_ztonedape_dj_tee",
+   "name": {
+    "en": "Ztoned DJ",
+    "es": "DJ Ztoned"
+   },
+   "spec": {
+    "print": "ztonedape_dj",
+    "col": "#f0ece4"
+   },
+   "price": 45,
+   "tag": "brand"
+  },
+  {
+   "id": "m_ztonedape_dj_hoodie",
+   "name": {
+    "en": "Ztoned DJ",
+    "es": "DJ Ztoned"
+   },
+   "spec": {
+    "print": "ztonedape_dj",
+    "col": "#f0ece4",
+    "o": {
+     "long": true,
+     "loose": 1.16
+    }
+   },
+   "price": 85,
+   "tag": "brand"
+  },
+  {
+   "id": "m_ztonedape_bamb_polka_tee",
+   "name": {
+    "en": "BAMB (polka letters)",
+    "es": "BAMB (letras de lunares)"
+   },
+   "spec": {
+    "print": "ztonedape_bamb_polka",
+    "col": "#f0ece4"
+   },
+   "price": 45,
+   "tag": "brand"
+  },
+  {
+   "id": "m_ztonedape_bamb_polka_hoodie",
+   "name": {
+    "en": "BAMB (polka letters)",
+    "es": "BAMB (letras de lunares)"
+   },
+   "spec": {
+    "print": "ztonedape_bamb_polka",
+    "col": "#f0ece4",
+    "o": {
+     "long": true,
+     "loose": 1.16
+    }
+   },
+   "price": 85,
+   "tag": "brand"
+  },
+  {
+   "id": "m_ztonedape_bamb_white_tee",
+   "name": {
+    "en": "BAMB (white letters)",
+    "es": "BAMB (letras blancas)"
+   },
+   "spec": {
+    "print": "ztonedape_bamb_white",
+    "col": "#f0ece4"
+   },
+   "price": 45,
+   "tag": "brand"
+  },
+  {
+   "id": "m_ztonedape_bamb_white_hoodie",
+   "name": {
+    "en": "BAMB (white letters)",
+    "es": "BAMB (letras blancas)"
+   },
+   "spec": {
+    "print": "ztonedape_bamb_white",
+    "col": "#f0ece4",
+    "o": {
+     "long": true,
+     "loose": 1.16
+    }
+   },
+   "price": 85,
+   "tag": "brand"
+  },
+  {
+   "id": "m_solterra_sunshine_waves_tee",
+   "name": {
+    "en": "Waves",
+    "es": "Olas"
+   },
+   "spec": {
+    "print": "solterra_sunshine_waves",
+    "col": "#f0ece4"
+   },
+   "price": 45,
+   "tag": "brand"
+  },
+  {
+   "id": "m_solterra_sunshine_waves_hoodie",
+   "name": {
+    "en": "Waves",
+    "es": "Olas"
+   },
+   "spec": {
+    "print": "solterra_sunshine_waves",
+    "col": "#f0ece4",
+    "o": {
+     "long": true,
+     "loose": 1.16
+    }
+   },
+   "price": 85,
+   "tag": "brand"
+  },
+  {
+   "id": "m_solterra_sunshine_cat_nap_tee",
+   "name": {
+    "en": "Cat Nap",
+    "es": "Siesta Gatuna"
+   },
+   "spec": {
+    "print": "solterra_sunshine_cat_nap",
+    "col": "#f0ece4"
+   },
+   "price": 45,
+   "tag": "brand"
+  },
+  {
+   "id": "m_solterra_sunshine_cat_nap_hoodie",
+   "name": {
+    "en": "Cat Nap",
+    "es": "Siesta Gatuna"
+   },
+   "spec": {
+    "print": "solterra_sunshine_cat_nap",
+    "col": "#f0ece4",
+    "o": {
+     "long": true,
+     "loose": 1.16
+    }
+   },
+   "price": 85,
+   "tag": "brand"
+  },
+  {
+   "id": "m_solterra_sunshine_evening_breeze_tee",
+   "name": {
+    "en": "Evening Breeze",
+    "es": "Brisa de la Tarde"
+   },
+   "spec": {
+    "print": "solterra_sunshine_evening_breeze",
+    "col": "#f0ece4"
+   },
+   "price": 45,
+   "tag": "brand"
+  },
+  {
+   "id": "m_solterra_sunshine_evening_breeze_hoodie",
+   "name": {
+    "en": "Evening Breeze",
+    "es": "Brisa de la Tarde"
+   },
+   "spec": {
+    "print": "solterra_sunshine_evening_breeze",
+    "col": "#f0ece4",
+    "o": {
+     "long": true,
+     "loose": 1.16
+    }
+   },
+   "price": 85,
+   "tag": "brand"
+  },
+  {
+   "id": "m_solterra_sunshine_sunny_cat_tee",
+   "name": {
+    "en": "Sunny Cat",
+    "es": "Gato Soleado"
+   },
+   "spec": {
+    "print": "solterra_sunshine_sunny_cat",
+    "col": "#f0ece4"
+   },
+   "price": 45,
+   "tag": "brand"
+  },
+  {
+   "id": "m_solterra_sunshine_sunny_cat_hoodie",
+   "name": {
+    "en": "Sunny Cat",
+    "es": "Gato Soleado"
+   },
+   "spec": {
+    "print": "solterra_sunshine_sunny_cat",
+    "col": "#f0ece4",
+    "o": {
+     "long": true,
+     "loose": 1.16
+    }
+   },
+   "price": 85,
+   "tag": "brand"
+  },
+  {
+   "id": "m_swag_classic_tee",
+   "name": {
+    "en": "SWAG Classic",
+    "es": "SWAG Clásico"
+   },
+   "spec": {
+    "print": "swag_classic",
+    "col": "#f0ece4"
+   },
+   "price": 45,
+   "tag": "brand"
+  },
+  {
+   "id": "m_swag_tiedye_tee",
+   "name": {
+    "en": "SWAG Tie-Dye Swirl",
+    "es": "SWAG Remolino Tie-Dye"
+   },
+   "spec": {
+    "print": "swag_tiedye",
+    "col": "#f0ece4"
+   },
+   "price": 45,
+   "tag": "brand"
+  },
+  {
+   "id": "m_swag_crown_tag_tee",
+   "name": {
+    "en": "SWAG Crown Tag",
+    "es": "SWAG Firma con Corona"
+   },
+   "spec": {
+    "print": "swag_crown_tag",
+    "col": "#f0ece4"
+   },
+   "price": 45,
+   "tag": "brand"
+  },
+  {
+   "id": "m_swag_higher_tee",
+   "name": {
+    "en": "SWAG Higher Thinking",
+    "es": "SWAG Pensar Más Alto"
+   },
+   "spec": {
+    "print": "swag_higher",
+    "col": "#f0ece4"
+   },
+   "price": 45,
+   "tag": "brand"
+  },
+  {
+   "id": "m_swag_palms_tee",
+   "name": {
+    "en": "SWAG Palm Sunset",
+    "es": "SWAG Atardecer de Palmeras"
+   },
+   "spec": {
+    "print": "swag_palms",
+    "col": "#f0ece4"
+   },
+   "price": 45,
+   "tag": "brand"
+  },
+  {
+   "id": "m_swag_alien_tee",
+   "name": {
+    "en": "SWAG Alien Peace",
+    "es": "SWAG Paz Alienígena"
+   },
+   "spec": {
+    "print": "swag_alien",
+    "col": "#f0ece4"
+   },
+   "price": 45,
+   "tag": "brand"
+  }
+ ],
+ "bottoms": [
+  {
+   "id": "denim",
+   "name": {
+    "en": "Jeans",
+    "es": "Vaqueros"
+   },
+   "spec": {
+    "kind": "denim",
+    "col": "#2c3a5a"
+   },
+   "price": 50
+  },
+  {
+   "id": "blackJeans",
+   "name": {
+    "en": "Black jeans",
+    "es": "Vaqueros negros"
+   },
+   "spec": {
+    "kind": "denim",
+    "col": "#1a1a22"
+   },
+   "price": 50
+  },
+  {
+   "id": "twill",
+   "name": {
+    "en": "Chinos",
+    "es": "Chinos"
+   },
+   "spec": {
+    "col": "#c8b088"
+   },
+   "price": 45
+  },
+  {
+   "id": "cargo",
+   "name": {
+    "en": "Cargo trousers",
+    "es": "Pantalón cargo"
+   },
+   "spec": {
+    "col": "#5a5a3a",
+    "loose": 1.12
+   },
+   "price": 55
+  },
+  {
+   "id": "sweat",
+   "name": {
+    "en": "Sweatpants",
+    "es": "Pantalón de chándal"
+   },
+   "spec": {
+    "col": "#7a7a82",
+    "loose": 1.16
+   },
+   "price": 35
+  },
+  {
+   "id": "track",
+   "name": {
+    "en": "Track pants",
+    "es": "Pantalón deportivo"
+   },
+   "spec": {
+    "col": "#1a1a1e",
+    "loose": 1.1
+   },
+   "price": 35
+  },
+  {
+   "id": "linen",
+   "name": {
+    "en": "Linen trousers",
+    "es": "Pantalón de lino"
+   },
+   "spec": {
+    "col": "#e8e0d0",
+    "loose": 1.12
+   },
+   "price": 45
+  },
+  {
+   "id": "suitTrousers",
+   "name": {
+    "en": "Suit trousers",
+    "es": "Pantalón de traje"
+   },
+   "spec": {
+    "col": "#22222a",
+    "loose": 1.02
+   },
+   "price": 70
+  },
+  {
+   "id": "elephant",
+   "name": {
+    "en": "Elephant pants",
+    "es": "Pantalón de elefantes"
+   },
+   "spec": {
+    "fab": "elephant"
+   },
+   "price": 40
+  },
+  {
+   "id": "shorts",
+   "name": {
+    "en": "Shorts",
+    "es": "Pantalón corto"
+   },
+   "spec": {
+    "col": "#3a3a52",
+    "shorts": true
+   },
+   "price": 25
+  },
+  {
+   "id": "cargoShorts",
+   "name": {
+    "en": "Cargo shorts",
+    "es": "Bermudas cargo"
+   },
+   "spec": {
+    "col": "#5a5a3a",
+    "shorts": true,
+    "loose": 1.18
+   },
+   "price": 30
+  },
+  {
+   "id": "denimShorts",
+   "name": {
+    "en": "Denim shorts",
+    "es": "Shorts vaqueros"
+   },
+   "spec": {
+    "kind": "denim",
+    "col": "#4a6a9a",
+    "shorts": true
+   },
+   "price": 30
+  }
+ ],
+ "shoes": [
+  {
+   "id": "sneaker",
+   "name": {
+    "en": "White sneakers",
+    "es": "Zapatillas blancas"
+   },
+   "spec": {
+    "foot": "sneaker",
+    "shoe": "#f0f0f0"
+   },
+   "price": 60
+  },
+  {
+   "id": "sneakerBlack",
+   "name": {
+    "en": "Black sneakers",
+    "es": "Zapatillas negras"
+   },
+   "spec": {
+    "foot": "sneaker",
+    "shoe": "#1a1a1e"
+   },
+   "price": 60
+  },
+  {
+   "id": "sneakerRed",
+   "name": {
+    "en": "Red sneakers",
+    "es": "Zapatillas rojas"
+   },
+   "spec": {
+    "foot": "sneaker",
+    "shoe": "#d83a3a"
+   },
+   "price": 70
+  },
+  {
+   "id": "hiTops",
+   "name": {
+    "en": "High-tops",
+    "es": "Botas altas deportivas"
+   },
+   "spec": {
+    "foot": "sneaker",
+    "boots": true,
+    "shoe": "#f0ece4"
+   },
+   "price": 85
+  },
+  {
+   "id": "boots",
+   "name": {
+    "en": "Boots",
+    "es": "Botas"
+   },
+   "spec": {
+    "foot": "sneaker",
+    "boots": true,
+    "shoe": "#5a3a22"
+   },
+   "price": 90
+  },
+  {
+   "id": "workBoots",
+   "name": {
+    "en": "Work boots",
+    "es": "Botas de trabajo"
+   },
+   "spec": {
+    "foot": "sneaker",
+    "boots": true,
+    "shoe": "#8a6a3a"
+   },
+   "price": 80
+  },
+  {
+   "id": "flip",
+   "name": {
+    "en": "Flip-flops",
+    "es": "Chanclas"
+   },
+   "spec": {
+    "foot": "flip",
+    "shoe": "#2a2622"
+   },
+   "price": 10
+  },
+  {
+   "id": "sandals",
+   "name": {
+    "en": "Sandals",
+    "es": "Sandalias"
+   },
+   "spec": {
+    "foot": "flip",
+    "shoe": "#7a5232"
+   },
+   "price": 30
+  },
+  {
+   "id": "slides",
+   "name": {
+    "en": "Slides",
+    "es": "Chanclas de pala"
+   },
+   "spec": {
+    "foot": "flip",
+    "shoe": "#4a5a3a"
+   },
+   "price": 25
+  }
+ ],
+ "hats": [
+  {
+   "id": "",
+   "name": {
+    "en": "No hat",
+    "es": "Sin sombrero"
+   },
+   "price": 0
+  },
+  {
+   "id": "cap",
+   "name": {
+    "en": "Cap",
+    "es": "Gorra"
+   },
+   "price": 25
+  },
+  {
+   "id": "beanie",
+   "name": {
+    "en": "Beanie",
+    "es": "Gorro"
+   },
+   "price": 20
+  },
+  {
+   "id": "bucket",
+   "name": {
+    "en": "Bucket hat",
+    "es": "Gorro de pescador"
+   },
+   "price": 30
+  },
+  {
+   "id": "kufi",
+   "name": {
+    "en": "Kufi",
+    "es": "Kufi"
+   },
+   "price": 20
+  }
+ ],
+ "eyewear": [
+  {
+   "id": "",
+   "name": {
+    "en": "None",
+    "es": "Nada"
+   },
+   "price": 0
+  },
+  {
+   "id": "clear",
+   "name": {
+    "en": "Glasses",
+    "es": "Gafas"
+   },
+   "price": 40
+  },
+  {
+   "id": "gold",
+   "name": {
+    "en": "Gold frames",
+    "es": "Montura dorada"
+   },
+   "price": 60
+  },
+  {
+   "id": "sun",
+   "name": {
+    "en": "Sunglasses",
+    "es": "Gafas de sol"
+   },
+   "price": 45
+  },
+  {
+   "id": "aviator",
+   "name": {
+    "en": "Gold sunglasses",
+    "es": "Gafas de sol doradas"
+   },
+   "price": 70
+  }
+ ],
+ "neck": [
+  {
+   "id": "",
+   "name": {
+    "en": "None",
+    "es": "Nada"
+   },
+   "price": 0
+  },
+  {
+   "id": "gold",
+   "name": {
+    "en": "Gold chain",
+    "es": "Cadena de oro"
+   },
+   "price": 150
+  },
+  {
+   "id": "silver",
+   "name": {
+    "en": "Silver chain",
+    "es": "Cadena de plata"
+   },
+   "price": 90
+  }
+ ],
+ "ears": [
+  {
+   "id": "",
+   "name": {
+    "en": "None",
+    "es": "Nada"
+   },
+   "price": 0
+  },
+  {
+   "id": "gold",
+   "name": {
+    "en": "Gold hoops",
+    "es": "Aros dorados"
+   },
+   "price": 60
+  },
+  {
+   "id": "silver",
+   "name": {
+    "en": "Silver hoops",
+    "es": "Aros plateados"
+   },
+   "price": 40
+  }
+ ],
+ "back": [
+  {
+   "id": "",
+   "name": {
+    "en": "None",
+    "es": "Nada"
+   },
+   "price": 0
+  },
+  {
+   "id": "blue",
+   "name": {
+    "en": "Backpack (blue)",
+    "es": "Mochila (azul)"
+   },
+   "price": 55
+  },
+  {
+   "id": "black",
+   "name": {
+    "en": "Backpack (black)",
+    "es": "Mochila (negra)"
+   },
+   "price": 55
+  },
+  {
+   "id": "red",
+   "name": {
+    "en": "Backpack (red)",
+    "es": "Mochila (roja)"
+   },
+   "price": 55
+  }
+ ],
+ "builds": [
+  {
+   "id": "slim",
+   "name": {
+    "en": "Slim",
+    "es": "Delgado"
+   },
+   "scale": 0.93
+  },
+  {
+   "id": "average",
+   "name": {
+    "en": "Average",
+    "es": "Normal"
+   },
+   "scale": 1
+  },
+  {
+   "id": "athletic",
+   "name": {
+    "en": "Athletic",
+    "es": "Atlético"
+   },
+   "scale": 1.05
+  },
+  {
+   "id": "heavy",
+   "name": {
+    "en": "Heavy",
+    "es": "Corpulento"
+   },
+   "scale": 1.13
+  }
+ ],
+ "presets": [
+  {
+   "id": "street",
+   "name": {
+    "en": "Streetwear",
+    "es": "Streetwear"
+   },
+   "look": {
+    "top": "hoodie",
+    "topCol": "#1a1a1e",
+    "bot": "cargo",
+    "foot": "sneakerBlack",
+    "hat": "cap",
+    "hatCol": "#1a1a1e",
+    "neck": ""
+   }
+  },
+  {
+   "id": "hiphop",
+   "name": {
+    "en": "Hip-hop",
+    "es": "Hip-hop"
+   },
+   "look": {
+    "top": "oversize",
+    "topCol": "#f0ece4",
+    "bot": "blackJeans",
+    "foot": "hiTops",
+    "hat": "cap",
+    "hatCol": "#d83a3a",
+    "neck": "gold",
+    "eyew": "sun"
+   }
+  },
+  {
+   "id": "sport",
+   "name": {
+    "en": "Sporty",
+    "es": "Deportivo"
+   },
+   "look": {
+    "top": "jersey",
+    "topCol": "#ffd23a",
+    "bot": "track",
+    "foot": "sneakerRed",
+    "hat": "",
+    "neck": ""
+   }
+  },
+  {
+   "id": "beach",
+   "name": {
+    "en": "Beach day",
+    "es": "Día de playa"
+   },
+   "look": {
+    "top": "hawaii",
+    "bot": "shorts",
+    "foot": "flip",
+    "hat": "bucket",
+    "hatCol": "#f0e0b0",
+    "eyew": "sun"
+   }
+  },
+  {
+   "id": "hippie",
+   "name": {
+    "en": "Hippie",
+    "es": "Hippie"
+   },
+   "look": {
+    "top": "tiedye",
+    "bot": "elephant",
+    "foot": "sandals",
+    "hat": "",
+    "flower": 16739029,
+    "eyew": "gold"
+   }
+  },
+  {
+   "id": "formal",
+   "name": {
+    "en": "Formal",
+    "es": "Formal"
+   },
+   "look": {
+    "top": "suit",
+    "topCol": "#22222a",
+    "bot": "suitTrousers",
+    "foot": "boots",
+    "hat": "",
+    "eyew": "",
+    "neck": ""
+   }
+  },
+  {
+   "id": "festival",
+   "name": {
+    "en": "Festival",
+    "es": "Festival"
+   },
+   "look": {
+    "top": "kaftan",
+    "bot": "denimShorts",
+    "foot": "sandals",
+    "hat": "bucket",
+    "hatCol": "#ff4ad2",
+    "eyew": "aviator",
+    "back": "black"
+   }
+  },
+  {
+   "id": "ztoned",
+   "name": {
+    "en": "ZtonedApe",
+    "es": "ZtonedApe"
+   },
+   "look": {
+    "top": "ztoned",
+    "bot": "elephant",
+    "foot": "flip",
+    "hat": "",
+    "eyew": "clear"
+   }
+  }
+ ]
+}

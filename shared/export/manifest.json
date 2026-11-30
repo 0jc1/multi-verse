@@ -1,0 +1,365 @@
+{
+ "format": "apeverse-shared/1",
+ "generator": "tools/desktop/export_shared.mjs",
+ "sourceCommit": "225e192302be67d057773c9f1e489fa2f6545e23",
+ "generatedAt": "2026-11-30T11:27:38.165Z",
+ "scripts": {
+  "loaded": 179,
+  "total": 180,
+  "missing": [
+   "local/music_local.js"
+  ],
+  "failed": []
+ },
+ "counts": {
+  "worlds": 39,
+  "playableWorlds": 22,
+  "npcs": 60,
+  "missions": 211,
+  "items": 615,
+  "wardrobeTops": 115,
+  "homes": 39,
+  "careers": 5,
+  "vehicleKinds": 8
+ },
+ "worlds": {
+  "ape_town": {
+   "ok": true,
+   "places": 22,
+   "colliders": 133,
+   "roads": 0,
+   "interactables": 124,
+   "npcSpawns": 12,
+   "blockout": 100,
+   "warnings": 0
+  },
+  "verdalux": {
+   "ok": true,
+   "places": 3,
+   "colliders": 5,
+   "roads": 0,
+   "interactables": 27,
+   "npcSpawns": 9,
+   "blockout": 17,
+   "warnings": 0
+  },
+  "pai": {
+   "ok": true,
+   "places": 24,
+   "colliders": 162,
+   "roads": 15,
+   "interactables": 61,
+   "npcSpawns": 4,
+   "blockout": 151,
+   "warnings": 0
+  },
+  "madrid": {
+   "ok": true,
+   "places": 87,
+   "colliders": 2734,
+   "roads": 691,
+   "interactables": 89,
+   "npcSpawns": 1,
+   "blockout": 2706,
+   "warnings": 0
+  },
+  "astro9": {
+   "ok": true,
+   "places": 69,
+   "colliders": 240,
+   "roads": 46,
+   "interactables": 242,
+   "npcSpawns": 3,
+   "blockout": 240,
+   "warnings": 0
+  },
+  "jungle_dub": {
+   "ok": true,
+   "places": 17,
+   "colliders": 22,
+   "roads": 0,
+   "interactables": 94,
+   "npcSpawns": 9,
+   "blockout": 20,
+   "warnings": 0
+  },
+  "chiang_mai": {
+   "ok": true,
+   "places": 24,
+   "colliders": 427,
+   "roads": 19,
+   "interactables": 106,
+   "npcSpawns": 13,
+   "blockout": 408,
+   "warnings": 0
+  },
+  "jerusalem": {
+   "ok": true,
+   "places": 10,
+   "colliders": 334,
+   "roads": 0,
+   "interactables": 55,
+   "npcSpawns": 5,
+   "blockout": 331,
+   "warnings": 0
+  },
+  "judean_desert": {
+   "ok": true,
+   "places": 6,
+   "colliders": 18,
+   "roads": 0,
+   "interactables": 42,
+   "npcSpawns": 4,
+   "blockout": 18,
+   "warnings": 0
+  },
+  "vienna": {
+   "ok": true,
+   "places": 33,
+   "colliders": 228,
+   "roads": 137,
+   "interactables": 126,
+   "npcSpawns": 1,
+   "blockout": 225,
+   "warnings": 0
+  },
+  "da_nang": {
+   "ok": true,
+   "places": 10,
+   "colliders": 1068,
+   "roads": 0,
+   "interactables": 56,
+   "npcSpawns": 1,
+   "blockout": 1065,
+   "warnings": 0
+  },
+  "koh_samui_jurassic": {
+   "ok": true,
+   "places": 9,
+   "colliders": 14,
+   "roads": 0,
+   "interactables": 21,
+   "npcSpawns": 2,
+   "blockout": 35,
+   "warnings": 0
+  },
+  "koh_tao": {
+   "ok": true,
+   "places": 14,
+   "colliders": 96,
+   "roads": 9,
+   "interactables": 27,
+   "npcSpawns": 3,
+   "blockout": 87,
+   "warnings": 0
+  },
+  "amsterdam": {
+   "ok": true,
+   "places": 65,
+   "colliders": 447,
+   "roads": 185,
+   "interactables": 128,
+   "npcSpawns": 1,
+   "blockout": 435,
+   "warnings": 0
+  },
+  "tokyo": {
+   "ok": true,
+   "places": 94,
+   "colliders": 1675,
+   "roads": 47,
+   "interactables": 124,
+   "npcSpawns": 1,
+   "blockout": 1660,
+   "warnings": 0
+  },
+  "paris": {
+   "ok": true,
+   "places": 59,
+   "colliders": 2099,
+   "roads": 37,
+   "interactables": 74,
+   "npcSpawns": 1,
+   "blockout": 2091,
+   "warnings": 0
+  },
+  "barcelona": {
+   "ok": true,
+   "places": 65,
+   "colliders": 2218,
+   "roads": 52,
+   "interactables": 86,
+   "npcSpawns": 1,
+   "blockout": 2208,
+   "warnings": 0
+  },
+  "sevilla": {
+   "ok": true,
+   "places": 44,
+   "colliders": 4,
+   "roads": 156,
+   "interactables": 121,
+   "npcSpawns": 1,
+   "blockout": 882,
+   "warnings": 0
+  },
+  "cadiz": {
+   "ok": true,
+   "places": 34,
+   "colliders": 4,
+   "roads": 100,
+   "interactables": 47,
+   "npcSpawns": 1,
+   "blockout": 884,
+   "warnings": 0
+  },
+  "oaxaca": {
+   "ok": true,
+   "places": 25,
+   "colliders": 4,
+   "roads": 446,
+   "interactables": 53,
+   "npcSpawns": 1,
+   "blockout": 622,
+   "warnings": 0
+  },
+  "chefchaouen": {
+   "ok": true,
+   "places": 18,
+   "colliders": 4,
+   "roads": 91,
+   "interactables": 35,
+   "npcSpawns": 1,
+   "blockout": 1071,
+   "warnings": 0
+  },
+  "rio": {
+   "ok": true,
+   "places": 20,
+   "colliders": 6,
+   "roads": 85,
+   "interactables": 36,
+   "npcSpawns": 1,
+   "blockout": 308,
+   "warnings": 0
+  }
+ },
+ "files": {
+  "catalog/worlds.json": {
+   "bytes": 19522,
+   "sha256": "23a08aa66affaa417c68010ca841e724249e78222c17a6f3cf64175f509a51aa"
+  },
+  "catalog/npcs.json": {
+   "bytes": 235662,
+   "sha256": "fe44a7a004776dd5cadd79a989f439194cd3617fad2fe9347cd2708b31808633"
+  },
+  "catalog/missions.json": {
+   "bytes": 230047,
+   "sha256": "6bdd3968ecc56560b9429a98ea1ed453c06823125428cde7e269bb3e15bef0f1"
+  },
+  "catalog/items.json": {
+   "bytes": 247217,
+   "sha256": "2a7b25099b4d7e366c944c81b5a725461d26aad09d70b28d9d13a63f8f9be2de"
+  },
+  "catalog/wardrobe.json": {
+   "bytes": 41138,
+   "sha256": "7c717896ec17ecd739bd7002f0a5c99f55a880cc9b46fba24e29b92cd2438030"
+  },
+  "catalog/economy.json": {
+   "bytes": 29703,
+   "sha256": "a5647564b1d9cdc4cf584933b16bc6416959f42ad8c3b144c99b7789bbf69c47"
+  },
+  "catalog/media.json": {
+   "bytes": 196447,
+   "sha256": "083ab7b8c2fd07d851a9a4e8db35779972b809d7de633cb7a52e768914bc0705"
+  },
+  "worlds/ape_town.json": {
+   "bytes": 91673,
+   "sha256": "1f6581d989e00f639205b89cdf66e421d3c1a74a45091e7cb58ffdcab41d2ca7"
+  },
+  "worlds/verdalux.json": {
+   "bytes": 15343,
+   "sha256": "5c74dd5c117e268989c452762176122867c3a3e843b4f43371b47d156fb0a94c"
+  },
+  "worlds/pai.json": {
+   "bytes": 127163,
+   "sha256": "61e8b9690862569e26e2687668b23d783f030037c8a525d72bf9e744fcdb1dfa"
+  },
+  "worlds/madrid.json": {
+   "bytes": 1321500,
+   "sha256": "1847e4906cfe57c4d9516f307ca6055a36f688f0effccdb060bcf8c168dc9538"
+  },
+  "worlds/astro9.json": {
+   "bytes": 152626,
+   "sha256": "f4838ac5bedae3b7f015ddda9a1040cb771ec02142f3344b106c44801d586cd1"
+  },
+  "worlds/jungle_dub.json": {
+   "bytes": 50950,
+   "sha256": "0a29867843b1b4e15f2ce1ce1438979b9d361760bf5002cad5fe2d30e574eb9e"
+  },
+  "worlds/chiang_mai.json": {
+   "bytes": 155026,
+   "sha256": "462ccefb642a54ba0f2d1d835690b3ec114292fa990895f0b3dc1bb7aa88bb15"
+  },
+  "worlds/jerusalem.json": {
+   "bytes": 119321,
+   "sha256": "6d624c394af31785f69e784f5a8a480b0813e01bf1f572559468a3d4585a902b"
+  },
+  "worlds/judean_desert.json": {
+   "bytes": 37467,
+   "sha256": "701868f4f4e66d567cfa89d9ee0a194995081d94bfe28e98cd9c2a5665110b0b"
+  },
+  "worlds/vienna.json": {
+   "bytes": 328023,
+   "sha256": "11b57382d3172e7ac6302b8a6ad31328a9b7517afbe4dbbf877d7218b0cf5764"
+  },
+  "worlds/da_nang.json": {
+   "bytes": 330943,
+   "sha256": "00c5019f870e04d167a6be48b1b38c4b77f7c40e3109d32aeef19acbdd72f5d9"
+  },
+  "worlds/koh_samui_jurassic.json": {
+   "bytes": 45055,
+   "sha256": "e6f46c526fc3bdf8ad30c8d49e828b84f586932a7dacfee2427285ed05d9ae45"
+  },
+  "worlds/koh_tao.json": {
+   "bytes": 45733,
+   "sha256": "f702d928dfbdd117da3dfa9a446d63a45a6754f2505826635ac96f4966738df8"
+  },
+  "worlds/amsterdam.json": {
+   "bytes": 286653,
+   "sha256": "124fa0ef7b58f1cf712fb57f629df14c633a56965d9e216be9866bb0344d00f3"
+  },
+  "worlds/tokyo.json": {
+   "bytes": 624010,
+   "sha256": "e78a59b681943da4f62d625fe0b902d977a77abc7b113781f0361a2847be95c1"
+  },
+  "worlds/paris.json": {
+   "bytes": 608906,
+   "sha256": "7023eac0af34f01fe4970ca3c4454ec9e060a0c0dc644b5de85a850d5ec7752f"
+  },
+  "worlds/barcelona.json": {
+   "bytes": 753040,
+   "sha256": "cc70275563742fac7cb12fbc03c157863ffea6225cb0fe1b5d46c268fb5ee9f0"
+  },
+  "worlds/sevilla.json": {
+   "bytes": 406420,
+   "sha256": "363a4fabc075912751f789e2ce2a86b538f34061804e5c699a18ce17ce258bc2"
+  },
+  "worlds/cadiz.json": {
+   "bytes": 300432,
+   "sha256": "47aee1bcb158fe926121e1e369b0cb40251af4338a19c4fc8482809a28ab2f94"
+  },
+  "worlds/oaxaca.json": {
+   "bytes": 330534,
+   "sha256": "2880eb57b6da52dc46e165f69685ec6f99d81f145a9a0644c46ff371f3050989"
+  },
+  "worlds/chefchaouen.json": {
+   "bytes": 291728,
+   "sha256": "c5073db48051bd2d0cfe8bebc7330fc9e99f053c9731f7bdc51c25a059788dba"
+  },
+  "worlds/rio.json": {
+   "bytes": 189800,
+   "sha256": "371a54c226f3a429a7c5a15b9dfc467a55ce3847a5ab79760c3f833278c7fe6b"
+  }
+ }
+}

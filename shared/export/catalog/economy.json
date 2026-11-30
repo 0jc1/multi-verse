@@ -1,0 +1,1495 @@
+{
+ "format": "apeverse-shared/1",
+ "currency": "credits",
+ "homes": [
+  {
+   "id": "md_pinar_2b",
+   "world": "madrid",
+   "cat": "standard",
+   "name": {
+    "en": "Piso 2B · Pinar de Chamartín",
+    "es": "Piso 2B · Pinar de Chamartín"
+   },
+   "rent": 140,
+   "rentDays": 7,
+   "price": 3000,
+   "area": 80,
+   "starter": true,
+   "anchors": [
+    "pinar"
+   ],
+   "near": [
+    34,
+    10.4
+   ],
+   "desc": null,
+   "room": {
+    "x": 2000,
+    "z": 30,
+    "w": 10,
+    "d": 8,
+    "h": 3
+   }
+  },
+  {
+   "id": "at_mushroom_studio",
+   "world": "ape_town",
+   "cat": "studio",
+   "name": {
+    "en": "Mushroom Studio · La Finca",
+    "es": "Estudio Champiñón · La Finca"
+   },
+   "rent": 120,
+   "rentDays": 7,
+   "price": 4500,
+   "area": 42,
+   "starter": true,
+   "anchors": [
+    "finca"
+   ],
+   "near": [
+    -14,
+    88
+   ],
+   "desc": {
+    "en": "A snug studio above the market: bed nook, kitchenette, round window full of jungle. Cheap, cheerful, yours to decorate.",
+    "es": "Un estudio acogedor sobre el mercado: rincón de cama, cocina americana y una ventana redonda llena de selva. Barato, alegre y tuyo para decorar."
+   },
+   "room": {
+    "x": 2000,
+    "z": 30,
+    "w": 8,
+    "d": 7,
+    "h": 3
+   }
+  },
+  {
+   "id": "at_gallery_loft",
+   "world": "ape_town",
+   "cat": "loft",
+   "name": {
+    "en": "Gallery Loft · Gallery Gardens",
+    "es": "Loft de la Galería · Jardines"
+   },
+   "rent": 320,
+   "rentDays": 7,
+   "price": 11500,
+   "area": 95,
+   "starter": false,
+   "anchors": [
+    "gallery"
+   ],
+   "near": [
+    -30,
+    -44
+   ],
+   "desc": {
+    "en": "High ceilings, north light and room for an easel or a full DJ setup. Artists queue for this one.",
+    "es": "Techos altos, luz del norte y sitio para un caballete o un equipo de DJ completo. Los artistas hacen cola por este."
+   },
+   "room": {
+    "x": 2000,
+    "z": 70,
+    "w": 12,
+    "d": 9,
+    "h": 3.6
+   }
+  },
+  {
+   "id": "at_lotus_penthouse",
+   "world": "ape_town",
+   "cat": "penthouse",
+   "name": {
+    "en": "Lotus Penthouse · Circular Plaza",
+    "es": "Ático Loto · Plaza Circular"
+   },
+   "rent": 900,
+   "rentDays": 7,
+   "price": 38000,
+   "area": 160,
+   "starter": false,
+   "anchors": [
+    "crystal",
+    "plaza"
+   ],
+   "near": [
+    62,
+    8
+   ],
+   "desc": {
+    "en": "The top of the plaza: a huge living room for parties, a view over the Lotus stage. Status, not subtle.",
+    "es": "Lo más alto de la plaza: un salón enorme para fiestas y vistas al escenario del Loto. Estatus, nada discreto."
+   },
+   "room": {
+    "x": 2040,
+    "z": 30,
+    "w": 15,
+    "d": 11,
+    "h": 3.6
+   }
+  },
+  {
+   "id": "cm_nimman_condo",
+   "world": "chiang_mai",
+   "cat": "studio",
+   "name": {
+    "en": "Nimman studio condo",
+    "es": "Estudio en Nimman"
+   },
+   "rent": 150,
+   "rentDays": 7,
+   "price": 5200,
+   "area": 38,
+   "starter": true,
+   "anchors": [
+    "chat",
+    "hostel"
+   ],
+   "near": [
+    70,
+    60
+   ],
+   "desc": {
+    "en": "A clean little condo with a balcony, air-con and a rooftop pool rumour. Five minutes from Giant Hostel.",
+    "es": "Un pequeño estudio limpio con balcón, aire acondicionado y rumores de piscina en la azotea. A cinco minutos del Giant Hostel."
+   },
+   "room": {
+    "x": 2000,
+    "z": 30,
+    "w": 8,
+    "d": 7,
+    "h": 3
+   }
+  },
+  {
+   "id": "cm_teak_house",
+   "world": "chiang_mai",
+   "cat": "standard",
+   "name": {
+    "en": "Old City teak house",
+    "es": "Casa de teca en la Ciudad Vieja"
+   },
+   "rent": 420,
+   "rentDays": 7,
+   "price": 16000,
+   "area": 120,
+   "starter": false,
+   "anchors": [
+    "luang"
+   ],
+   "near": [
+    -20,
+    18
+   ],
+   "desc": {
+    "en": "Dark teak floors, a temple bell in the morning, a garden for a mango tree. Quiet, roomy, very Chiang Mai.",
+    "es": "Suelos de teca oscura, la campana del templo por la mañana, un jardín para un mango. Tranquila, amplia, muy Chiang Mai."
+   },
+   "room": {
+    "x": 2000,
+    "z": 70,
+    "w": 12,
+    "d": 10,
+    "h": 3.4
+   }
+  },
+  {
+   "id": "ams_jordaan_studio",
+   "world": "amsterdam",
+   "cat": "studio",
+   "name": {
+    "en": "Jordaan canal studio",
+    "es": "Estudio en un canal del Jordaan"
+   },
+   "rent": 130,
+   "rentDays": 7,
+   "price": 4800,
+   "area": 40,
+   "starter": true,
+   "anchors": [
+    "jordaan",
+    "heren"
+   ],
+   "near": null,
+   "desc": {
+    "en": "Steep stairs, a window over the canal, bikes chained below. Very Amsterdam.",
+    "es": "Escaleras empinadas, ventana al canal, bicis atadas abajo. Muy Ámsterdam."
+   },
+   "room": {
+    "x": 2000,
+    "z": 30,
+    "w": 8,
+    "d": 7,
+    "h": 3
+   }
+  },
+  {
+   "id": "tok_udagawa_studio",
+   "world": "tokyo",
+   "cat": "studio",
+   "name": {
+    "en": "Udagawa micro-apartment",
+    "es": "Micropiso en Udagawa"
+   },
+   "rent": 130,
+   "rentDays": 7,
+   "price": 4800,
+   "area": 40,
+   "starter": true,
+   "anchors": [
+    "udagawa",
+    "centergai"
+   ],
+   "near": null,
+   "desc": {
+    "en": "Tiny, spotless, two minutes from the Scramble. A futon, a kettle, neon through the blinds.",
+    "es": "Diminuto, impecable, a dos minutos del Scramble. Un futón, un hervidor, neón entre las persianas."
+   },
+   "room": {
+    "x": 2000,
+    "z": 30,
+    "w": 8,
+    "d": 7,
+    "h": 3
+   }
+  },
+  {
+   "id": "bcn_raval_flat",
+   "world": "barcelona",
+   "cat": "shared",
+   "name": {
+    "en": "Raval shared flat",
+    "es": "Piso compartido en el Raval"
+   },
+   "rent": 130,
+   "rentDays": 7,
+   "price": 4800,
+   "area": 40,
+   "starter": true,
+   "anchors": [
+    "raval",
+    "rambla"
+   ],
+   "near": null,
+   "desc": {
+    "en": "High ceilings, tiled floor, a balcony with laundry and a view of three other balconies.",
+    "es": "Techos altos, suelo hidráulico, un balcón con ropa tendida y vistas a otros tres balcones."
+   },
+   "room": {
+    "x": 2000,
+    "z": 30,
+    "w": 8,
+    "d": 7,
+    "h": 3
+   }
+  },
+  {
+   "id": "par_buci_studio",
+   "world": "paris",
+   "cat": "studio",
+   "name": {
+    "en": "Chambre de bonne · rue de Buci",
+    "es": "Chambre de bonne · rue de Buci"
+   },
+   "rent": 130,
+   "rentDays": 7,
+   "price": 4800,
+   "area": 40,
+   "starter": true,
+   "anchors": [
+    "buci",
+    "ruedeseine"
+   ],
+   "near": null,
+   "desc": {
+    "en": "Sixth floor, no lift, rooftops all the way to the river. Romantic, if you like stairs.",
+    "es": "Sexto sin ascensor, tejados hasta el río. Romántico, si te gustan las escaleras."
+   },
+   "room": {
+    "x": 2000,
+    "z": 30,
+    "w": 8,
+    "d": 7,
+    "h": 3
+   }
+  },
+  {
+   "id": "rio_lido_flat",
+   "world": "rio",
+   "cat": "beach",
+   "name": {
+    "en": "Copacabana flat · Praça do Lido",
+    "es": "Piso en Copacabana · Praça do Lido"
+   },
+   "rent": 160,
+   "rentDays": 7,
+   "price": 6200,
+   "area": 40,
+   "starter": true,
+   "anchors": [
+    "praca_lido",
+    "calcadao"
+   ],
+   "near": null,
+   "desc": {
+    "en": "Two blocks from the sand, ceiling fan, samba from the bar downstairs until late.",
+    "es": "A dos manzanas de la arena, ventilador de techo, samba del bar de abajo hasta tarde."
+   },
+   "room": {
+    "x": 2000,
+    "z": 30,
+    "w": 8,
+    "d": 7,
+    "h": 3
+   }
+  },
+  {
+   "id": "a9_capsule",
+   "world": "astro9",
+   "cat": "futuristic",
+   "name": {
+    "en": "Spiral Plaza capsule",
+    "es": "Cápsula de la Plaza Espiral"
+   },
+   "rent": 160,
+   "rentDays": 7,
+   "price": 4800,
+   "area": 40,
+   "starter": true,
+   "anchors": [
+    "m_plaza",
+    "m_gate"
+   ],
+   "near": null,
+   "desc": {
+    "en": "Smart glass, a gravity-adjustable bed, a view of three moons. Futuristic, a bit small.",
+    "es": "Cristal inteligente, cama de gravedad ajustable, vistas a tres lunas. Futurista, algo pequeña."
+   },
+   "room": {
+    "x": 2000,
+    "z": 30,
+    "w": 8,
+    "d": 7,
+    "h": 3
+   }
+  },
+  {
+   "id": "vie_naschmarkt_flat",
+   "world": "vienna",
+   "cat": "standard",
+   "name": {
+    "en": "Naschmarkt Altbau flat",
+    "es": "Piso Altbau en el Naschmarkt"
+   },
+   "rent": 130,
+   "rentDays": 7,
+   "price": 4800,
+   "area": 40,
+   "starter": true,
+   "anchors": [
+    "nasch",
+    "karl"
+   ],
+   "near": null,
+   "desc": {
+    "en": "Parquet, double windows, a tiled stove and the market right below.",
+    "es": "Parqué, ventanas dobles, estufa de azulejos y el mercado justo debajo."
+   },
+   "room": {
+    "x": 2000,
+    "z": 30,
+    "w": 8,
+    "d": 7,
+    "h": 3
+   }
+  },
+  {
+   "id": "pai_bamboo_hut",
+   "world": "pai",
+   "cat": "country",
+   "name": {
+    "en": "Bamboo hut · Pai valley",
+    "es": "Cabaña de bambú · valle de Pai"
+   },
+   "rent": 130,
+   "rentDays": 7,
+   "price": 4800,
+   "area": 40,
+   "starter": true,
+   "anchors": [
+    "jam",
+    "walking"
+   ],
+   "near": null,
+   "desc": {
+    "en": "A hammock, rice fields, roosters at dawn. The slowest home in the multiverse.",
+    "es": "Una hamaca, arrozales, gallos al amanecer. La casa más lenta del multiverso."
+   },
+   "room": {
+    "x": 2000,
+    "z": 30,
+    "w": 8,
+    "d": 7,
+    "h": 3
+   }
+  },
+  {
+   "id": "kt_beach_bungalow",
+   "world": "koh_tao",
+   "cat": "beach",
+   "name": {
+    "en": "Sairee beach bungalow",
+    "es": "Bungalow en la playa de Sairee"
+   },
+   "rent": 160,
+   "rentDays": 7,
+   "price": 6200,
+   "area": 40,
+   "starter": true,
+   "anchors": [
+    "sairee",
+    "lane"
+   ],
+   "near": null,
+   "desc": {
+    "en": "Sand on the floor, sunset from the porch, fire show next door.",
+    "es": "Arena en el suelo, atardecer desde el porche, espectáculo de fuego al lado."
+   },
+   "room": {
+    "x": 2000,
+    "z": 30,
+    "w": 8,
+    "d": 7,
+    "h": 3
+   }
+  },
+  {
+   "id": "at_canopy_treehouse",
+   "world": "ape_town",
+   "cat": "eco",
+   "name": {
+    "en": "Canopy Treehouse · Jungle Falls",
+    "es": "Casa del Árbol · Cascadas"
+   },
+   "rent": 210,
+   "rentDays": 7,
+   "price": 9800,
+   "area": 68,
+   "starter": false,
+   "anchors": [
+    "jungle",
+    "falls"
+   ],
+   "near": null,
+   "desc": {
+    "en": "Solar roof, rain-water shower and a deck in the canopy. Monkeys knock in the morning.",
+    "es": "Techo solar, ducha de agua de lluvia y una terraza en la copa. Los monos llaman por la mañana."
+   },
+   "room": {
+    "x": 2040,
+    "z": 70,
+    "w": 11,
+    "d": 9,
+    "h": 3.2
+   }
+  },
+  {
+   "id": "at_temple_villa",
+   "world": "ape_town",
+   "cat": "villa",
+   "name": {
+    "en": "Temple Hill Villa",
+    "es": "Villa de la Colina del Templo"
+   },
+   "rent": 1400,
+   "rentDays": 7,
+   "price": 52000,
+   "area": 210,
+   "starter": false,
+   "anchors": [
+    "temple",
+    "grove"
+   ],
+   "near": null,
+   "desc": {
+    "en": "Glass walls, an infinity pool facing the old temple, a garage for three. The most expensive address in Ape Town.",
+    "es": "Paredes de cristal, piscina infinita frente al templo antiguo y garaje para tres. La dirección más cara de Ape Town."
+   },
+   "room": {
+    "x": 2080,
+    "z": 30,
+    "w": 16,
+    "d": 12,
+    "h": 3.8
+   }
+  },
+  {
+   "id": "at_asia_flat",
+   "world": "ape_town",
+   "cat": "budget",
+   "name": {
+    "en": "Asia Garden flat",
+    "es": "Piso del Jardín Asiático"
+   },
+   "rent": 95,
+   "rentDays": 7,
+   "price": 3600,
+   "area": 32,
+   "starter": true,
+   "anchors": [
+    "asia"
+   ],
+   "near": null,
+   "desc": {
+    "en": "Small, bright and cheap, with a bonsai on the sill and the koi pond outside.",
+    "es": "Pequeño, luminoso y barato, con un bonsái en la ventana y el estanque de carpas fuera."
+   },
+   "room": {
+    "x": 2080,
+    "z": 70,
+    "w": 7,
+    "d": 6,
+    "h": 3
+   }
+  },
+  {
+   "id": "cm_riverside_loft",
+   "world": "chiang_mai",
+   "cat": "loft",
+   "name": {
+    "en": "Ping River loft",
+    "es": "Loft junto al río Ping"
+   },
+   "rent": 340,
+   "rentDays": 7,
+   "price": 12500,
+   "area": 90,
+   "starter": false,
+   "anchors": [
+    "river"
+   ],
+   "near": null,
+   "desc": {
+    "en": "An old rice warehouse with brick walls, river lanterns floating past the big windows.",
+    "es": "Un antiguo almacén de arroz con muros de ladrillo y farolillos flotando ante los ventanales."
+   },
+   "room": {
+    "x": 2040,
+    "z": 30,
+    "w": 12,
+    "d": 9,
+    "h": 3.6
+   }
+  },
+  {
+   "id": "cm_pine_bungalow",
+   "world": "chiang_mai",
+   "cat": "eco",
+   "name": {
+    "en": "Pine forest eco-bungalow",
+    "es": "Eco-bungalow del pinar"
+   },
+   "rent": 230,
+   "rentDays": 7,
+   "price": 9400,
+   "area": 65,
+   "starter": false,
+   "anchors": [
+    "pine",
+    "field"
+   ],
+   "near": null,
+   "desc": {
+    "en": "Bamboo and teak, composting toilet, hammock between two pines. Off-grid but on the bus line.",
+    "es": "Bambú y teca, aseo de compostaje, hamaca entre dos pinos. Desconectada pero en la línea del autobús."
+   },
+   "room": {
+    "x": 2040,
+    "z": 70,
+    "w": 10,
+    "d": 8,
+    "h": 3.2
+   }
+  },
+  {
+   "id": "cm_nimman_penthouse",
+   "world": "chiang_mai",
+   "cat": "penthouse",
+   "name": {
+    "en": "Nimman sky penthouse",
+    "es": "Ático celeste en Nimman"
+   },
+   "rent": 980,
+   "rentDays": 7,
+   "price": 36000,
+   "area": 150,
+   "starter": false,
+   "anchors": [
+    "pool",
+    "chada"
+   ],
+   "near": null,
+   "desc": {
+    "en": "Rooftop pool, Doi Suthep at sunset, a lift that opens into your living room.",
+    "es": "Piscina en la azotea, Doi Suthep al atardecer y un ascensor que se abre en tu salón."
+   },
+   "room": {
+    "x": 2080,
+    "z": 30,
+    "w": 15,
+    "d": 11,
+    "h": 3.6
+   }
+  },
+  {
+   "id": "pai_canyon_eco",
+   "world": "pai",
+   "cat": "eco",
+   "name": {
+    "en": "Canyon edge eco-house",
+    "es": "Eco-casa al borde del cañón"
+   },
+   "rent": 150,
+   "rentDays": 7,
+   "price": 7200,
+   "area": 60,
+   "starter": true,
+   "anchors": [
+    "canyon",
+    "springs"
+   ],
+   "near": null,
+   "desc": {
+    "en": "Earth walls, a living roof and the canyon at sunset from your doorstep.",
+    "es": "Muros de tierra, tejado verde y el cañón al atardecer desde la puerta."
+   },
+   "room": {
+    "x": 2040,
+    "z": 30,
+    "w": 10,
+    "d": 8,
+    "h": 3.2
+   }
+  },
+  {
+   "id": "pai_sunset_villa",
+   "world": "pai",
+   "cat": "villa",
+   "name": {
+    "en": "Sunset Hill villa",
+    "es": "Villa de la Colina del Atardecer"
+   },
+   "rent": 760,
+   "rentDays": 7,
+   "price": 28000,
+   "area": 180,
+   "starter": false,
+   "anchors": [
+    "sunset",
+    "paradise"
+   ],
+   "near": null,
+   "desc": {
+    "en": "Open-air living room, saltwater pool and the whole valley below.",
+    "es": "Salón al aire libre, piscina de agua salada y todo el valle a tus pies."
+   },
+   "room": {
+    "x": 2040,
+    "z": 70,
+    "w": 15,
+    "d": 11,
+    "h": 3.6
+   }
+  },
+  {
+   "id": "kt_shark_villa",
+   "world": "koh_tao",
+   "cat": "villa",
+   "name": {
+    "en": "Shark Bay beachfront villa",
+    "es": "Villa en primera línea de Shark Bay"
+   },
+   "rent": 880,
+   "rentDays": 7,
+   "price": 33000,
+   "area": 190,
+   "starter": false,
+   "anchors": [],
+   "near": [
+    2,
+    -80
+   ],
+   "desc": {
+    "en": "Your own slice of sand, a dive locker and turtles in the bay at breakfast.",
+    "es": "Tu propio trozo de arena, taquilla de buceo y tortugas en la bahía al desayunar."
+   },
+   "room": {
+    "x": 2040,
+    "z": 30,
+    "w": 15,
+    "d": 11,
+    "h": 3.6
+   }
+  },
+  {
+   "id": "kt_parrot_hut",
+   "world": "koh_tao",
+   "cat": "bungalow",
+   "name": {
+    "en": "Parrot Rock palm hut",
+    "es": "Cabaña de palma en Parrot Rock"
+   },
+   "rent": 90,
+   "rentDays": 7,
+   "price": 3400,
+   "area": 28,
+   "starter": true,
+   "anchors": [],
+   "near": [
+    -14,
+    156
+   ],
+   "desc": {
+    "en": "A mosquito net, a fan, a hammock and the sound of waves. Everything you need.",
+    "es": "Mosquitera, ventilador, hamaca y el sonido de las olas. Todo lo que necesitas."
+   },
+   "room": {
+    "x": 2040,
+    "z": 70,
+    "w": 7,
+    "d": 6,
+    "h": 3
+   }
+  },
+  {
+   "id": "ams_canal_house",
+   "world": "amsterdam",
+   "cat": "canal",
+   "name": {
+    "en": "Herengracht canal house",
+    "es": "Casa de canal en Herengracht"
+   },
+   "rent": 820,
+   "rentDays": 7,
+   "price": 30000,
+   "area": 140,
+   "starter": false,
+   "anchors": [
+    "heren",
+    "jordaan"
+   ],
+   "near": null,
+   "desc": {
+    "en": "Four narrow floors, a hoist beam on the gable, a houseboat mooring out front.",
+    "es": "Cuatro plantas estrechas, viga de polea en el frontón y amarre para barco vivienda delante."
+   },
+   "room": {
+    "x": 2040,
+    "z": 30,
+    "w": 12,
+    "d": 10,
+    "h": 3.8
+   }
+  },
+  {
+   "id": "ams_noord_loft",
+   "world": "amsterdam",
+   "cat": "loft",
+   "name": {
+    "en": "Warehouse loft above Groove Dealers",
+    "es": "Loft sobre Groove Dealers"
+   },
+   "rent": 380,
+   "rentDays": 7,
+   "price": 14000,
+   "area": 110,
+   "starter": false,
+   "anchors": [],
+   "near": [
+    -197,
+    -28
+   ],
+   "desc": {
+    "en": "An old canal warehouse: brick, steel beams and crates of records from the shop downstairs.",
+    "es": "Un antiguo almacén de canal: ladrillo, vigas de acero y cajas de discos de la tienda de abajo."
+   },
+   "room": {
+    "x": 2040,
+    "z": 70,
+    "w": 13,
+    "d": 9,
+    "h": 4
+   }
+  },
+  {
+   "id": "ams_zuid_flat",
+   "world": "amsterdam",
+   "cat": "standard",
+   "name": {
+    "en": "Flat above the cheese shop",
+    "es": "Piso sobre la quesería"
+   },
+   "rent": 170,
+   "rentDays": 7,
+   "price": 6900,
+   "area": 62,
+   "starter": true,
+   "anchors": [],
+   "near": [
+    -99,
+    -82
+   ],
+   "desc": {
+    "en": "A sunny third floor above Kaashandel Jansen: it smells of Gouda, in a good way.",
+    "es": "Un tercer piso soleado sobre Kaashandel Jansen: huele a Gouda, en el buen sentido."
+   },
+   "room": {
+    "x": 2080,
+    "z": 30,
+    "w": 9,
+    "d": 8,
+    "h": 3.2
+   }
+  },
+  {
+   "id": "md_malasana_loft",
+   "world": "madrid",
+   "cat": "loft",
+   "name": {
+    "en": "Malasaña loft",
+    "es": "Loft en Malasaña"
+   },
+   "rent": 360,
+   "rentDays": 7,
+   "price": 13500,
+   "area": 85,
+   "starter": false,
+   "anchors": [
+    "malasana",
+    "chueca"
+   ],
+   "near": null,
+   "desc": {
+    "en": "Iron columns, a mezzanine bed and the best vermouth bars on your street.",
+    "es": "Columnas de hierro, cama en altillo y los mejores bares de vermut en tu calle."
+   },
+   "room": {
+    "x": 2040,
+    "z": 30,
+    "w": 12,
+    "d": 9,
+    "h": 3.8
+   }
+  },
+  {
+   "id": "md_salamanca_penthouse",
+   "world": "madrid",
+   "cat": "penthouse",
+   "name": {
+    "en": "Gran Vía penthouse",
+    "es": "Ático en la Gran Vía"
+   },
+   "rent": 1150,
+   "rentDays": 7,
+   "price": 42000,
+   "area": 175,
+   "starter": false,
+   "anchors": [],
+   "near": [
+    30,
+    888
+   ],
+   "desc": {
+    "en": "A wraparound terrace above the city centre, a doorman and a garage for two. The Gran Vía lights at your feet.",
+    "es": "Terraza envolvente sobre el centro, portero y garaje para dos. Las luces de la Gran Vía a tus pies."
+   },
+   "room": {
+    "x": 2040,
+    "z": 70,
+    "w": 15,
+    "d": 11,
+    "h": 3.6
+   }
+  },
+  {
+   "id": "md_lavapies_flat",
+   "world": "madrid",
+   "cat": "budget",
+   "name": {
+    "en": "Corrala flat by La Nube",
+    "es": "Piso de corrala junto a La Nube"
+   },
+   "rent": 110,
+   "rentDays": 7,
+   "price": 3900,
+   "area": 34,
+   "starter": true,
+   "anchors": [],
+   "near": [
+    -56,
+    800
+   ],
+   "desc": {
+    "en": "A classic corrala: balconies round a courtyard, neighbours, plants and gossip.",
+    "es": "Una corrala clásica: balcones alrededor de un patio, vecinos, plantas y cotilleo."
+   },
+   "room": {
+    "x": 2080,
+    "z": 30,
+    "w": 7,
+    "d": 6,
+    "h": 3
+   }
+  },
+  {
+   "id": "tok_shibuya_penthouse",
+   "world": "tokyo",
+   "cat": "penthouse",
+   "name": {
+    "en": "Shibuya Sky Residence",
+    "es": "Shibuya Sky Residence"
+   },
+   "rent": 1250,
+   "rentDays": 7,
+   "price": 45000,
+   "area": 160,
+   "starter": false,
+   "anchors": [
+    "udagawa",
+    "centergai"
+   ],
+   "near": null,
+   "desc": {
+    "en": "Fortieth floor, the Scramble lit up below, a bath with a view of Mount Fuji on clear days.",
+    "es": "Planta cuarenta, el Scramble iluminado abajo y un baño con vistas al Fuji en días claros."
+   },
+   "room": {
+    "x": 2040,
+    "z": 30,
+    "w": 15,
+    "d": 11,
+    "h": 3.6
+   }
+  },
+  {
+   "id": "par_marais_loft",
+   "world": "paris",
+   "cat": "loft",
+   "name": {
+    "en": "Marais artist loft",
+    "es": "Loft de artista en el Marais"
+   },
+   "rent": 420,
+   "rentDays": 7,
+   "price": 16000,
+   "area": 95,
+   "starter": false,
+   "anchors": [
+    "buci",
+    "ruedeseine"
+   ],
+   "near": null,
+   "desc": {
+    "en": "Skylights, a cast-iron staircase and an easel already waiting by the window.",
+    "es": "Claraboyas, escalera de hierro fundido y un caballete esperando junto a la ventana."
+   },
+   "room": {
+    "x": 2040,
+    "z": 30,
+    "w": 12,
+    "d": 9,
+    "h": 3.8
+   }
+  },
+  {
+   "id": "rio_atlantica_penthouse",
+   "world": "rio",
+   "cat": "beach",
+   "name": {
+    "en": "Avenida Atlântica penthouse",
+    "es": "Ático en la Avenida Atlântica"
+   },
+   "rent": 1050,
+   "rentDays": 7,
+   "price": 39000,
+   "area": 170,
+   "starter": false,
+   "anchors": [
+    "calcadao",
+    "praca_lido"
+   ],
+   "near": null,
+   "desc": {
+    "en": "Copacabana from the hammock on your terrace, Sugarloaf at sunset, a pool on the roof.",
+    "es": "Copacabana desde la hamaca de tu terraza, el Pan de Azúcar al atardecer y piscina en la azotea."
+   },
+   "room": {
+    "x": 2040,
+    "z": 30,
+    "w": 15,
+    "d": 11,
+    "h": 3.6
+   }
+  },
+  {
+   "id": "bcn_gracia_flat",
+   "world": "barcelona",
+   "cat": "standard",
+   "name": {
+    "en": "Gràcia modernista flat",
+    "es": "Piso modernista en Gràcia"
+   },
+   "rent": 190,
+   "rentDays": 7,
+   "price": 7400,
+   "area": 70,
+   "starter": true,
+   "anchors": [
+    "raval",
+    "rambla"
+   ],
+   "near": null,
+   "desc": {
+    "en": "Mosaic floors, a gallery balcony and a little plaça with kids playing football below.",
+    "es": "Suelos de mosaico, galería y una placita con niños jugando al fútbol abajo."
+   },
+   "room": {
+    "x": 2040,
+    "z": 30,
+    "w": 9,
+    "d": 8,
+    "h": 3.2
+   }
+  },
+  {
+   "id": "vie_ring_loft",
+   "world": "vienna",
+   "cat": "loft",
+   "name": {
+    "en": "Ringstraße attic loft",
+    "es": "Loft abuhardillado en la Ringstraße"
+   },
+   "rent": 400,
+   "rentDays": 7,
+   "price": 15500,
+   "area": 100,
+   "starter": false,
+   "anchors": [
+    "karl",
+    "nasch"
+   ],
+   "near": null,
+   "desc": {
+    "en": "Under the copper roof: beams, a grand piano and the Karlskirche dome in the window.",
+    "es": "Bajo el tejado de cobre: vigas, piano de cola y la cúpula de la Karlskirche en la ventana."
+   },
+   "room": {
+    "x": 2040,
+    "z": 30,
+    "w": 12,
+    "d": 9,
+    "h": 3.6
+   }
+  },
+  {
+   "id": "a9_orbit_villa",
+   "world": "astro9",
+   "cat": "alien",
+   "name": {
+    "en": "Orbital Ring villa",
+    "es": "Villa del Anillo Orbital"
+   },
+   "rent": 1300,
+   "rentDays": 7,
+   "price": 48000,
+   "area": 200,
+   "starter": false,
+   "anchors": [
+    "art",
+    "plaza"
+   ],
+   "near": null,
+   "desc": {
+    "en": "A living shell that adjusts its gravity to your mood, three moons in the ceiling, a hover pad.",
+    "es": "Una concha viva que ajusta la gravedad a tu ánimo, tres lunas en el techo y plataforma para hover."
+   },
+   "room": {
+    "x": 2040,
+    "z": 30,
+    "w": 16,
+    "d": 12,
+    "h": 4
+   }
+  },
+  {
+   "id": "a9_crystal_pod",
+   "world": "astro9",
+   "cat": "alien",
+   "name": {
+    "en": "Crystal pod",
+    "es": "Cápsula de cristal"
+   },
+   "rent": 140,
+   "rentDays": 7,
+   "price": 6200,
+   "area": 45,
+   "starter": true,
+   "anchors": [
+    "casino",
+    "club"
+   ],
+   "near": null,
+   "desc": {
+    "en": "A grown crystal home that hums at night. Small, glowing and surprisingly cosy.",
+    "es": "Un hogar de cristal cultivado que zumba de noche. Pequeño, luminoso y sorprendentemente acogedor."
+   },
+   "room": {
+    "x": 2040,
+    "z": 70,
+    "w": 8,
+    "d": 7,
+    "h": 3.4
+   }
+  },
+  {
+   "id": "nim_cloud_villa",
+   "world": "nimbus",
+   "cat": "alien",
+   "name": {
+    "en": "Nimbus cloud villa",
+    "es": "Villa en las nubes de Nimbus"
+   },
+   "rent": 900,
+   "rentDays": 7,
+   "price": 34000,
+   "area": 150,
+   "starter": false,
+   "anchors": [
+    "gardens",
+    "res"
+   ],
+   "near": null,
+   "desc": {
+    "en": "Built on a cloud island: floors of soft vapour, a skyport pier at the end of the garden.",
+    "es": "Construida sobre una isla de nubes: suelos de vapor suave y un muelle del puerto celeste al fondo del jardín."
+   },
+   "room": {
+    "x": 2000,
+    "z": 30,
+    "w": 14,
+    "d": 10,
+    "h": 3.8
+   }
+  }
+ ],
+ "businesses": [
+  {
+   "id": "md_malasana",
+   "world": "madrid",
+   "name": {
+    "en": "Commercial unit · Malasaña",
+    "es": "Local comercial · Malasaña"
+   },
+   "rent": 300,
+   "rentDays": 7,
+   "price": 6000,
+   "footfall": 7
+  }
+ ],
+ "businessUpgrades": {
+  "window": {
+   "n": {
+    "en": "Window display",
+    "es": "Escaparate"
+   },
+   "p": 400,
+   "max": 1
+  },
+  "rail": {
+   "n": {
+    "en": "Second rail (12 products)",
+    "es": "Segundo perchero (12 productos)"
+   },
+   "p": 300,
+   "max": 1
+  },
+  "ads": {
+   "n": {
+    "en": "Posters on Gran Vía (3 days)",
+    "es": "Carteles en Gran Vía (3 días)"
+   },
+   "p": 150
+  }
+ },
+ "businessCosts": {
+  "tee": 25,
+  "hoodie": 45
+ },
+ "careers": [
+  {
+   "id": "cafe",
+   "name": {
+    "en": "Café helper",
+    "es": "Ayudante de café"
+   },
+   "where": {
+    "en": "Ape Town · Zil's café",
+    "es": "Ape Town · café de Zil"
+   },
+   "rankSteps": [
+    0,
+    5,
+    15
+   ],
+   "unit": {
+    "en": "shifts",
+    "es": "turnos"
+   },
+   "world": null
+  },
+  {
+   "id": "delivery",
+   "name": {
+    "en": "Delivery rider",
+    "es": "Repartidor"
+   },
+   "where": {
+    "en": "Madrid · with Nacho, from the bakery",
+    "es": "Madrid · con Nacho, desde la panadería"
+   },
+   "rankSteps": [
+    0,
+    10,
+    30
+   ],
+   "unit": {
+    "en": "deliveries",
+    "es": "entregas"
+   },
+   "world": "madrid"
+  },
+  {
+   "id": "reef",
+   "name": {
+    "en": "Reef survey diver",
+    "es": "Buceador de censo"
+   },
+   "where": {
+    "en": "Koh Tao · Blue Turtle Divers",
+    "es": "Koh Tao · Blue Turtle Divers"
+   },
+   "rankSteps": [
+    0,
+    6,
+    18
+   ],
+   "unit": {
+    "en": "species surveyed",
+    "es": "especies censadas"
+   },
+   "world": "koh_tao"
+  },
+  {
+   "id": "musician",
+   "name": {
+    "en": "Musician",
+    "es": "Músico"
+   },
+   "where": {
+    "en": "Madrid · Sala Malasaña (your band)",
+    "es": "Madrid · Sala Malasaña (tu banda)"
+   },
+   "rankSteps": [
+    0,
+    3,
+    10
+   ],
+   "unit": {
+    "en": "gigs",
+    "es": "conciertos"
+   },
+   "world": null
+  },
+  {
+   "id": "dj",
+   "name": {
+    "en": "DJ",
+    "es": "DJ"
+   },
+   "where": {
+    "en": "DJ booths across the worlds",
+    "es": "Cabinas de DJ en los mundos"
+   },
+   "rankSteps": [
+    0,
+    3,
+    10
+   ],
+   "unit": {
+    "en": "DJ nights",
+    "es": "noches de DJ"
+   },
+   "world": null
+  }
+ ],
+ "vehicles": [
+  {
+   "id": "bicycle",
+   "name": {
+    "en": "Bicycle",
+    "es": "Bicicleta"
+   },
+   "icon": "🚲",
+   "topSpeed": 6,
+   "boostSpeed": 8.5,
+   "accel": 2.4,
+   "brake": 6,
+   "turn": 2.3,
+   "eyeHeight": 1.62,
+   "engine": "none",
+   "horn": "bell",
+   "helmet": false,
+   "seats": null
+  },
+  {
+   "id": "scooter",
+   "name": {
+    "en": "Scooter",
+    "es": "Moto"
+   },
+   "icon": "🛵",
+   "topSpeed": 12.5,
+   "boostSpeed": 12.5,
+   "accel": 4.5,
+   "brake": 9,
+   "turn": 1.8,
+   "eyeHeight": 1.55,
+   "engine": "petrol",
+   "horn": "horn",
+   "helmet": true,
+   "seats": null
+  },
+  {
+   "id": "escooter",
+   "name": {
+    "en": "E-scooter",
+    "es": "Patinete eléctrico"
+   },
+   "icon": "🛴",
+   "topSpeed": 6.5,
+   "boostSpeed": 6.5,
+   "accel": 3,
+   "brake": 7,
+   "turn": 2.5,
+   "eyeHeight": 1.78,
+   "engine": "electric",
+   "horn": "bell",
+   "helmet": false,
+   "seats": null
+  },
+  {
+   "id": "hover",
+   "name": {
+    "en": "Hover scooter",
+    "es": "Patinete flotante"
+   },
+   "icon": "🛸",
+   "topSpeed": 9,
+   "boostSpeed": 9,
+   "accel": 4,
+   "brake": 5,
+   "turn": 2.6,
+   "eyeHeight": 1.85,
+   "engine": "hover",
+   "horn": "chime",
+   "helmet": false,
+   "seats": null
+  },
+  {
+   "id": "tuktuk",
+   "name": {
+    "en": "Tuk-tuk",
+    "es": "Tuk-tuk"
+   },
+   "icon": "🛺",
+   "topSpeed": 9,
+   "boostSpeed": 10.5,
+   "accel": 3.2,
+   "brake": 8,
+   "turn": 1.5,
+   "eyeHeight": 1.55,
+   "engine": "petrol",
+   "horn": "horn",
+   "helmet": false,
+   "seats": null
+  },
+  {
+   "id": "car",
+   "name": {
+    "en": "Small car",
+    "es": "Coche pequeño"
+   },
+   "icon": "🚗",
+   "topSpeed": 15,
+   "boostSpeed": 17,
+   "accel": 4.2,
+   "brake": 10,
+   "turn": 1.25,
+   "eyeHeight": 1.2,
+   "engine": "petrol",
+   "horn": "horn",
+   "helmet": false,
+   "seats": null
+  },
+  {
+   "id": "hoverbike",
+   "name": {
+    "en": "Hover bike",
+    "es": "Moto flotante"
+   },
+   "icon": "🏍",
+   "topSpeed": 17,
+   "boostSpeed": 21,
+   "accel": 6.5,
+   "brake": 9,
+   "turn": 2,
+   "eyeHeight": 1.7,
+   "engine": "hover",
+   "horn": "chime",
+   "helmet": false,
+   "seats": null
+  },
+  {
+   "id": "woblr",
+   "name": {
+    "en": "Woblr Zip-EV",
+    "es": "Woblr Zip-EV"
+   },
+   "icon": "🚙",
+   "topSpeed": 13.5,
+   "boostSpeed": 14.5,
+   "accel": 4.8,
+   "brake": 10,
+   "turn": 1.45,
+   "eyeHeight": 1.25,
+   "engine": "electric",
+   "horn": "chime",
+   "helmet": false,
+   "seats": null
+  }
+ ],
+ "merch": {
+  "prices": {
+   "tee": 70,
+   "hoodie": 120
+  },
+  "brands": [
+   "APEVERSE",
+   "MOONMELT SUPPLY CO.",
+   "SOLTERRA",
+   "ZtonedApe",
+   "SWAG"
+  ],
+  "designs": 49
+ }
+}

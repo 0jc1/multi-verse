@@ -36,7 +36,8 @@ AMS.life = function (ctx, E) {
   line([[-10, -60], [-200, -60]]); line([[-10, 10], [-200, 10]]); line([[-40, -140], [40, -140]]); line([[-40, -30], [40, -30]]); line([[-40, -10], [40, -10]]); line([[-99, 45], [-121, 45]]); line([[-149, 45], [-171, 45]]); line([[-99, -100], [-121, -100]]);
   if (AMS.Z) for (const pl of AMS.Z.nav) line(pl);   /* the Museum quarter + Vondelpark */
   if (AMS.LP) for (const pl of AMS.LP.nav) line(pl);   /* Leidseplein */
-  if (AMS.ND) for (const pl of AMS.ND.nav) line(pl);   /* the IJ quay + Noord */
+  if (AMS.ND) for (const pl of AMS.ND.nav) line(pl);
+  if (AMS.EX) for (const pl of AMS.EX.nav) line(pl);   /* 3.2: Amsterdam East */   /* the IJ quay + Noord */
   for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) if (Math.hypot(nodes[i][0] - nodes[j][0], nodes[i][1] - nodes[j][1]) < 3.5 && !edges.some(e => (e[0] === i && e[1] === j))) edges.push([i, j]);
   const NAV = CY.nav(nodes, edges); AMS.nav = { nodes, links: NAV.links }; AMS.stats.navNodes = nodes.length;
   /* ---------- crowds: pedestrians, King's Day crowd (orange), staff ---------- */

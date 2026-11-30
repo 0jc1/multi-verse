@@ -163,13 +163,8 @@ The next unfinished items in the owner's queue:
   - After a reboot, start it with `tools\serve.ps1 -Port 8105 -NoBrowser -Root <worktree>`.
 - **Tests:** run these headed, one at a time, holding `%TEMP%\apeverse_gpu.lock`:
   - `node tools/tests/run_tests.mjs --suite tools/tests/suite_cm_{tour,life,m2}.js --gpu --headed --w 1536 --h 864 --port 8118 --step-timeout 300 --out <dir>`
-- **Next milestone, M3: festival framework for other cities.** Start with King's Day in Amsterdam, then Día de Muertos in Oaxaca. Reuse:
-  - `CY.crowd` lite people and stand-ins;
-  - the stalls and `LW.venueCounter` menus;
-  - the Walking Street "rent a stall" pattern;
-  - `lw_festivals.js` (calendar, instanced crowds, now visible in Babylon).
-  Each city's festival becomes a selectable mode, like Chiang Mai's F menu.
-- **After M3:**
+- **M3 is done** (0e732bd). Its suite: `node tools/tests/run_tests.mjs --suite tools/tests/suite_fest_m3.js ... --port 8119 --step-timeout 400` (add `--only "vienna|summary"` to run one city).
+- **Next milestone, M4:**
   - business progression: stall, then shop, then brand; hostel job, then owner;
   - Ape Town expansion;
   - re-measure business coverage for every city with `LW.bizCoverage()`.

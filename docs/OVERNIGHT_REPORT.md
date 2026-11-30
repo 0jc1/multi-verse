@@ -83,7 +83,7 @@ Screenshots: `docs/shots_overnight/before_walking_street_no_crowd.png` → `afte
 | `suite_cm_m2` | 19/19 |
 | `suite_cm_life` | 30/30 |
 
-### M3: festivals in every city (this round)
+### M3: festivals in every city
 
 **New festivals** (`lw_fest_modes.js`):
 - Día de Muertos (Oaxaca)
@@ -131,13 +131,62 @@ Screenshots: `docs/shots_overnight/fest_*.png`.
 
 **Missing:** Medellín (no Medellín world exists yet). Festival parades still use the stationary dancing crowd, except Chiang Mai's.
 
+### M4: business progression (this round)
+
+**`lw_empire.js`, a 🏆 Empire app in the ApePhone with three ladders.** Each step is read from what you actually did:
+- 👕 **Fashion:** market stall sales (3) → your clothing shop → register your brand (unlocks a brand pop-up at every festival) → shops in 2 cities → an international brand in 3 cities.
+- 🏨 **Hospitality:** 3 shifts (jobs people offer you, festival stall shifts) → your own café, bar or food spot → a hostel of your own → a hostel chain.
+- 🎉 **Events:** pub crawl → hostel party → jungle rave → organise a festival. The last two show what unlocks them; they are not built yet.
+
+**Playable now:**
+- **🍻 Pub crawl** (Giant Hostel events board, from 18:00):
+  - choose the ticket price and flyers; the expected turnout formula is shown;
+  - 3–9 real guests walk behind you through Big Blues → Sunset Rock Bar (Loi Kroh) → Night Bazaar;
+  - each bar you reach together pays a commission; lose the group and guests drop out.
+- **🎸 Party at Big Blues:**
+  - pick the act (house band, DJ Dino or Steve acoustic), the ticket price and the promo;
+  - at 21:00 the stage lights up and the room fills;
+  - you keep 40 % of the door after the act, promo and venue costs, plus 20 % if you host it in person.
+- **™️ Brand pop-up:** after registering a brand, every festival has a pop-up where you sell to the crowd.
+
+**Fixed on the way:**
+- The Loi Kroh walk-graph link ran through the new shophouses and the scooter stand; it now uses the ring-road sidewalk.
+- The test runner could hang after its report and keep the GPU lock; it now always exits.
+
+**Test** `suite_empire_m4`, headed on the laptop: **29/29**.
+- Pub crawl walked without teleporting: 7 guests, all 3 stops, +1,095 net.
+- Party: 68 people.
+- Events ladder at level 2.
+- Party revenue was balanced afterwards: 68 people at 100 used to pay 6,800 to you; with the 40 % door share it is about 2,200 net.
+
+**Not done yet:** the jungle rave and festival-organiser rungs, and hostel guest management. The Hospitality ladder uses the existing `ventures.js` hostel loop.
+
 ## Business accessibility (`LW.bizCoverage()`, the game's own honest measure)
 
 | City | Businesses | Interactive | % | Walk-in interiors | % |
 |---|---|---|---|---|---|
-| Chiang Mai | 29 | 28 | **97 %** | 18 | 62 % |
+| Ape Town | 20 | 17 | 85 % | 12 | 60 % |
+| Chiang Mai | 29 | 28 | 97 % | 18 | 62 % |
+| Amsterdam | 58 | 44 | 76 % | 29 | 50 % |
+| Astro-9 | 57 | 52 | 91 % | 33 | 58 % |
+| Tokyo | 38 | 36 | 95 % | 21 | 55 % |
+| Vienna | 30 | 24 | 80 % | 17 | 57 % |
+| Paris | 29 | 24 | 83 % | 14 | 48 % |
+| Madrid | 23 | 19 | 83 % | 13 | 57 % |
+| Sevilla | 24 | 23 | 96 % | 19 | 79 % |
+| Barcelona | 20 | 18 | 90 % | 16 | 80 % |
+| Pai | 16 | 16 | 100 % | 10 | 63 % |
+| Da Nang | 15 | 15 | 100 % | 13 | 87 % |
+| Jungle Dub | 14 | 13 | 93 % | 9 | 64 % |
+| Cádiz | 14 | 12 | 86 % | 10 | 71 % |
+| Rio | 13 | 11 | 85 % | 8 | 62 % |
+| Oaxaca | 12 | 12 | 100 % | 6 | 50 % |
+| Chefchaouen | 12 | 10 | 83 % | 10 | 83 % |
+| Jerusalem | 11 | 9 | 82 % | 7 | 64 % |
+| Koh Tao | 11 | 10 | 91 % | 7 | 64 % |
+| Verdalux, Judean Desert, Koh Samui Jurassic | 3 each | 3 | 100 % | 3 | 100 % |
 
-Other cities: not re-measured tonight. The 2.3 work targeted ≥ 40 % in every major city (`lw_interiors.js` fills in walk-in interiors).
+Measured by visiting **every city** in one headed run (`suite_empire_m4`, step "business coverage"). Every city with 5 or more businesses is ≥ 76 % interactive and ≥ 48 % walk-in.
 
 ## Remaining bugs / limits (honest)
 
@@ -164,7 +213,9 @@ The next unfinished items in the owner's queue:
 - **Tests:** run these headed, one at a time, holding `%TEMP%\apeverse_gpu.lock`:
   - `node tools/tests/run_tests.mjs --suite tools/tests/suite_cm_{tour,life,m2}.js --gpu --headed --w 1536 --h 864 --port 8118 --step-timeout 300 --out <dir>`
 - **M3 is done** (0e732bd). Its suite: `node tools/tests/run_tests.mjs --suite tools/tests/suite_fest_m3.js ... --port 8119 --step-timeout 400` (add `--only "vienna|summary"` to run one city).
-- **Next milestone, M4:**
+- **M4 is done.** Its suite is `suite_empire_m4.js` (port 8120).
+- **Next milestone, M5:** the jungle rave and festival-organiser rungs, then the Ape Town expansion, then hostel guest management.
+- **Older plan notes:**
   - business progression: stall, then shop, then brand; hostel job, then owner;
   - Ape Town expansion;
   - re-measure business coverage for every city with `LW.bizCoverage()`.

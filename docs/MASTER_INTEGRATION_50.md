@@ -20,3 +20,18 @@
 
 ## Not in 5.0
 - The Verdalux horror mission ("The False Paradise") is not in the 5.0 tag. It is deferred so it doesn't delay delivery.
+
+## 5.0.1: Verdalux, The False Paradise (tag `apeverse-5.0.1`)
+- **Module:** `js/v5_paradise.js` (opt-in). Start it from the candle by the Verdalux portal gate, past a warning screen. Leave any time with the top-right button or Backspace.
+- **Phases:**
+  - the dark jungle (the Gardener stalks you; eyes in the trees; a long-legged thing)
+  - the outpost dialogue
+  - the grow-vaults (Pale Ones move only when unseen; caught means a scare and a respawn at the last corner)
+  - the Mother Plant
+  - the false paradise (MISSION COMPLETE, +50 credits)
+  - the twist (every NPC turns to face you; the thing wearing Lila; the Gardener transforms; blood sky)
+  - the chase to the gate
+  - the epilogue scare in Ape Town
+- **Safety:** audio goes through its own bus with a 110 Hz high-pass and a limiter, so it suits laptop speakers. No strobes; every change is a fade of at least 150 ms.
+- **Saves:** only `S.vh.done` and the reward are saved. Lila's setting is restored even after a reload mid-run.
+- **Gate:** `tools/tests/suite_v5_paradise.js`, headless through the GPU lock: **56/56**, 40–60 FPS in every phase, 0 JS errors.

@@ -1,0 +1,387 @@
+[
+ {
+  "n": "setup: Koh Tao (first arrival): page",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "setup: Koh Tao (first arrival): on Koh Tao",
+  "pass": true,
+  "d": "koh_tao"
+ },
+ {
+  "n": "setup: Koh Tao (first arrival): built without errors",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "setup: Koh Tao (first arrival): stats",
+  "pass": true,
+  "d": "{\"buildMs\":1800,\"seg\":300,\"shops\":22,\"trees\":900,\"boulders\":255,\"live\":{\"ms\":149,\"T\":162,\"places\":28}}"
+ },
+ {
+  "n": "setup: Koh Tao (first arrival): Black Reef is home base on first arrival",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "navigable area (whole island vs the old Sairee map): island much larger than the old map",
+  "pass": true,
+  "d": "{\"land_m2\":655074,\"old_sairee_m2\":59760,\"ratio\":10.96,\"wading_m2\":266976}"
+ },
+ {
+  "n": "Black Reef Hostel: check in, dorm, balcony, kratom, bunk: reception",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "Black Reef Hostel: check in, dorm, balcony, kratom, bunk: stairs",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "Black Reef Hostel: check in, dorm, balcony, kratom, bunk: upstairs (y 4.2)",
+  "pass": true,
+  "d": "4.22"
+ },
+ {
+  "n": "Black Reef Hostel: check in, dorm, balcony, kratom, bunk: balcony",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "Black Reef Hostel: check in, dorm, balcony, kratom, bunk: bunk",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "Black Reef Hostel: check in, dorm, balcony, kratom, bunk: home spawn set",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "Black Reef Hostel: check in, dorm, balcony, kratom, bunk: stairs down",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "Black Reef Hostel: check in, dorm, balcony, kratom, bunk: downstairs",
+  "pass": true,
+  "d": "1.30"
+ },
+ {
+  "n": "Black Reef Hostel: check in, dorm, balcony, kratom, bunk: Kratom Kitchen (Nok)",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "Black Reef Hostel: check in, dorm, balcony, kratom, bunk: kratom on the menu",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "Black Reef Hostel: check in, dorm, balcony, kratom, bunk: ch. Black Reef complete",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "Black Reef Hostel: check in, dorm, balcony, kratom, bunk: Green Reef cannabis shop",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "Mae Haad: shops, scooter, business coverage: owner-map businesses present",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "Mae Haad: shops, scooter, business coverage: scooter rental",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "Mae Haad: shops, scooter, business coverage: scooter rented",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "Mae Haad: shops, scooter, business coverage: businesses interactive >= 40 %",
+  "pass": true,
+  "d": "{\"total\":27,\"interactive\":27,\"pct\":100}"
+ },
+ {
+  "n": "Chloe 1: the training pool: Chloe",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "Chloe 1: the training pool: start",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "Chloe 1: the training pool: pool",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "Chloe 1: the training pool: lesson passed",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "Chloe 1: the training pool: ch.1 complete",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "Chloe 2: open water at Coral Gardens: start",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "Chloe 2: open water at Coral Gardens: dive desk",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "Chloe 2: open water at Coral Gardens: sites listed",
+  "pass": true,
+  "d": "🤿 Dive boat · Reef RidersChloe dives with you. 12 m, one tank (about four minutes), safety stop on the way up.🌊 Coral GardensDive (12)🌊 Turtle ReefDive (12)🌊 Shark Bay reefDive (12)Not now"
+ },
+ {
+  "n": "Chloe 2: open water at Coral Gardens: dived",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "Chloe 2: open water at Coral Gardens: underwater view on",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "Chloe 2: open water at Coral Gardens: ch.2 complete",
+  "pass": true,
+  "d": "[\"parrotfish\",\"butterfly\",\"angel\"]"
+ },
+ {
+  "n": "Chloe 3-5: turtles, photos, certification: camera",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "Chloe 3-5: turtles, photos, certification: start ch.3",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "Chloe 3-5: turtles, photos, certification: turtle reef",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "Chloe 3-5: turtles, photos, certification: ch.3 complete",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "Chloe 3-5: turtles, photos, certification: start ch.4",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "Chloe 3-5: turtles, photos, certification: ch.4 complete (5 photos)",
+  "pass": true,
+  "d": "hawksbill,green,batfish,rabbit,parrotfish"
+ },
+ {
+  "n": "Chloe 3-5: turtles, photos, certification: start ch.5",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "Chloe 3-5: turtles, photos, certification: shark bay",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "Chloe 3-5: turtles, photos, certification: ch.5 complete (certified)",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "Chloe 3-5: turtles, photos, certification: memorabilia: OW card",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "Chloe 6-7: reef guardians + the hidden wreck: start ch.6",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "Chloe 6-7: reef guardians + the hidden wreck: litter collected",
+  "pass": true,
+  "d": "10"
+ },
+ {
+  "n": "Chloe 6-7: reef guardians + the hidden wreck: ch.6 complete",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "Chloe 6-7: reef guardians + the hidden wreck: start ch.7",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "Chloe 6-7: reef guardians + the hidden wreck: wreck now listed",
+  "pass": true,
+  "d": "🤿 Dive boat · Reef RidersChloe dives with you. 12 m, one tank (about four minutes), safety stop on the way up.🌊 Coral GardensDive (12)🌊 Turtle ReefDive (12)🌊 Shark Bay reefDive (12)🌊 The old patrol-boat wreckDive (12)🌊 Twin Pinnacles (whale-shark season)Dive (12)Not now | cert=2 active7=true"
+ },
+ {
+  "n": "Chloe 6-7: reef guardians + the hidden wreck: wreck",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "Chloe 6-7: reef guardians + the hidden wreck: bell",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "Chloe 6-7: reef guardians + the hidden wreck: ch.7 complete",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "ascend: back on land",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "the island: longtail boat, bays, viewpoints, Secret Cove: start loop",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "the island: longtail boat, bays, viewpoints, Secret Cove: longtail",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "the island: longtail boat, bays, viewpoints, Secret Cove: at Tanote Bay",
+  "pass": true,
+  "d": "[468,-250]"
+ },
+ {
+  "n": "the island: longtail boat, bays, viewpoints, Secret Cove: 3 bays",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "the island: longtail boat, bays, viewpoints, Secret Cove: Bay Hopper complete",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "the island: longtail boat, bays, viewpoints, Secret Cove: 3 viewpoints",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "the island: longtail boat, bays, viewpoints, Secret Cove: Scooter Loop complete",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "the island: longtail boat, bays, viewpoints, Secret Cove: Secret Cove",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "Island Nights: sunset set + fire dancers: start",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "Island Nights: sunset set + fire dancers: DJ",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "Island Nights: sunset set + fire dancers: fire dancers",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "Island Nights: sunset set + fire dancers: Island Nights complete",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "the island map: map open",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "the island map: search finds Black Reef",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "the island map: search finds Shark Bay",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "map: Mae Haad up close: closed",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "view mae_haad_harbour: rendered",
+  "pass": true,
+  "d": "{\"fps\":60,\"calls\":255,\"tris\":944840}"
+ },
+ {
+  "n": "view tanote_bay: rendered",
+  "pass": true,
+  "d": "{\"fps\":60,\"calls\":104,\"tris\":568073}"
+ },
+ {
+  "n": "view shark_bay: rendered",
+  "pass": true,
+  "d": "{\"fps\":60,\"calls\":121,\"tris\":855231}"
+ },
+ {
+  "n": "view mango_bay_from_viewpoint: rendered",
+  "pass": true,
+  "d": "{\"fps\":60,\"calls\":102,\"tris\":576935}"
+ },
+ {
+  "n": "view jungle_ridge: rendered",
+  "pass": true,
+  "d": "{\"fps\":60,\"calls\":454,\"tris\":550927}"
+ },
+ {
+  "n": "view chalok_sunset: rendered",
+  "pass": true,
+  "d": "{\"fps\":60,\"calls\":154,\"tris\":1076437}"
+ },
+ {
+  "n": "summary + no errors: summary",
+  "pass": true,
+  "d": "{\"area\":{\"land_m2\":655074,\"old_sairee_m2\":59760,\"ratio\":10.96,\"wading_m2\":266976},\"biz\":{\"total\":27,\"interactive\":27,\"pct\":100},\"fps_mae_haad_harbour\":60,\"fps_tanote_bay\":60,\"fps_shark_bay\":60,\"fps_mango_bay_from_viewpoint\":60,\"fps_jungle_ridge\":60,\"fps_chalok_sunset\":60}"
+ },
+ {
+  "n": "summary + no errors: no JS errors",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "no uncaught JS errors during the run",
+  "pass": true,
+  "d": ""
+ }
+]

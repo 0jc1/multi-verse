@@ -445,3 +445,91 @@ The suite checks each of these points.
 - **Street grid:** the same compressed geography as the other eras. Hell's Kitchen, the Village and the Bowery are labelled districts and do not have bespoke street plans.
 - **Rum Row:** depicted as a mission about bootlegging (crates of "machine parts"), with no violence.
 - **One screenshot,** `x50m4_harlem_lenox.png`, shows a wall in front of the club. The camera is fixed in the suite and will be correct on the next run.
+
+
+## Milestone 5: Greater Koh Tao
+
+- **World:** `koh_tao`, extended in place. The 2.0 Sairee build is kept as it was: the beach, the walking lane, Blue Turtle Divers, the Firefly fire show and house-reef snorkelling. The new layer adds the rest of the island around it.
+- **Masterplan:** the owner's "Apeverse Koh Tao — Diving · Reef Life · Island Nights" map, checked against the real island.
+- **Files:**
+  - `js/x50_kohtao.js`: wraps `koh_tao`'s build.
+  - `index.html`: one script tag.
+
+### Measured (`suite_x50_m5.js`, **77 / 77**; results and screenshots in `docs/x50/m5/`)
+
+| | |
+|---|---|
+| Island land (walkable) | **655,074 m²**, against 59,760 m² for the old Sairee map (**11.0×**) |
+| Wading shallows around the coast | 266,976 m² |
+| Dive sites (seabed at 12 m) | 5 (Coral Gardens, Turtle Reef, Shark Bay reef, a hidden wreck, the hidden Twin Pinnacles) |
+| New storefronts | 22 with counters; named-business coverage 27 / 27 (100 %) |
+| Jungle and coast | 900 trees, 255 granite boulders, palm groves in every bay |
+| Build | 1.9 s for the terrain and SDF, 0.12 s for the live layer |
+| FPS (headless GPU) | Mae Haad harbour 60 · Tanote 60 · Shark Bay 60 · Mango Bay view 60 · Jungle Ridge 60 · Chalok 60 |
+
+### The island
+
+**Outline.** One coastline polygon, with the island height computed from its signed distance field (interior mountains, flattened town areas). The old Sairee area keeps its own terrain, blended over a 28 m ring.
+
+**Places (north up)**
+- **West:** Sairee Beach and the **Island Night Strip** (Lotus Beach Club DJ deck, Moonshine Reggae Bar, Fire Rock with fire dancers after 19:30); **Mae Haad** port and village.
+- **South:** **Chalok Baan Kao**, **Freedom Bay**, the **John-Suwan Viewpoint** on the south headland, and the hidden **Secret Cove** (hammock).
+- **South-east:** **Shark Bay** and **Ao Leuk**.
+- **East:** **Tanote Bay**, with big rocks and a cliff jump.
+- **North tip:** **Mango Bay** and its viewpoint.
+- **Interior:** the **Jungle Ridge** viewpoint, reached by a jungle trail.
+
+**Geography note.** The owner's map draws John-Suwan at the top. On the real island it is in the south, and the game uses the real position.
+
+**Roads and paths.** The concrete scooter loop: Sairee–Mae Haad–Chalok, the cross-island road to Tanote, Mango Viewpoint Rd, Shark Bay and Ao Leuk roads, the Freedom Bay track. Plus jungle trails. Roads are on `W.mapRoads`, so the scooter and songthaew traffic uses them.
+
+### Black Reef Hostel (provisional name)
+
+The default home base on first arrival, two minutes from Mae Haad pier.
+- **Look:** black walls, two glowing psychedelic murals (an ape in sunglasses, neon swirls), a "BLACK REEF HOSTEL" neon sign.
+- **Downstairs:** the **Green Reef** cannabis shop (Thai rules since 2022: adults only, no smoking in public).
+- **Upstairs:** a quiet dorm with bunks and a balcony with large potted plants facing the harbour.
+- **Kratom Kitchen:** a hut behind the hostel run by **Nok**, a fictionalised long-haired Thai staff member who brews kratom tea (legal in Thailand since 2021). The note on the menu says so.
+- **Reception:** Bee runs it.
+- **Your bunk:** sleeping there makes it your respawn point (`defaultArrival = 'home'`).
+- **Mission "Black Reef":** starts automatically on first arrival.
+
+### Diving with Chloe
+
+**Chloe** is a fictional, friendly young French instructor at **Reef Riders Dive School** in Mae Haad.
+
+**Chapters**
+1. **Confined-water skills** in the training pool (rhythm game).
+2. **Open water at Coral Gardens:** see 3 species.
+3. **Turtle Reef:** find the hawksbill.
+4. **Underwater photographer:** rent a camera and photograph 5 species.
+5. **Certification dive at Shark Bay:** the blacktip, then the Open Water card. This unlocks the hidden sites.
+6. **Reef Guardians:** collect underwater litter and plant 3 fragments in the coral nursery.
+7. **The Hidden Wreck:** boat excursion and the ship's bell.
+
+**The dives**
+- **What they are:** real seabed sites at 12 m. You walk and swim the bottom among corals, sea fans and rocks, with animated schools, turtles, blacktip sharks, rays, a grouper and, at Twin Pinnacles, a whale shark.
+- **Underwater view:** blue fog and veil.
+- **Dive computer:** depth, air and the species log (15 species). At 30 bar you ascend automatically.
+- **Getting there:** the dive desk, the dive boat at the pier, or shore dives from Shark Bay, Ao Leuk and Freedom Bay.
+
+### Island life
+
+- **Transport:**
+  - **Scooters:** rent at Mae Haad Scooters.
+  - **Songthaew taxis:** new stands at Mae Haad, Chalok, Tanote, Shark Bay and Mango Viewpoint.
+  - **Longtail boat taxis:** around the coast between 8 landings (a driven ride on the existing ride system).
+  - **Ferries:** the existing travel ferry.
+- **Shops and services:** Island Express Ferries, a 24/7 mini mart, Mango Tango Smoothies, Bamboo Ink Tattoo (gives a tattoo), Sabai Massage, Coconut Café, Sea View Noodles, Vegan Café, Reggae Shack, Palm Shadow Hostel, Pad Thai Mama, Mae Haad Scuba, Deep Turquoise Divers, Island Wash laundry, Sea Salt Bakery, Harbour Pharmacy, Harbour Lights Bar.
+- **Bays and wellbeing:** Ocean Breath Yoga on the hillside, and bay bars and huts in every bay.
+- **Missions:** Scooter Loop (3 viewpoints), Bay Hopper (longtail plus 3 bays), Island Nights (a sunset DJ set plus the fire dancers).
+- **Festival:** a weekly Island Night Strip beach party on the shared festival calendar.
+
+### Known limitations
+
+- **HUD:** the home line still says "No home yet". The 2.3 property HUD only knows rented or bought homes; Black Reef is tracked separately (`S.kt50.home` / `spawn`).
+- **Dives:** they are separate seabed areas reached by a short fade from the boat or shore. You cannot swim down from the surface anywhere. House-reef snorkelling at Sairee is unchanged.
+- **Hostel balcony:** the north and south ends are open, so you can step off.
+- **Terrain resolution:** the island terrain is coarser than the old Sairee terrain (5–9 m against 2 m).
+- **Vehicles:** the shared models.
+- **Names:** businesses are fictional. "Black Reef" is the owner's provisional name; send the real one and it will be swapped.

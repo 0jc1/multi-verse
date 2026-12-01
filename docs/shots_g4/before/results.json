@@ -1,0 +1,122 @@
+[
+ {
+  "n": "setup: Chiang Mai, Medium, engine three: page",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "setup: Chiang Mai, Medium, engine three: in Chiang Mai",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "setup: Chiang Mai, Medium, engine three: renderer",
+  "pass": true,
+  "d": "Three.js r128 · preset Medium · no G4"
+ },
+ {
+  "n": "view hostel_street: rendered",
+  "pass": true,
+  "d": "{\"view\":\"hostel_street\",\"fps\":28,\"calls\":790,\"tris\":6574056,\"heapMB\":237,\"img\":{\"mean\":134,\"std\":67,\"sat\":24},\"g4\":null}"
+ },
+ {
+  "n": "view hostel_street: not a white / black / flat screen",
+  "pass": true,
+  "d": "{\"mean\":134,\"std\":67,\"sat\":24}"
+ },
+ {
+  "n": "view big_blues_front: rendered",
+  "pass": true,
+  "d": "{\"view\":\"big_blues_front\",\"fps\":34,\"calls\":833,\"tris\":5978477,\"heapMB\":238,\"img\":{\"mean\":103,\"std\":72,\"sat\":35},\"g4\":null}"
+ },
+ {
+  "n": "view big_blues_front: not a white / black / flat screen",
+  "pass": true,
+  "d": "{\"mean\":103,\"std\":72,\"sat\":35}"
+ },
+ {
+  "n": "view ratchadamnoen: rendered",
+  "pass": true,
+  "d": "{\"view\":\"ratchadamnoen\",\"fps\":28,\"calls\":666,\"tris\":4439127,\"heapMB\":239,\"img\":{\"mean\":129,\"std\":61,\"sat\":21},\"g4\":null}"
+ },
+ {
+  "n": "view ratchadamnoen: not a white / black / flat screen",
+  "pass": true,
+  "d": "{\"mean\":129,\"std\":61,\"sat\":21}"
+ },
+ {
+  "n": "view tha_phae_gate: rendered",
+  "pass": true,
+  "d": "{\"view\":\"tha_phae_gate\",\"fps\":26,\"calls\":860,\"tris\":4574843,\"heapMB\":239,\"img\":{\"mean\":122,\"std\":75,\"sat\":22},\"g4\":null}"
+ },
+ {
+  "n": "view tha_phae_gate: not a white / black / flat screen",
+  "pass": true,
+  "d": "{\"mean\":122,\"std\":75,\"sat\":22}"
+ },
+ {
+  "n": "view wat_chedi_luang: rendered",
+  "pass": true,
+  "d": "{\"view\":\"wat_chedi_luang\",\"fps\":35,\"calls\":646,\"tris\":4527281,\"heapMB\":245,\"img\":{\"mean\":126,\"std\":78,\"sat\":36},\"g4\":null}"
+ },
+ {
+  "n": "view wat_chedi_luang: not a white / black / flat screen",
+  "pass": true,
+  "d": "{\"mean\":126,\"std\":78,\"sat\":36}"
+ },
+ {
+  "n": "view old_city_lane: rendered",
+  "pass": true,
+  "d": "{\"view\":\"old_city_lane\",\"fps\":23,\"calls\":718,\"tris\":4396913,\"heapMB\":258,\"img\":{\"mean\":111,\"std\":65,\"sat\":39},\"g4\":null}"
+ },
+ {
+  "n": "view old_city_lane: not a white / black / flat screen",
+  "pass": true,
+  "d": "{\"mean\":111,\"std\":65,\"sat\":39}"
+ },
+ {
+  "n": "view night_bazaar: rendered",
+  "pass": true,
+  "d": "{\"view\":\"night_bazaar\",\"fps\":35,\"calls\":815,\"tris\":4311478,\"heapMB\":260,\"img\":{\"mean\":104,\"std\":76,\"sat\":27},\"g4\":null}"
+ },
+ {
+  "n": "view night_bazaar: not a white / black / flat screen",
+  "pass": true,
+  "d": "{\"mean\":104,\"std\":76,\"sat\":27}"
+ },
+ {
+  "n": "view ping_river: rendered",
+  "pass": true,
+  "d": "{\"view\":\"ping_river\",\"fps\":30,\"calls\":813,\"tris\":4032039,\"heapMB\":256,\"img\":{\"mean\":95,\"std\":65,\"sat\":29},\"g4\":null}"
+ },
+ {
+  "n": "view ping_river: not a white / black / flat screen",
+  "pass": true,
+  "d": "{\"mean\":95,\"std\":65,\"sat\":29}"
+ },
+ {
+  "n": "view hostel_street_night: rendered",
+  "pass": true,
+  "d": "{\"view\":\"hostel_street_night\",\"fps\":26,\"calls\":840,\"tris\":6691716,\"heapMB\":269,\"img\":{\"mean\":87,\"std\":60,\"sat\":34},\"g4\":null}"
+ },
+ {
+  "n": "view hostel_street_night: not a white / black / flat screen",
+  "pass": true,
+  "d": "{\"mean\":87,\"std\":60,\"sat\":34}"
+ },
+ {
+  "n": "summary: median FPS across views (Medium)",
+  "pass": true,
+  "d": "28 [23,26,26,28,28,30,34,35,35]"
+ },
+ {
+  "n": "summary: no JS errors",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "no uncaught JS errors during the run",
+  "pass": true,
+  "d": ""
+ }
+]

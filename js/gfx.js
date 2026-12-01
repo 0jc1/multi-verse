@@ -60,6 +60,7 @@ function build() {
   if (!X.hdr) rt.texture.encoding = THREE.sRGBEncoding;          // 8-bit path: store sRGB to avoid banding in the dark sky
   C = new THREE.EffectComposer(R, rt);
   C.addPass(new THREE.RenderPass(scene, cam));
+  /* G4: passes that need the scene colour + depth before bloom (screen-space AO, js/g4_ssao.js) */ (X.preBloom || []).forEach(f => { try { const p = f(C, rt, w, h, q); if (p) C.addPass(p) } catch (e) { console.warn('G4 pre-bloom pass', e) } });
   bloom = new THREE.UnrealBloomPass(new THREE.Vector2(w, h), 1, .5, .9);
   const half = X.tune.halfBloom[q], ss = bloom.setSize.bind(bloom); bloom.setSize = (a, b) => ss(Math.max(1, a * (half ? .5 : 1)), Math.max(1, b * (half ? .5 : 1)));
   C.addPass(bloom);

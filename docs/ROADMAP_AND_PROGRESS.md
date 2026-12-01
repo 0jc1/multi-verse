@@ -11,7 +11,39 @@ This is the persistent progress report. Every development session appends to the
 - If a task is blocked, document it here and move on to the next independent priority.
 - Mark every FPS figure as either **cloud** (container, software or virtual GPU) or **Iris Xe laptop** (the owner's machine). They are not comparable.
 
-## How to play the newest build
+## 3.2 Street Life (branch `apeverse-3.2-street-life`, port 8107)
+
+Cut from `225e192` on 2026-11-30, at the owner's request: "steal any car or scooter, GTA-style police, respawn at the police station or hospital, cities expanded from the new illustrated maps, better NPCs / traffic / graphics, lots of missions".
+
+To play it on the laptop:
+
+```powershell
+$A = "C:\Users\Alejo\Downloads\ape multiverse 1"
+Start-Process powershell -ArgumentList "-NoProfile -ExecutionPolicy Bypass -File `"$A\apeverse-streets-wt\tools\serve.ps1`" -Port 8107 -NoBrowser -Root `"$A\apeverse-streets-wt`"" -WindowStyle Hidden
+```
+
+Then open **http://localhost:8107**. It has its own save (separate from 8101 / 8103). Port 8105 belongs to another session's server.
+
+| Area | What exists | Files |
+|---|---|---|
+| Traffic everywhere | Any-angle road graph from every world's `mapRoads`; regional fleets; left-hand traffic in Thailand and Japan; junction reservation; cars stop for people; parked vehicles along streets. Madrid keeps its traffic-light grid. No traffic in Astro-9 / Nimbus. | `gta_streets.js` |
+| Steal anything | **E** next to any slow vehicle in traffic jacks it: the driver runs, people nearby flee. **E** at a parked car / scooter / bike hot-wires it. The patrol car outside each police station counts as +3 ★. | `gta_streets.js`, `gta_police.js` |
+| Driving | Third-person chase camera (**V** toggles driver view). Vehicle damage: smoke below 40 %, wreck at 0. New vehicles: hatchback, SUV, van, taxi, sports coupe, pickup, songthaew, police car. | `gta_streets.js`, `gta_vehicles.js` |
+| Police | Pursuit cars routed over the street graph; ramming; boxed-in **BUSTED**; officers and (at 5 ★) cars shoot; roadblocks at 4 ★+; helicopter with a searchlight at 5 ★. A walk-in police station in every city: you respawn there when busted. Knocked out → hospital. | `gta_police.js`, `lw_police.js` |
+| Street jobs | 7 jobs × 15 cities = 105 missions, taken from the 🎭 Hustle phone app or the payphone near each arrival: Hot Wheels, Heat Check, Most Wanted, Night Rider taxi, Street Race, Crate Run, Sound System Heist. | `gta_missions.js` |
+| Amsterdam East | From the owner's master map: Prins Hendrikkade + Oosterdok (Het Wetenschapsschip), Rembrandtplein, the Amstel with 4 bridges incl. the Magere Brug, Dierentuin De Plantage (zoo with ticket gate + 18 animals), Hortus glasshouse, De Pijp (Cuypmarkt, Brouwerij De Rode Ster tour, Sarphatipark), Oosterpark, Oostelijke Docklands (De Walvis, Pythonbrug). 7 walk-in venues, 3 missions. | `amsterdam_oost.js` |
+| Ape Town Reimagined | From the owner's new map: the garden bowl is the heart; around it 13 districts on 3 rings + 12 avenues (Old Quarter, Music, Nightlife Strip / Dub Temple, Creative Quarter, Central Station, Jungle Edge, Shops, Riverfront + river, Canal Gardens, Residential Groves, Market Maze, Groove, Verdomus, Eco-Tech). 13 walk-in venues, 10 portal gates to other worlds, pedestrians, 4 missions. | `apetown_districts.js` |
+
+**Not done yet (honest list):**
+- Photorealistic people. The crowds still use the sculpted soft-body characters. Real scanned or CC0 human models need a download decision from the owner.
+- Other cities got traffic, theft, police, stations and street jobs, but no new districts. Chiang Mai is being worked on in a separate session (`apeverse-3.1-chiangmai-demo`).
+- No player weapons. Police gunfire is stylised: tracers, a red vignette, health loss.
+
+**Tests** (through `gpu_queue.ps1 -Owner streets`):
+- `suite_gta.js`: 41/41. Amsterdam with 22 cars at 35–45 FPS, Chiang Mai 56 FPS (Iris Xe laptop, headless GPU, Medium).
+- `suite_cities32.js`: Ape Town + Amsterdam East views and FPS.
+
+## How to play the 3.0 build
 
 On the owner's laptop (Windows), after a reboot, run in PowerShell:
 
@@ -99,3 +131,4 @@ Nothing here blocks building or testing. Never add the owner's films or music to
     - creator, wardrobe, barbers, boutiques, memory sweep (`a1bc250`).
 - **2026-11-29** (laptop): cross-platform tooling added (`tools/serve.mjs`, `tools/tests/run_tests.mjs`) so the project builds and tests without Windows; this report; agent instructions in `CLAUDE.md`.
 - **2026-11-30** (laptop; the cloud session never produced commits, so development resumed locally): ApeEstate finished: 24 new homes, real photos (76 JPEGs, ~2 MB) + facts index, app + integrations; suite_estate 28/28; screenshots `docs/shots/apeestate/`.
+- **2026-11-30** (laptop, 3.2 Street Life, branch `apeverse-3.2-street-life`): traffic in every city + steal anything + chase cam + police pursuit / rams / gunfire / roadblocks / helicopter + police stations + 105 street jobs (`b9ec717`); Amsterdam East (`88cc23c`); Ape Town Reimagined, 13 districts (`ac86335`); richer fleet + fleeing pedestrians (`9eaa739`). suite_gta 41/41 (Iris Xe laptop: Amsterdam 35-45 FPS with 22 cars, Chiang Mai 56 FPS).

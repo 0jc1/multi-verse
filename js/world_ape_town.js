@@ -429,9 +429,12 @@ AV.registerWorld({
     function kaleido() { const c = document.getElementById('c'); c.classList.remove('kaleido'); void c.offsetWidth; c.classList.add('kaleido'); setTimeout(() => c.classList.remove('kaleido'), AV.S.set.reduce ? 4000 : 10000) }
 
     const zilFront = [zilPos[0] - zout[0] * 13, zilPos[1] - zout[1] * 13];
+    /* 3.2: Ape Town Reimagined - the districts around the bowl (apetown_districts.js) */
+    const coreSurf = (x, z) => { const b = walk.bridgeAt(x, z); if (b !== undefined) return b; if (waterDepth(x, z) > -.2) return -.35; const h = H(x, z), p = walk.at(x, z); return p === undefined ? h : Math.max(p, h) };
+    let EXT = null; if (AV.apetownExt && !AV.apetownExt.off) try { EXT = AV.apetownExt.build(ctx, coreSurf) } catch (e) { console.warn('ape town districts', e); AV.apetownExt.err = String(e && e.stack || e).slice(0, 300) }
     return {
-      name: 'Ape Town', stage: { pos: stagePos }, fog: [70, 330], sky: { exp: .85, tint: [0x7a7ae8, 0xb8aee0, .34, .24], dome: { s1: 0xff6ad5, s2: 0x9a7aff, swirl: .42, cloud: .9, glow: .55 } }   /* M13: lavender-blue day sky (was washed white) */,
-      surface: (x, z) => { if (ell(x, z) >= 1) return null; const b = walk.bridgeAt(x, z); if (b !== undefined) return b; if (waterDepth(x, z) > -.2) return -.35; const h = H(x, z), p = walk.at(x, z); return p === undefined ? h : Math.max(p, h) },
+      name: 'Ape Town', stage: { pos: stagePos }, fog: EXT ? [90, 560] : [70, 330], sky: { exp: .85, tint: [0x7a7ae8, 0xb8aee0, .34, .24], dome: { s1: 0xff6ad5, s2: 0x9a7aff, swirl: .42, cloud: .9, glow: .55 } }   /* M13: lavender-blue day sky (was washed white) */,
+      surface: (x, z) => { if (ell(x, z) >= 1) return EXT ? EXT.surf(x, z) : null; const b = walk.bridgeAt(x, z); if (b !== undefined) return b; if (waterDepth(x, z) > -.2) return -.35; const h = H(x, z), p = walk.at(x, z); return p === undefined ? h : Math.max(p, h) },
       arrivals: { default: { x: 0, z: 95, yaw: 0 }, finca: { x: 0, z: 97, yaw: 0 }, pipe: { x: 0, z: 90, yaw: 0 }, ape_gate: { x: GX, z: GZ + 4, yaw: 0 },
         verdalux: { x: GX + Math.cos(deg(-135)) * 6, z: GZ + Math.sin(deg(-135)) * 6, yaw: faceYaw(GX + Math.cos(deg(-135)) * 6, GZ + Math.sin(deg(-135)) * 6, GX, GZ + 20) },
         astro9: { x: GX + Math.cos(deg(-75)) * 6, z: GZ + Math.sin(deg(-75)) * 6, yaw: Math.PI }, jungle_dub: { x: GX + Math.cos(deg(-15)) * 6, z: GZ + Math.sin(deg(-15)) * 6, yaw: Math.PI / 2 }, chiang_mai: { x: GX + Math.cos(deg(45)) * 6, z: GZ + Math.sin(deg(45)) * 6, yaw: faceYaw(GX + Math.cos(deg(45)) * 6, GZ + Math.sin(deg(45)) * 6, GX, GZ) },
@@ -446,7 +449,7 @@ AV.registerWorld({
         { id: 'muria', name: ['La Muria village & eco-lodge', 'Aldea de La Muria y eco-cabaña'], x: 6, z: -104, yaw: 0 }, { id: 'falls', name: ['Waterfalls & Stone Ape', 'Cascadas y Simio de Piedra'], x: -64, z: -56, yaw: faceYaw(-64, -56, -90, -70) },
         { id: 'jungle', name: ['Jungle Garden', 'Jardín de la Selva'], x: -62, z: 4, yaw: Math.PI / 2 }, { id: 'temple', name: ['Temple Garden', 'Jardín del Templo'], x: -52, z: 34, yaw: faceYaw(-52, 34, TX, TZ) },
         { id: 'grove', name: ['Portal Grove', 'Arboleda de Portales'], x: 56, z: -56, yaw: faceYaw(56, -56, GX, GZ) }, { id: 'crystal', name: ['Crystal Garden & alien band', 'Jardín de Cristal y banda alienígena'], x: 74, z: -10, yaw: faceYaw(74, -10, CRX, CRZ) },
-        { id: 'asia', name: ['Asia & Desert gardens', 'Jardines de Asia y del Desierto'], x: 46, z: 66, yaw: faceYaw(46, 66, PX, PZ) }],
+        { id: 'asia', name: ['Asia & Desert gardens', 'Jardines de Asia y del Desierto'], x: 46, z: 66, yaw: faceYaw(46, 66, PX, PZ) }].concat(EXT ? EXT.places : []), ...(EXT ? { mapRoads: EXT.roads } : {}),
       musicProfile: { bpm: 88, root: 45, scale: [0, 3, 5, 7, 10], style: 'boom' },
       music: { playlist: 'stone_ape_band', pos: stagePos, bed: .35 }   // V0.9.3: the Stone Ape Band plays real Ztonedape tracks from the Lotus Stage
     };

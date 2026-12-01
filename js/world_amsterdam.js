@@ -21,7 +21,8 @@ const PONDS = [{ id: 'vondel1', e: [-180, 255, 36, 20], y: -.55 }, { id: 'vondel
 const pondAt = (x, z) => PONDS.find(p => p.e ? ((x - p.e[0]) / p.e[2]) ** 2 + ((z - p.e[1]) / p.e[3]) ** 2 < 1 : x > p.r[0] && x < p.r[1] && z > p.r[2] && z < p.r[3]) || null;
 const canalAt = (x, z) => CAN.find(c => x > c.x0 && x < c.x1 && z > c.z0 && z < c.z1) || null;
 function bridgeY(x, z) { if (z > 131.5 && z < 150.5) for (const [bx, hw, rise] of BRZ) if (Math.abs(x - bx) < hw) { const t = (z - 141) / 9.5; return .05 + rise * (1 - t * t) } for (const [cid, bz] of BR) { const c = CAN.find(q => q.id === cid); if (Math.abs(z - bz) > BW || x < c.x0 - 2.5 || x > c.x1 + 2.5) continue; const cx = (c.x0 + c.x1) / 2, hw = (c.x1 - c.x0) / 2 + 2.5, t = (x - cx) / hw; return .05 + .95 * (1 - t * t) } return null }
-function surf(x, z) { if (z < ZMIN) return AMS.noordSurf ? AMS.noordSurf(x, z) : null; if (x < XMIN || x > XMAX || z < ZMIN || z > ZMAX || (z < 80 && x < -262) || (z < 116 && x > 92)) return null; const b = bridgeY(x, z); if (b !== null) return b; if (canalAt(x, z) || pondAt(x, z)) return null; return 0 }
+function surf(x, z) { if (AMS.extSurf) { const e = AMS.extSurf(x, z); if (e !== undefined) return e }   /* 3.2: Amsterdam East (amsterdam_oost.js) */
+  if (z < ZMIN) return AMS.noordSurf ? AMS.noordSurf(x, z) : null; if (x < XMIN || x > XMAX || z < ZMIN || z > ZMAX || (z < 80 && x < -262) || (z < 116 && x > 92)) return null; const b = bridgeY(x, z); if (b !== null) return b; if (canalAt(x, z) || pondAt(x, z)) return null; return 0 }
 AMS.pondPath = p => { const h = new THREE.Path(); if (p.e) h.absellipse(p.e[0], -p.e[1], p.e[2], p.e[3], 0, Math.PI * 2, false); else { h.moveTo(p.r[0], -p.r[3]); h.lineTo(p.r[1], -p.r[3]); h.lineTo(p.r[1], -p.r[2]); h.lineTo(p.r[0], -p.r[2]); h.closePath() } return h };
 AMS.surf = surf; AMS.CAN = CAN; AMS.BR = BR; AMS.BRZ = BRZ; AMS.PONDS = PONDS; AMS.pondAt = pondAt; AMS.WY = WY;
 
@@ -226,6 +227,8 @@ AV.registerWorld({
     AMS.LP = null; if (AMS.leidse) try { AMS.LP = AMS.leidse(ctx, { T, st }) } catch (e) { console.warn('amsterdam leidse', e); AMS.stats.leidseErr = String(e && e.stack || e).slice(0, 300) }
     /* ---------- the IJ, the ferries and Amsterdam-Noord (amsterdam_noord.js) ---------- */
     AMS.ND = null; if (AMS.noord) try { AMS.ND = AMS.noord(ctx, { T, st }) } catch (e) { console.warn('amsterdam noord', e); AMS.stats.noordErr = String(e && e.stack || e).slice(0, 300) }
+    /* ---------- 3.2: Amsterdam East - Rembrandtplein, Amstel, Plantage + zoo, De Pijp, Oost, Docklands (amsterdam_oost.js) ---------- */
+    AMS.EX = null; if (AMS.oost) try { AMS.EX = AMS.oost(ctx, { T, st }) } catch (e) { console.warn('amsterdam oost', e); AMS.stats.oostErr = String(e && e.stack || e).slice(0, 300) }
     /* ---------- merge everything static ---------- */
     atlas(); const solidM = K.floraMat(0, { rough: .82 }); solidM.userData.lin = 1; const solid = new THREE.Mesh(K.merge(P), solidM); solid.castShadow = solid.receiveShadow = true; solid.name = 'ams_static'; grp.add(solid);
     if (Gs.length) { const gm = new THREE.MeshStandardMaterial({ color: 0xa8c8d8, roughness: .05, metalness: .2, transparent: true, opacity: .25, depthWrite: false }); gm.userData.lin = 1; const gmesh = new THREE.Mesh(K.merge(Gs), gm); gmesh.renderOrder = 2; gmesh.name = 'ams_glass'; grp.add(gmesh) }
@@ -244,6 +247,7 @@ AV.registerWorld({
     for (const [k, en] of [['kraantje', "Café 't Gouden Kraantje"], ['lantaarn', 'Coffeeshop De Blauwe Lantaarn'], ['platen', 'Groove Dealers Platen'], ['fietsen', "Jasper's Fietsen"], ['molen', 'Bakkerij Van der Molen'], ['proeflokaal', 'Monkey Brew Proeflokaal'], ['waterkant', 'De Waterkant (live music)'], ['kaas', 'Kaashandel Jansen']]) { const s = sh[k]; if (s) places.push(PLc(k, en, en, s.x + s.face * 3, s.z, s.face > 0 ? -Math.PI / 2 : Math.PI / 2)) }
     if (AMS.Z) { for (const r of AMS.Z.roads) mapRoads.push(r); for (const p of AMS.Z.places) places.push(PLc(p[0], p[1], p[2], p[3], p[4], p[5])) }
     if (AMS.ND) { for (const r of AMS.ND.roads) mapRoads.push(r); for (const p of AMS.ND.places) places.push(PLc(p[0], p[1], p[2], p[3], p[4], p[5])) }
+    if (AMS.EX) { for (const r of AMS.EX.roads) mapRoads.push(r); for (const p of AMS.EX.places) places.push(PLc(p[0], p[1], p[2], p[3], p[4], p[5])) }
     if (AMS.LP) { for (const r of AMS.LP.roads) mapRoads.push(r); for (const p of AMS.LP.places) places.push(PLc(p[0], p[1], p[2], p[3], p[4], p[5])) }
     AMS.stats.shopsPlaced = Object.keys(sh).length;
     return { name: 'Amsterdam', surface: surf, fog: [80, 420], sky: { exp: .86, tint: [0x7a92a8, 0xc8d0d8, .35, .3], dome: { s1: 0xd8dce2, s2: 0x9ab0c8, swirl: .01, cloud: .75, glow: .3 } },

@@ -205,6 +205,28 @@ Small edits to shared files:
 - **G4 textured the white wall panels as old plaster:** they now use their own material with `userData.g4skip`.
 
 ## 4. Integration
+
+**READY FOR 5.0 MASTER INTEGRATION.**
+- **Branch:** `apeverse-5.0-media`, pushed. Base: master 4.0 `24792c4`.
+- **Play:** http://localhost:8112
+
+**Trial merges** (`git merge-tree`, in memory, 2026-12-01; no other worktree touched):
+
+| Branch (tip) | Conflicts | Resolution |
+|---|---|---|
+| `apeverse-5.0-gameplay` (`78c950f`) | `index.html` | adjacent new script tags: keep all (theirs: v5_camera, v5_opps, v5_find, v5_items; mine: m5_core, m5_screens, m5_cinema, m5_places, m5_guide; plus data/media_catalog.js and data/ogt_tempo.js) |
+| `apeverse-5.0-world-expansion` (`fff73fa`) | `index.html` | the same: keep all (x50_apetown, x50_live, x50_map + mine) |
+| `apeverse-5.0-graphics` (`b071bb0`) | `.gitignore`, `docs/ROADMAP_AND_PROGRESS.md`, `index.html` | append conflicts: keep both sides |
+
+- **No other branch edits the code this milestone touches:**
+  - `audio*.js`, `media.js`, `og_turntablists.js`, `w41_kit.js` / `w41_cm.js`;
+  - `brand_district.js`, `lw_stores.js`, `lw_dj.js`;
+  - `serve.ps1` / `run_tests.mjs`.
+- **Gameplay** changes `core.js`: C is now the camera key, and the zero-g sink moves to Ctrl. My cinema keys (Space, ←/→, F, Esc) apply only while seated, so they don't clash.
+- **World expansion** enlarges Ape Town (Greater Ape Town). My Ape Town billboards find their spots at runtime near named places, so they adapt. Re-check the screenshots after the merge.
+- **After merging, run once:**
+  - `node tools/link_local_assets.mjs --library`;
+  - `suite_m5.js` (about 25 min headless).
 - **Shared files touched:**
   - `js/audio.js` and `js/audio2.js`: 3 one-token edits;
   - `js/og_turntablists.js`: the yieldTo hook and the tempo map; `data/ogt_tempo.js` is new;

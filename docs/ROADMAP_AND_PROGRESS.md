@@ -13,7 +13,7 @@ This is the persistent progress report. Every development session appends to the
 
 ## 5.0 Media (branch `apeverse-5.0-media`, worktree `apeverse-media-wt`, port 8112)
 
-**Milestone 1 done.** The owner's Desktopapeverse library is catalogued and hard-linked: 130 files, 15.35 GB, no copies. Also built:
+**Milestone 1 done. READY FOR 5.0 MASTER INTEGRATION.** The owner's Desktopapeverse library is catalogued and hard-linked: 130 files, 15.35 GB, no copies. Also built:
 - the sound badge, plus master and video volume and the priority mixer;
 - continuous video screens;
 - the full-film cinema (box office, seat, full movie, saved progress, fullscreen);

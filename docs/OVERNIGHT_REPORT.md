@@ -187,7 +187,7 @@ Screenshots: `docs/shots_overnight/fest_*.png`.
 
 The Events ladder is complete (level 4 of 4). Screenshots: `empire_jungle_rave.png`, `empire_kings_day_large.png`.
 
-### M6: Ape Town, the Canal Quarter (this round)
+### M6: Ape Town, the Canal Quarter
 
 **A new connected neighbourhood** (`apetown_canals.js`, about 18,300 m², nothing in the old town moved):
 
@@ -228,6 +228,24 @@ The Events ladder is complete (level 4 of 4). Screenshots: `empire_jungle_rave.p
 - One of 3 runs had the Chrome tab crash mid-walk; 2 runs were clean.
 - Screenshots catch FPS dips while the quarter's people are first built.
 - The band is visual only: no audio track is attached yet.
+
+### M7: Canal Square music + hostel life (this round)
+
+**Canal Square plays your music.** At night, near the stage, Ape Town's music switches to **your Jungle Dub album**, positioned on the stage: louder as you approach, panned as you turn. Walk away and the town's Stone Ape Band music comes back.
+
+**Hostel owners** (🏆 Empire app → 🛏️ Your hostels):
+- **One social event a day,** which needs guests in the house:
+  - family dinner (some guests stay an extra night);
+  - hostel pub crawl (bar commissions);
+  - rooftop movie night.
+- **A guest review every morning,** written from what really happened: the events, dirty rooms, staff and prices.
+- **Star rating** from reputation, which already drives bookings. This sits on top of the existing `ventures.js` check-ins, rooms, housekeeping and staff.
+
+**Test** `suite_m7`, headed: **22/22**.
+- Music switched to `jungle_dub` at the stage and back to `stone_ape_band` when leaving.
+- Family dinner: reputation 45 → 48.
+- The next morning's review mentioned both the dinner and the uncleaned room.
+- Shortcuts: the hostel was leased through the ventures API, and two guests were placed directly.
 
 ## Business accessibility (`LW.bizCoverage()`, the game's own honest measure)
 
@@ -284,7 +302,8 @@ The next unfinished items in the owner's queue:
 - **M4 is done.** Its suite is `suite_empire_m4.js` (port 8120).
 - **M5 is done** (`suite_empire_m5.js`, port 8121).
 - **M6 is done** (`suite_canals_m6.js`, port 8122).
-- **Next:** the band's music at Canal Square (spatial audio); hostel guest management; the Amsterdam / Madrid / Vienna expansions; a graphics pass on the low-poly crowd (needs approved assets).
+- **M7 is done** (`suite_m7.js`, port 8123).
+- **Next:** the Amsterdam / Madrid / Vienna expansions; the Creator Studio (upload a T-shirt design: business.js already has a design studio); sports foundations; a graphics pass on the low-poly crowd (needs approved assets).
 - **Older plan notes:**
   - business progression: stall, then shop, then brand; hostel job, then owner;
   - Ape Town expansion;

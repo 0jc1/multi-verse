@@ -80,6 +80,10 @@ function build(W) { const t0 = performance.now(), K = AV.kit, A = AV.arch, MT = 
   /* painted boats drifting along the canal */
   const boats = []; for (let k = 0; k < 3; k++) { const g = new THREE.Group(), bm = new THREE.MeshStandardMaterial({ color: PAL[k * 3 + 1], roughness: .6 }); bm.userData.noFreeze = true; const hull = new THREE.Mesh(BG.box, bm); hull.scale.set(1.6, .5, 4.2); hull.position.y = .25; g.add(hull); ctx.group.add(g); boats.push({ g, z: -60 + k * 45, v: (k % 2 ? -1 : 1) * 1.1 }) }
   ctx.upd.push((dt, t) => { for (const b of boats) { b.z += b.v * dt; if (b.z > 64 || b.z < -64) b.v = -b.v; b.g.position.set(CX0 + 4, .25 + Math.sin(t * 1.4 + b.z) * .05, b.z); b.g.rotation.y = b.v > 0 ? 0 : Math.PI } const h = (AV.S.time / 60) % 24, on = h >= 18 || h < 2; for (const b of beams) b.visible = on && !(AV.S.set && AV.S.set.reduce && false) });
+  /* the band's sound: at night near Canal Square, your Jungle Dub album plays from the stage (positional), the town's music comes back when you leave */
+  { let mine = null, prev = null; const STG = { x: 240, y: Y + 2.2, z: 0 }; ctx.upd.push(() => { const Wc = AV.W; if (!Wc || Wc.id !== 'ape_town') return; const h = (AV.S.time / 60) % 24, want = (h >= 18 || h < 2) && Math.hypot(AV.P.x - STG.x, AV.P.z - STG.z) < 55;
+      if (want && !mine) { prev = Wc.music || false; mine = { playlist: (AV.MUSIC || {}).jungle_dub ? 'jungle_dub' : 'stone_ape_band', pos: STG, bed: .18 }; Wc.music = mine; AV.audio && AV.audio.setWorld && AV.audio.setWorld(Wc); CN.stats.music = mine.playlist }
+      else if (!want && mine) { if (Wc.music === mine) { Wc.music = prev || undefined; AV.audio && AV.audio.setWorld && AV.audio.setWorld(Wc) } mine = null; prev = null; CN.stats.music = null } }); ctx.leave.push(() => { mine = null; prev = null }) }
   B.s.flush(ctx); B.g.flush(ctx, { noShadow: true });
   /* walk graph + crowd */
   const nodes = [], edges = [], chain = pts => { let prev = null, first = nodes.length; for (const p of pts) { const id = nodes.length; nodes.push(p); if (prev != null) edges.push([prev, id]); prev = id } return first };

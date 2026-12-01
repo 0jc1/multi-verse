@@ -155,7 +155,15 @@ function onEnded() { const c = SRC.cur; if (!c) return; if (c.list) { const T = 
   OG.stats.loops++; SRC.el.currentTime = 0; play(); AV.toast && AV.toast('🎧 ' + tr('OG Turntablists: the set starts again from the top.', 'OG Turntablists: la sesión vuelve a empezar.')) }
 function onError() { const c = SRC.cur; OG.stats.errors++; if (!c) return; if (c.file === FILE) { OG.missing = true; console.warn('og_turntablists: the set recording is not on this machine (' + FILE + ')'); SRC.cur = null; return }
   if (c.list) { const T = AV.MUSIC[c.list].tracks; c.bad = (c.bad || 0) + 1; if (c.bad >= T.length) { R.skip[c.list] = 1; SRC.cur = null; return } c.i = (c.i + 1) % T.length; c.file = T[c.i].file; SRC.wantT = 0; SRC.el.src = c.file } }
-OG.beat = () => { const e = SRC.el; return e && SRC.cur && SRC.cur.file === FILE && !e.paused ? e.currentTime * BPM / 60 : AV.now() * BPM / 60 };
+/* 5.0: the set's tempo is MEASURED (data/ogt_tempo.js, 30-s windows every 15 s, from tools/tests/suite_m5.js): beats = integral of the
+   tempo map, so scratch hands, dancers and lights follow tempo changes inside the mix. Without the map: the old constant 89 BPM. */
+const TM = (() => { const m = AV.OGT_TEMPO && AV.OGT_TEMPO.map; if (!m || m.length < 2) return null; const pts = m.map(([t, b]) => [t + 15, b]), cum = [0];   /* window centres */
+  for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + (pts[i][0] - pts[i - 1][0]) * (pts[i - 1][1] + pts[i][1]) / 120); return { pts, cum } })();
+OG.bpmAt = t => { if (!TM) return BPM; const p = TM.pts; if (t <= p[0][0]) return p[0][1]; for (let i = 1; i < p.length; i++) if (t < p[i][0]) { const f = (t - p[i - 1][0]) / (p[i][0] - p[i - 1][0]); return p[i - 1][1] + (p[i][1] - p[i - 1][1]) * f } return p[p.length - 1][1] };
+const beatsAt = t => { if (!TM) return t * BPM / 60; const p = TM.pts; if (t <= p[0][0]) return t * p[0][1] / 60; let i = 1; while (i < p.length && t >= p[i][0]) i++; if (i >= p.length) return p[0][0] * p[0][1] / 60 + TM.cum[p.length - 1] +(t - p[p.length - 1][0]) * p[p.length - 1][1] / 60;
+  const b0 = OG.bpmAt(p[i - 1][0]), b1 = OG.bpmAt(t); return p[0][0] * p[0][1] / 60 + TM.cum[i - 1] + (t - p[i - 1][0]) * (b0 + b1) / 120 };
+OG.tempoMap = !!TM;
+OG.beat = () => { const e = SRC.el; return e && SRC.cur && SRC.cur.file === FILE && !e.paused ? beatsAt(e.currentTime) : AV.now() * BPM / 60 };
 OG.time = () => SRC.el && SRC.cur ? SRC.el.currentTime : 0;
 OG.playing = () => !!(SRC.el && SRC.cur && !SRC.el.paused && SRC.el.currentTime > 0);
 
@@ -336,15 +344,15 @@ function frame(dt0) {
   let duck = 0; const e = SRC.el;
   if (SRC.cur && e && ctx) { if (e.paused && SRC.ready && !SRC.blocked) play();
     const K = ctx && ctx.B ? KINDS[ctx.B.v.kind] : null, d = ctx && ctx.B ? ctx.B.near : 0, far = ctx && ctx.kind === 'venue' ? clamp(1 - (d - NEAR) / (EAR - NEAR), 0, 1) : 1;
-    const g = SRC.fade * far * (ctx && ctx.kind === 'radio' ? .8 : 1);
+    const g = SRC.fade * far * (ctx && ctx.kind === 'radio' ? .8 : 1) * (ctx && ctx.kind === 'venue' && OG.yieldTo ? 1 - clamp(OG.yieldTo() || 0, 0, 1) : 1);   /* 5.0: a closer screen / cinema / karaoke (js/m5_core.js priority mixer) takes over */
     if (SRC.graph) { const t = A.ctx.currentTime, set = (n, v) => n.gain.setTargetAtTime(v, t, .12);
       if (ctx && ctx.kind === 'venue') { const B = ctx.B, [sx, sz] = B.toW(0, -.2), p = SRC.pan; if (p.positionX) { p.positionX.value = sx; p.positionY.value = B.y + 2.2; p.positionZ.value = sz } else p.setPosition(sx, B.y + 2.2, sz);
         const close = clamp(1 - (d - 5) / 22, 0, 1); set(SRC.posG, 1); set(SRC.bedG, .32 * close); set(SRC.radG, 0); set(SRC.wetG, K.wet * (.4 + .6 * close)); set(SRC.out, g * .95) }
       else { set(SRC.posG, 0); set(SRC.bedG, 0); set(SRC.wetG, 0); set(SRC.radG, 1); set(SRC.out, g) } }
     else { const S = AV.S.set, mv = A.mute ? 0 : (S.vm == null ? .8 : S.vm), near = ctx && ctx.kind === 'venue' ? Math.min(1, 7 / Math.max(7, 7 + 1.15 * (d - 7))) : 1; e.volume = clamp(mv * g * near, 0, 1) }
-    duck = (ctx && ctx.kind === 'radio' ? 1 : far) * SRC.fade;   /* master 4.0: the world music ducks exactly as much as the set is heard (was 1.35 - d/45: both played between ~30 and 95 m) */
+    duck = (ctx && ctx.kind === 'radio' ? 1 : far * (OG.yieldTo ? 1 - clamp(OG.yieldTo() || 0, 0, 1) : 1)) * SRC.fade;   /* master 4.0: the world music ducks exactly as much as the set is heard (was 1.35 - d/45: both played between ~30 and 95 m) */
     /* dancers, stage lights and the band beat follow the set while it dominates */
-    if (duck > .5 && SRC.cur.file === FILE) { A.bpm = BPM; A.beat = OG.beat() }
+    if (duck > .5 && SRC.cur.file === FILE) { A.bpm = OG.bpmAt(e.currentTime || 0); A.beat = OG.beat() }
     if (accSlow > 1 && SRC.ready) remember() }
   OG.duck = duck;
   analyse(Math.max(dt, dtF));

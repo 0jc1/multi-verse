@@ -19,7 +19,7 @@ A.init = function (musicOn) {
   /* a blocked play() (autoplay policy) is retried on the next click / key / touch */
   ['pointerdown', 'keydown', 'touchstart'].forEach(e => addEventListener(e, () => { if (T.blocked) { T.blocked = false; T.resume() } }));
 };
-A.applyVol = function () { if (A.ok) { const S = AV.S.set; master.gain.value = A.mute ? 0 : 1; mus.gain.value = A.on ? S.vm * .55 : 0; sfx.gain.value = S.vs; if (A.mediaBus) A.mediaBus.gain.value = S.vm == null ? 1 : Math.max(.15, S.vm) } T.direct() };
+A.applyVol = function () { if (A.ok) { const S = AV.S.set; master.gain.value = A.mute ? 0 : 1; mus.gain.value = A.on ? S.vm * (A.MUSIC_GAIN || .55) : 0; sfx.gain.value = S.vs; if (A.mediaBus) A.mediaBus.gain.value = S.vm == null ? 1 : Math.max(.15, S.vm) } T.direct() };
 /* duck the music while in-world media (cinema/painting) is audible. v: 0..1 */
 A.setDuck = function (v) { v = Math.max(0, Math.min(1, v)); if (Math.abs(v - duckV) < .02) return; duckV = v; if (!A.ok || !duckG) return; try { duckG.gain.setTargetAtTime(1 - v, A.ctx.currentTime, .4) } catch (e) { duckG.gain.value = 1 - v }   /* V0.9.7: full duck: never two songs at once */ };
 A.setWorld = function (W) {
@@ -75,7 +75,7 @@ T.setWorld = function (W) {
 };
 /* volume when the element plays directly (file:// or no Web Audio) */
 T.direct = function () {
-  if (!T.el || T.graph) return; const S = AV.S.set; let v = A.mute || !A.on ? 0 : (S.vm == null ? .8 : S.vm) * .55 * (1 - duckV);
+  if (!T.el || T.graph) return; const S = AV.S.set; let v = A.mute || !A.on ? 0 : (S.vm == null ? .8 : S.vm) * (A.MUSIC_GAIN || .55) * (1 - duckV);
   if (T.pos && AV.P) { const d = Math.hypot(AV.P.x - T.pos.x, AV.P.z - T.pos.z), near = Math.min(1, 6 / Math.max(6, 6 + 1.1 * (d - 6))); v *= T.bed + (1 - T.bed) * near }
   T.el.volume = Math.max(0, Math.min(1, v));
 };

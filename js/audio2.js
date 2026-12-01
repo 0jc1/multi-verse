@@ -46,7 +46,7 @@ function ir(sec, decay) { const n = Math.max(1, Math.round(C.sampleRate * sec)),
 const SPACES = { outdoor: { wet: 0, sec: 1, dec: 3 }, bar: { wet: .32, sec: 1.1, dec: 2.6 }, club: { wet: .42, sec: 1.6, dec: 2.2 }, room: { wet: .2, sec: .6, dec: 3.2 }, hall: { wet: .48, sec: 2.6, dec: 1.8 }, cave: { wet: .6, sec: 3.2, dec: 1.5 }, shop: { wet: .18, sec: .7, dec: 3 } };
 function vol() { if (!ready) return; const S = set(), A = AV.audio, m = A.mute ? 0 : 1, t = C.currentTime;
   amb.gain.setTargetAtTime(m * S.va, t, .1); sfx.gain.setTargetAtTime(m * (S.vs == null ? .8 : S.vs), t, .1); voice.gain.setTargetAtTime(m * S.vv, t, .1);
-  venue.gain.setTargetAtTime(m * (A.on ? (S.vm == null ? .8 : S.vm) * .55 : 0) * (1 - duckV), t, .25) }
+  venue.gain.setTargetAtTime(m * (A.on ? (S.vm == null ? .8 : S.vm) * (A.MUSIC_GAIN || .55) : 0) * (1 - duckV), t, .25) }
 SND.vol = vol;
 /* in-world media (paintings, cinemas) already duck the world track; the venue bus follows the same duck */
 let duckV = 0, mediaDuck = 0;

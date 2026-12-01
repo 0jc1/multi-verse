@@ -617,3 +617,65 @@ Jungle Dub stays the calm, mystical dub planet with the working album. Jungle Ra
 - **The old Stone Ape band set:** not used, following the earlier rule in `w41_kit`. **For the music agent:** new Stone Ape Band recordings would make the sunset set real.
 - **Posters:** the owner's posters are references only. They are not in the game as textures, because they are private files outside the repository.
 - **Interiors:** the cave is a teleport room. The tree platforms are reached by a ladder (teleport), not by climbing.
+
+
+## Milestone 7: the Astro-9 civilisation and the Jungle Dub highlands
+
+- **Files:**
+  - `js/x50_astro9.js`: wraps `astro9`.
+  - `js/x50_jungledub.js`: wraps `jungle_dub`.
+  - `index.html`: two script tags.
+- **Tests and screenshots:** `docs/x50/m7/` (`suite_x50_m7.js`, **79 / 79**).
+
+### Astro-9: a city, not a club
+
+**Kept as they were**
+- Comet Ramen, the Tech Market, the zero-gravity floor (the test checks `gravityAt = 0` under the dome) and every older district.
+
+**Arrival and Club Graviton**
+- **Arrival:** you now arrive in the **Central Spiral Plaza**, the heart of the metropolis, under a "Welcome to Astro-9" sign and next to the Sky Tram skyport. You no longer start beside Club Graviton.
+- **Club Graviton:** now a **discovery**. It is off the map until you walk under the station dome, and then it appears with a toast.
+
+**The Outer Rings: a new quarter south of the old metropolis** (52,461 m² of new walkable area)
+- **Getting there:** the **Sky Tram** (an elevated guideway with a moving car and 6 stations) and the **Nebula Causeway**.
+- **Sagrada Nebula:** organic Gaudí-style cathedral spires up to 132 m, the new skyline landmark. You can step into the nave, which has a synth choir.
+- **Moss Quarter:** ecological cyberpunk streets.
+  - **Buildings:** towers with vertical gardens and neon bands.
+  - **Shops:** 10 businesses, including Quark & Byte Tech, Nebula Noodle Bar, Spore Café, Retro Circuit Arcade, Mycelium Records, a vertical-farm grocer, Glitch Tattoo, Orbital Optics and the night market.
+  - **Screen wall:** a large audiovisual wall showing generative art that follows the beat, not films.
+- **Coral Hives:** alien residential domes with round doors, lit windows and alien families you can visit.
+- **Floating Gardens:** five islands from 0 to 12 m high, joined by ramps.
+- **Halo Rooftop:** a DJ venue 24 m up, reached by lift.
+- **Echo Field:** music-reactive sculptures that pulse with the beat and answer a clap.
+- **The Undervault:** a hidden underground rave with glow pools, creatures and DJ decks, behind an unmarked door in the Moss Quarter.
+- **Alien wildlife:** sky jellies, tri-leg grazers and spirits.
+
+**Missions:** The Outer Rings · Gardens and Rooftops · Under and Over (which ends with discovering Club Graviton).
+
+### Jungle Dub: the highlands
+
+**Kept as they were:** the clearing (r < 108), the sound system with the **working dub album** (the world music is still `jungle_dub`), the river, the V0.9.8 zones and every interaction.
+
+**The highlands.** The old painted backdrop ring is replaced by real land: **581,328 m²** of highlands, against about 35,000 m² before. Stone steps lead up over the rim at the five trail gaps; the test walks the rim with no gaps and checks every step is under 1.6 m.
+
+**What is there**
+- **Treehouse villages:** Canopy Village and Rasta Treetops, with platforms 8 m up, rope walkways and tree cafés.
+- **Hidden sound systems:** four of them in secret clearings, playing the owner's Dub Hype tracks.
+- **Echo Cave:** an underground dub cave.
+- **Twin Falls Lagoon:** two waterfalls off the plateau into a swimming lagoon.
+- **Temple of the Bass:** a mossy step pyramid with four braziers and a bass gong.
+- **Giant Mushroom Grove.**
+- **Psychedelic Gardens:** 8 chime flowers that play notes when touched.
+- **Bass Totems:** they pulse with the dub beat (`AV.audio.beat`).
+- **Animals:** six-legged glow deer, sky jellies, giant snails, dub frogs and spirits.
+- **Collectibles:** 12 dub plates and 7 spirit stones.
+
+**Missions:** Beyond the Rim · Hidden Sounds · Temple of the Bass · The Echo Cave · Garden Keeper · Dub Plates.
+
+**Identity:** peaceful, mystical and slow, unlike the Jungle Rave festival.
+
+### Known limitations
+
+- **Astro-9 Outer Rings:** reached by tram, or on foot by the causeway from the temple and hangar paths. The towers are solid blocks with frontages; they are not enterable.
+- **Moss Quarter frame rate:** about 41–52 fps headless (many neon strips and towers). This is the heaviest new view.
+- **Jungle Dub:** the highlands use a coarser terrain (4 m cells) than the clearing. The treehouse platforms are reached by ladder (teleport).

@@ -1,0 +1,42 @@
+[
+ {
+  "n": "setup: Ape Town: page",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "setup: Ape Town: in Ape Town",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "setup: Ape Town: Greater Ape Town built",
+  "pass": true,
+  "d": "{\"stats\":{\"buildings\":420,\"businesses\":106,\"trees\":900,\"parts\":17047,\"chunks\":222,\"roads\":268,\"bridges\":16,\"signs\":106,\"buildMs\":626,\"live\":{\"ms\":44,\"T\":355,\"places\":78}}}"
+ },
+ {
+  "n": "the city map: floor plan, search, GPS: map open",
+  "pass": true,
+  "d": "{\"tOpen\":1,\"tErr\":null}"
+ },
+ {
+  "n": "the city map: floor plan, search, GPS: search finds Hip-Hop Hollow",
+  "pass": true,
+  "d": "[\"Hip-Hop Hollow\"]"
+ },
+ {
+  "n": "the city map: floor plan, search, GPS: floor plan drawn (frames, shapes)",
+  "pass": true,
+  "d": "{\"frames\":46,\"shapes\":420,\"err\":null}"
+ },
+ {
+  "n": "map: zoomed into Bass Valley: GPS destination set",
+  "pass": true,
+  "d": "Hip-Hop Hollow"
+ },
+ {
+  "n": "no uncaught JS errors during the run",
+  "pass": true,
+  "d": ""
+ }
+]

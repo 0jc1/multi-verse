@@ -1,0 +1,172 @@
+[
+ {
+  "n": "setup: Ape Town: page",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "setup: Ape Town: in Ape Town",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "setup: Ape Town: Greater Ape Town built",
+  "pass": true,
+  "d": "{\"stats\":{\"buildings\":420,\"businesses\":106,\"trees\":900,\"parts\":17047,\"chunks\":222,\"roads\":268,\"bridges\":16,\"signs\":106,\"buildMs\":648,\"live\":{\"ms\":42,\"T\":355,\"places\":78}}}"
+ },
+ {
+  "n": "navigable area: at least 5x the original 702 800 m²: navigable area >= 5x",
+  "pass": true,
+  "d": "{\"navigable_m2\":4198676,\"ground_m2\":4273100,\"ratio\":5.97}"
+ },
+ {
+  "n": "walk out of the old city into the new belt (W held): crossed r 500 on foot",
+  "pass": true,
+  "d": "{\"r\":549}"
+ },
+ {
+  "n": "outdoor cinema: nothing stands in front of the screen: no raised shop between screen and audience",
+  "pass": true,
+  "d": "[]"
+ },
+ {
+  "n": "outdoor cinema: nothing stands in front of the screen: refreshments + viewing lawn",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "Ape Plaza redesign: plaza market + happenings board",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "venue music: Stone Ape Corner, Graviton Outpost: Stone Ape Corner plays the Stone Ape Band",
+  "pass": true,
+  "d": "{\"venue\":\"at_stone_ape_corner\",\"genre\":\"hiphop\",\"list\":\"stone_ape_band\",\"procedural\":false,\"title\":[\"Stone Ape Band live\",\"Stone Ape Band en directo\"]}"
+ },
+ {
+  "n": "elevated decks: two levels: Skyline Walk: street below, deck above",
+  "pass": true,
+  "d": "{\"ground\":0,\"deck\":6}"
+ },
+ {
+  "n": "elevated decks: two levels: Butterfly Boardwalk over the lagoon (1.2 m)",
+  "pass": true,
+  "d": "1.2"
+ },
+ {
+  "n": "Liana Tram ride (fast travel) + cable car: tram stop",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "Liana Tram ride (fast travel) + cable car: stop list",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "Liana Tram ride (fast travel) + cable car: arrived elsewhere",
+  "pass": true,
+  "d": "{\"from\":[34,-658],\"to\":[12,99]}"
+ },
+ {
+  "n": "Liana Tram ride (fast travel) + cable car: cable car station",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "Liana Tram ride (fast travel) + cable car: at the Monkey Observatory",
+  "pass": true,
+  "d": "{\"y\":44.9}"
+ },
+ {
+  "n": "hidden: Treetop Tea Nook (not on the map until found): not on the map before",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "hidden: Treetop Tea Nook (not on the map until found): found + on the map",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "the city map: floor plan, search, GPS: map open",
+  "pass": true,
+  "d": "{\"tOpen\":1,\"tErr\":null}"
+ },
+ {
+  "n": "the city map: floor plan, search, GPS: search finds Hip-Hop Hollow",
+  "pass": true,
+  "d": "[\"Hip-Hop Hollow\"]"
+ },
+ {
+  "n": "the city map: floor plan, search, GPS: floor plan drawn (frames, shapes)",
+  "pass": true,
+  "d": "{\"frames\":75,\"shapes\":420,\"err\":null}"
+ },
+ {
+  "n": "map: zoomed into Bass Valley: GPS destination set",
+  "pass": true,
+  "d": "Hip-Hop Hollow"
+ },
+ {
+  "n": "close the map; business coverage: businesses interactive >= 40 %",
+  "pass": true,
+  "d": "{\"total\":117,\"interactive\":111,\"pct\":95,\"enter\":56}"
+ },
+ {
+  "n": "view arrival_finca: rendered",
+  "pass": true,
+  "d": "{\"fps\":24,\"calls\":1131,\"tris\":5129902,\"visible\":67}"
+ },
+ {
+  "n": "view plaza_centre: rendered",
+  "pass": true,
+  "d": "{\"fps\":32,\"calls\":670,\"tris\":1976936,\"visible\":72}"
+ },
+ {
+  "n": "view plaza_to_cinema: rendered",
+  "pass": true,
+  "d": "{\"fps\":36,\"calls\":606,\"tris\":1779405,\"visible\":73}"
+ },
+ {
+  "n": "view psy_bazaar: rendered",
+  "pass": true,
+  "d": "{\"fps\":58,\"calls\":255,\"tris\":975777,\"visible\":81}"
+ },
+ {
+  "n": "view lagoon_boardwalk: rendered",
+  "pass": true,
+  "d": "{\"fps\":47,\"calls\":278,\"tris\":951662,\"visible\":57}"
+ },
+ {
+  "n": "view hiphop_hollow: rendered",
+  "pass": true,
+  "d": "{\"fps\":60,\"calls\":252,\"tris\":1128351,\"visible\":77}"
+ },
+ {
+  "n": "view glassopy: rendered",
+  "pass": true,
+  "d": "{\"fps\":56,\"calls\":245,\"tris\":908157,\"visible\":66}"
+ },
+ {
+  "n": "view rim_road: rendered",
+  "pass": true,
+  "d": "{\"fps\":50,\"calls\":207,\"tris\":838456,\"visible\":41}"
+ },
+ {
+  "n": "summary + no errors: summary",
+  "pass": true,
+  "d": "{\"area\":{\"navigable_m2\":4198676,\"ground_m2\":4273100,\"ratio\":5.97},\"biz\":{\"total\":117,\"interactive\":111,\"pct\":95,\"enter\":56},\"fps_arrival_finca\":24,\"fps_plaza_centre\":32,\"fps_plaza_to_cinema\":36,\"fps_psy_bazaar\":58,\"fps_lagoon_boardwalk\":47,\"fps_hiphop_hollow\":60,\"fps_glassopy\":56,\"fps_rim_road\":50,\"stats\":{\"buildings\":420,\"businesses\":106,\"trees\":900,\"parts\":17047,\"chunks\":222,\"roads\":268,\"bridges\":16,\"signs\":106,\"buildMs\":648,\"live\":{\"ms\":42,\"T\":355,\"places\":78},\"visible\":41}}"
+ },
+ {
+  "n": "summary + no errors: no JS errors",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "no uncaught JS errors during the run",
+  "pass": true,
+  "d": ""
+ }
+]

@@ -17,7 +17,7 @@ This is the persistent progress report. Every development session appends to the
 
 ## 5.0 Graphics: G5 (branch `apeverse-5.0-graphics`, worktree `apeverse-graphics5-wt`, port 8141)
 
-**Status:** milestone 1 delivered (2026-12-01). It starts from master 4.0 (`24792c4`). Details, tests and the handoff are in `docs/G5_GRAPHICS.md`.
+**Status: READY FOR 5.0 MASTER INTEGRATION** (2026-12-01), with one open item: the frame-rate A/B on an idle laptop. It starts from master 4.0 (`24792c4`). The handoff (merge notes, remaining performance tests, known issues) is `docs/G5_INTEGRATION.md`; the design and evidence are in `docs/G5_GRAPHICS.md`.
 
 What was built, all of it real geometry and assets:
 - **Vehicle kit:** a lofted vehicle model kit for every city, with detail tiers.

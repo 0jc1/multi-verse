@@ -173,3 +173,84 @@
 - **Media screen:** the amphitheatre screen uses the media agent's music-video tag. Full film and music-video programming belongs to the media agent.
 - **Public transport** rides are fast travel with a fade. You cannot board the moving tram, boats or gondolas.
 - **Babylon** (`?engine=babylon`) was not re-tested for the belt in this milestone. Three.js is the master default.
+
+
+## Milestone 2: New York — 1990s (Timeline A, the primary New York hub)
+
+- **Masterplan:** the owner's "Apeverse New York – 1990s Interactive City Map" (north up, five boroughs, 32 key locations).
+- **World:** `new_york`. It is listed for travel and uses the `default` arrival at Apeverse HQ in Tribeca.
+- **Files:** `js/x50_newyork.js` (world) and `js/x50_ny_live.js` (life).
+
+### Measured (`suite_x50_m2.js`, 38/38 after the roof fix; results in `docs/x50/m2/` and `docs/x50/m2_roof/`)
+
+| | |
+|---|---|
+| Navigable area | **4,325,337 m²** (3 m grid; buildings and water excluded) |
+| Buildings / city blocks | 4,200 / 521 |
+| Businesses with counters | 220 (named-business coverage 86 / 86, 100 %) |
+| Roads (map + traffic) | 335 segments, incl. 9 bridges |
+| Subway stations | 20, on the owner's 9 lines |
+| Build time | 0.79 s, plus 0.19 s for the live layer |
+| FPS (headless GPU) | Times Square 59 · Brooklyn Bridge 60 · DUMBO skyline 54 · Harlem/Apollo 47 · Midtown from LIC 52 · Bushwick el 46 · Coney Island 58 · Central Park 60 |
+
+### What is there
+
+**Geography.** The map is compressed about 1:12 and laid out like the owner's map:
+- **Manhattan:** an avenue grid plus Broadway on the diagonal. Its crossings open into plazas.
+- **The Bronx:** the Grand Concourse.
+- **Queens and Brooklyn:** one landmass with two grids and the boulevards.
+- **Staten Island:** with Hylan Blvd.
+- **Islands:** Liberty Island and Ellis Island.
+- **Water:** the Hudson, the East River, the Harlem River, the Upper Bay and Jamaica Bay.
+- **Bridges** (walked and driven): Brooklyn, Manhattan, Williamsburg, Queensboro, Triborough, Verrazzano, and three Harlem River bridges.
+- **Neighbourhoods:** 51, each with its building kit and heights.
+
+**Buildings**
+- **Facade kits:** tenement brick with fire escapes, brownstone, cast-iron loft, glass, art deco, housing projects, warehouses and wood-sided houses.
+- **Details:** lit windows at night, water towers, setbacks and spires.
+- **Storefronts:** 90s awnings and signs in seven painter styles.
+
+**Landmarks:** Empire State Building, the Twin Towers, the Stock Exchange, Times Square with 10 animated billboards (the owner's brands, films and the radio) plus a media screen, the Apollo, Washington Square, Central Park, the Statue of Liberty, Yankee Stadium, the Bronx Zoo, the Graffiti Yards (graffiti trains), the Unisphere, Queens Street Market, Coney Island (boardwalk, beach, wheel, coaster), MCU Park, the ferry terminals, Snug Harbor, Chinatown, Little Italy, Pier 96 and Chelsea Piers.
+
+**Transport**
+- **Subway:** 20 stations with line colours. A 2 ¢ token takes you to any station (fast travel).
+- **The J/Z elevated** with a graffiti train.
+- **Yellow cabs** (a new `us` traffic fleet) and the taxi menu.
+- **Bikes.**
+- **Ferries:** the Staten Island Ferry (moving, free) and the Liberty ferry.
+
+**Apeverse HQ**
+- **The crew:** fictional mentors.
+- **Mission board.**
+- **Beat lab:** a working 16-step drum machine that saves beat tapes.
+- **Radio:** WAPE 97.3 is built from the owner's Stone Ape Band boom bap and the OG Turntablists set; you can switch to WLOF or WDUB.
+- **Memorabilia shelf.**
+- **Rooftop party.**
+- **The Time Rift:** Timelines B (1979) and C (1925) are unlocked by missions. The gateways open once those cities are built.
+
+**Activities**
+- **Music:** rap battles, Apollo amateur night, and **The Vault** (an underground club).
+- **Street culture:** 4 basketball courts, graffiti at 10 spots, crate digging (12 rare records), and block parties that move between eight neighbourhoods every two game hours.
+- **Days out:** the Coney wheel, a Yankees game, the zoo.
+
+**Missions:** Welcome to New York, Crate Digger, Make the Beat, Paint the City, Block Party, Coney Island Night, Five Boroughs, The Time Rift.
+
+**Map:** water drawn around the land, parks, bridges and the el with their heights, all stations, borough and neighbourhood labels, and street names.
+
+### Shared files touched in M2
+
+| File | Change |
+|---|---|
+| `js/gta_streets.js` | A `us` traffic fleet (two lines) |
+| `js/x50_map.js` | Water around land (`W.mapLand`), park polygons, New York footprint colours |
+| `js/x50_apetown.js` | Exports the sign atlas |
+| `index.html` | Two script tags |
+
+### Known limitations
+
+- **Interiors:** buildings are facades with street counters. The walk-in places are The Vault, the HQ roof and the plazas.
+- **Subway:** rides are a fade-and-arrive. There are no platforms or tunnels yet, and the el cannot be boarded.
+- **Scale:** heights are reduced and the city is compressed. Placement follows the illustrated map, not GIS data.
+- **Cannabis:** the fictional rules allow it in the lounges (`LW.RULES.new_york`), although it was illegal in 1990s New York.
+- **Real names:** real landmarks appear as period scenery. Business names are fictional.
+- **Timelines B and C:** the Time Rift lists them but cannot take you there until those cities exist.

@@ -1,0 +1,57 @@
+[
+ {
+  "n": "setup: New York 1990s: page",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "setup: New York 1990s: in New York",
+  "pass": true,
+  "d": "new_york"
+ },
+ {
+  "n": "setup: New York 1990s: built without errors",
+  "pass": true,
+  "d": "{\"live\":null,\"stats\":{\"buildings\":4200,\"blocks\":521,\"meshes\":447,\"biz\":220,\"roads\":335,\"buildMs\":796,\"crowdNodes\":7415,\"live\":{\"ms\":185,\"T\":375,\"places\":55}}}"
+ },
+ {
+  "n": "walk the sidewalk from Apeverse HQ (W held): walked",
+  "pass": true,
+  "d": "{\"moved\":10.7}"
+ },
+ {
+  "n": "Apeverse HQ: beat lab, Time Rift, the roof: HQ door",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "Apeverse HQ: beat lab, Time Rift, the roof: HQ panel",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "Apeverse HQ: beat lab, Time Rift, the roof: beat lab",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "Apeverse HQ: beat lab, Time Rift, the roof: beat tape saved",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "Apeverse HQ: beat lab, Time Rift, the roof: Time Rift lists Timeline B + C",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "Apeverse HQ: beat lab, Time Rift, the roof: on the roof",
+  "pass": true,
+  "d": "{\"y\":22}"
+ },
+ {
+  "n": "no uncaught JS errors during the run",
+  "pass": true,
+  "d": ""
+ }
+]

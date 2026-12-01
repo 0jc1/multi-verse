@@ -1,0 +1,302 @@
+[
+ {
+  "n": "setup: Chiang Mai 21:30: page",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "setup: Chiang Mai 21:30: in Chiang Mai",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "setup: Chiang Mai 21:30: w41 Chiang Mai build ran without error",
+  "pass": true,
+  "d": "{\"ms\":138} {\"cols\":442,\"T\":166,\"gaps\":1}"
+ },
+ {
+  "n": "setup: Chiang Mai 21:30: frontage gap opened for the passage",
+  "pass": true,
+  "d": "{\"cols\":442,\"T\":166,\"gaps\":1}"
+ },
+ {
+  "n": "setup: Chiang Mai 21:30: old Pineapple sign/counter retired",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "setup: Chiang Mai 21:30: venues on the map, hidden venues NOT",
+  "pass": true,
+  "d": "home_cm_nimman_condo,home_cm_teak_house,home_cm_riverside_loft,home_cm_pine_bungalow,home_cm_nimman_penthouse,vent_cm_cafe,leafcafe,cm_pineapple_express,cm_nuni_bar"
+ },
+ {
+  "n": "Pineapple Express: passage is walkable, music starts as you approach: passage + garden + pavilion free to walk",
+  "pass": true,
+  "d": "[]"
+ },
+ {
+  "n": "Pineapple Express: passage is walkable, music starts as you approach: far away: no venue music yet",
+  "pass": true,
+  "d": "null"
+ },
+ {
+  "n": "Pineapple Express: passage is walkable, music starts as you approach: on Tha Phae Rd: the venue set plays (genre of the night)",
+  "pass": true,
+  "d": "{\"venue\":\"cm_pineapple_express\",\"genre\":\"lofi\",\"list\":\"w41_lofi\",\"procedural\":false,\"title\":[\"Lo-fi Lounge\",\"Lo-fi lounge\"]}"
+ },
+ {
+  "n": "Pineapple Express: passage is walkable, music starts as you approach: never the Stone Ape set",
+  "pass": true,
+  "d": "w41_lofi"
+ },
+ {
+  "n": "Pineapple Express: passage is walkable, music starts as you approach: walked in through the passage on foot (W held)",
+  "pass": true,
+  "d": "{\"from\":-5.2,\"to\":-16.448576341550723}"
+ },
+ {
+  "n": "Pineapple Express: bar menu, order, cannabis menu, pool, DJ: bar counter",
+  "pass": true,
+  "d": "🍍 Pineapple Express bar: order (shakes, Golden Lion, buckets)"
+ },
+ {
+  "n": "Pineapple Express: bar menu, order, cannabis menu, pool, DJ: menu opens",
+  "pass": true,
+  "d": "🍍 Pineapple ExpressCredits: 2000🍍 Pineapple shake · 15 ¢Order🥭 Mango lassi · 9 ¢Order🥥"
+ },
+ {
+  "n": "Pineapple Express: bar menu, order, cannabis menu, pool, DJ: ordered a pineapple shake: paid + in hand",
+  "pass": true,
+  "d": "15 ¢"
+ },
+ {
+  "n": "Pineapple Express: bar menu, order, cannabis menu, pool, DJ: cannabis menu (adults note, legal here)",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "Pineapple Express: bar menu, order, cannabis menu, pool, DJ: two working pool tables",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "Pineapple Express: bar menu, order, cannabis menu, pool, DJ: pool game opens",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "Pineapple Express: bar menu, order, cannabis menu, pool, DJ: lw_games tournament + wager added at the tables",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "Pineapple Express: bar menu, order, cannabis menu, pool, DJ: DJ booth interaction",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "Pineapple Express: bar menu, order, cannabis menu, pool, DJ: staff + regulars present",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "Pineapple Express: leave safely back to the road: back on Tha Phae Rd",
+  "pass": true,
+  "d": "{\"z\":-2.9}"
+ },
+ {
+  "n": "Bamboo Leaf Café (old Pineapple plot): café counter",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "Bamboo Leaf Café (old Pineapple plot): menu opens",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "Nuni’s pool & karaoke bar: enter, drinks, pool, karaoke: inside is walkable",
+  "pass": true,
+  "d": "[]"
+ },
+ {
+  "n": "Nuni’s pool & karaoke bar: enter, drinks, pool, karaoke: walked in from Moon Muang Rd",
+  "pass": true,
+  "d": "{\"z\":53.3}"
+ },
+ {
+  "n": "Nuni’s pool & karaoke bar: enter, drinks, pool, karaoke: drinks counter",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "Nuni’s pool & karaoke bar: enter, drinks, pool, karaoke: menu opens",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "Nuni’s pool & karaoke bar: enter, drinks, pool, karaoke: green pool table",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "Nuni’s pool & karaoke bar: enter, drinks, pool, karaoke: pool opens",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "Nuni’s pool & karaoke bar: enter, drinks, pool, karaoke: karaoke corner",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "Nuni’s pool & karaoke bar: enter, drinks, pool, karaoke: song list",
+  "pass": true,
+  "d": "🎤 Karaoke cornerPick a song. Hit SPACE (or tap) when a marker crosses the line.🎵 Travel the WorldSing🎵 Wanderlust and"
+ },
+ {
+  "n": "Nuni’s pool & karaoke bar: enter, drinks, pool, karaoke: karaoke game running",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "Nuni’s pool & karaoke bar: enter, drinks, pool, karaoke: karaoke scored",
+  "pass": true,
+  "d": "{\"chiang_mai:cm_nuni_bar\":100}"
+ },
+ {
+  "n": "Nuni’s pool & karaoke bar: enter, drinks, pool, karaoke: fascia carries no venue name (owner to confirm)",
+  "pass": true,
+  "d": "POOL & KARAOKE"
+ },
+ {
+  "n": "Nuni’s invitation (mission cm_nuni_invite): mission defined, giver Nuni",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "Nuni’s invitation (mission cm_nuni_invite): started",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "Nuni’s invitation (mission cm_nuni_invite): walk-with-Nuni stage completes at her bar",
+  "pass": true,
+  "d": "stage 1"
+ },
+ {
+  "n": "Nuni’s invitation (mission cm_nuni_invite): pool stage completes after a game",
+  "pass": true,
+  "d": "stage 2"
+ },
+ {
+  "n": "Nuni’s invitation (mission cm_nuni_invite): karaoke stage completes",
+  "pass": true,
+  "d": "stage 3"
+ },
+ {
+  "n": "Nuni’s invitation (mission cm_nuni_invite): last stage: talk to Nuni",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "hidden: Irie Yard (alley + courtyard reggae garden): alley walkable from the street",
+  "pass": true,
+  "d": "[]"
+ },
+ {
+  "n": "hidden: Irie Yard (alley + courtyard reggae garden): heard from the street before it is found",
+  "pass": true,
+  "d": "{\"venue\":\"cm_hidden_reggae_garden\",\"genre\":\"dub\",\"list\":\"w41_dub\",\"procedural\":false,\"title\":[\"Dub session\",\"Sesión dub\"]}"
+ },
+ {
+  "n": "hidden: Irie Yard (alley + courtyard reggae garden): not on the map yet",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "hidden: Irie Yard (alley + courtyard reggae garden): walked through the alley into the yard",
+  "pass": true,
+  "d": "{\"x\":19.3}"
+ },
+ {
+  "n": "hidden: Irie Yard (alley + courtyard reggae garden): discovered + on the map",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "hidden: Irie Yard (alley + courtyard reggae garden): yard bar menu",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "hidden: The Crate (underground hip-hop): steel door off the Warorot lane",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "hidden: The Crate (underground hip-hop): bass heard at the door",
+  "pass": true,
+  "d": "{\"venue\":\"cm_hidden_basement\",\"genre\":\"funk\",\"list\":null,\"procedural\":true,\"title\":[\"Funk & breaks\",\"Funk y breaks\"]}"
+ },
+ {
+  "n": "hidden: The Crate (underground hip-hop): down the stairs: inside the basement",
+  "pass": true,
+  "d": "{\"x\":300,\"z\":139.2}"
+ },
+ {
+  "n": "hidden: The Crate (underground hip-hop): discovered",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "hidden: The Crate (underground hip-hop): cypher + bar inside",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "hidden: The Crate (underground hip-hop): back up on the street",
+  "pass": true,
+  "d": "{\"x\":169.3,\"z\":-34.8}"
+ },
+ {
+  "n": "hidden: Moonbeam (jungle path, east bank): jungle path walkable from the footbridge",
+  "pass": true,
+  "d": "[]"
+ },
+ {
+  "n": "hidden: Moonbeam (jungle path, east bank): lounge heard from the path",
+  "pass": true,
+  "d": "{\"venue\":\"cm_hidden_moonbeam\",\"genre\":\"electronic\",\"list\":null,\"procedural\":true,\"title\":[\"Jungle techno\",\"Techno de jungla\"]}"
+ },
+ {
+  "n": "hidden: Moonbeam (jungle path, east bank): discovered",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "hidden: Moonbeam (jungle path, east bank): tea cart menu",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "business coverage + performance: Chiang Mai named businesses functional >= 40 %",
+  "pass": true,
+  "d": "{\"before_suite\":{\"total\":36,\"interactive\":34,\"pct\":94},\"now\":{\"total\":38,\"interactive\":35,\"pct\":92,\"enter\":58}}"
+ },
+ {
+  "n": "business coverage + performance: FPS (headless, see run flags for GPU / SwiftShader)",
+  "pass": true,
+  "d": "{\"px_garden\":40,\"nuni\":38,\"street\":39,\"draws\":398,\"tris\":4799554}"
+ },
+ {
+  "n": "business coverage + performance: no JS errors",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "no uncaught JS errors during the run",
+  "pass": true,
+  "d": ""
+ }
+]

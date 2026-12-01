@@ -219,6 +219,10 @@ AV.registerWorld({
     const B = { oc: K.batch(), east: K.batch(), temple: K.batch(), hostel: K.batch(), decor: K.batch(), night: K.batch(), sky: K.batch(), fest: K.batch() };
     const brick = K.floraMat(0, { map: brickTex(), rough: .9, double: true }), ROOF = MT.tile, glassM = new THREE.MeshStandardMaterial({ color: 0x9ad8ff, roughness: .1, metalness: .3, transparent: true, opacity: .25, depthWrite: false });
     const occ = [];  // footprints that vegetation must avoid
+    /* 4.1 world-building hook (js/w41_cm.js, documented in docs/W41_WORLD_BUILDING.md): plots the new venues need are kept free of shophouses,
+       vegetation, poles and lamps; gap(rect, face) opens alleys in the Tha Phae Rd frontage; skipPine retires the old Pineapple Express sign. */
+    const X41 = (AV.w41 && AV.w41.cmPlan && AV.w41.cmPlan()) || null;
+    if (X41) for (const r of X41.reserve || []) { if (!RESERVED.some(q => q.w41 === r.id)) RESERVED.push(Object.assign({ w41: r.id }, r)); occ.push(r) }
     const box = (b, mat, col, x0, x1, y0, y1, z0, z1, glow) => b.add(mat, BG.box, col, M((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2, x1 - x0, y1 - y0, z1 - z0), glow);
     const solid = (x0, x1, z0, z1) => { ctx.cols.push([x0, x1, z0, z1]); occ.push({ x0, x1, z0, z1 }) };
     ctx.signStyle = 'board';   /* 3.1: real painted shop boards; nightlife keeps neon (signN), street names get blue plates (signS) */
@@ -349,7 +353,7 @@ AV.registerWorld({
     };
     { const r = AV.rng(1234); for (let i = 0; i < XS.length - 1; i++) for (let j = 0; j < ZS.length - 1; j++) { const bx0 = XS[i] + RW('x', XS[i]) / 2 + 2.2, bx1 = XS[i + 1] - RW('x', XS[i + 1]) / 2 - 2.2, bz0 = ZS[j] + RW('z', ZS[j]) / 2 + 2.2, bz1 = ZS[j + 1] - RW('z', ZS[j + 1]) / 2 - 2.2; blockRows(bx0, bx1, bz0, bz1, B.oc, r) }
       /* east: Tha Phae Road frontage */
-      const ER = [{ x0: 146, x1: 246, z0: -18, z1: -7.2, face: 's' }, { x0: 146, x1: 246, z0: 7.2, z1: 18, face: 'n' }]; for (const e of ER) { let a = e.x0; while (a < e.x1 - 4) { const w = 5 + r() * 4, R0 = { x0: a, x1: Math.min(e.x1, a + w), z0: e.z0, z1: e.z1 }; if (!inRect(POOLBAR, (R0.x0 + R0.x1) / 2, (R0.z0 + R0.z1) / 2, 1) && !(R0.x0 < PINE.x1 + 1 && R0.x1 > PINE.x0 - 1 && e.face === 'n') && !(R0.x0 < 188 && R0.x1 > 179 && e.face === 'n') && !(R0.x0 < 182 && R0.x1 > 174 && e.face === 's') && !(R0.x1 > 147 && R0.x0 < 159.5 && e.face === 'n')) /* gaps: Night Bazaar entrance (south side), Warorot entrance (north side) */ shophouse(B.east, R0.x0 + .15, R0.x1 - .15, R0.z0, R0.z1, e.face, r); a += w } }
+      const ER = [{ x0: 146, x1: 246, z0: -18, z1: -7.2, face: 's' }, { x0: 146, x1: 246, z0: 7.2, z1: 18, face: 'n' }]; for (const e of ER) { let a = e.x0; while (a < e.x1 - 4) { const w = 5 + r() * 4, R0 = { x0: a, x1: Math.min(e.x1, a + w), z0: e.z0, z1: e.z1 }; if (!inRect(POOLBAR, (R0.x0 + R0.x1) / 2, (R0.z0 + R0.z1) / 2, 1) && !(R0.x0 < PINE.x1 + 1 && R0.x1 > PINE.x0 - 1 && e.face === 'n') && !(R0.x0 < 188 && R0.x1 > 179 && e.face === 'n') && !(R0.x0 < 182 && R0.x1 > 174 && e.face === 's') && !(R0.x1 > 147 && R0.x0 < 159.5 && e.face === 'n') && !(X41 && X41.gap && X41.gap(R0, e.face))) /* gaps: Night Bazaar entrance (south side), Warorot entrance (north side) */ shophouse(B.east, R0.x0 + .15, R0.x1 - .15, R0.z0, R0.z1, e.face, r); a += w } }
       for (let z = -80; z <= 80; z += 9) { if (Math.abs(z) < 10 || (z > -50 && z < -32)) continue; shophouse(B.east, 234, 242, z, z + 8.5, 'e', r) }   // river road frontage
       /* 3.1: the new block. Loi Kroh Rd shophouse bars on both sides, Chang Khlan Rd frontage (west side + south of the bazaar) */
       for (const [a0, a1, z0, z1, face] of [[124, 148, 39.5, 46.6, 's'], [124, 148, 53.4, 61, 'n']]) { let a = a0; while (a < a1 - 4) { const w = Math.min(a1 - a, 5 + r() * 3.5); shophouse(B.east, a + .15, a + w - .15, z0, z1, face, r); a += w } }
@@ -516,7 +520,7 @@ AV.registerWorld({
       AV.lin && AV.lin(g); grp.add(g); boards.push({ fm, base: style === 'pine' ? .1 : .3, night: style === 'pine' ? .45 : .9 }); return g };
     ctx.upd.push(() => { const k = AV.nightK || 0; for (const b of boards) b.fm.emissiveIntensity = b.base + k * b.night });
     /* Pineapple Express: on the main road towards Tha Phae Gate, two turns from the hostel (door on the north side, facing the road) */
-    boardSign('pine', (PINE.x0 + PINE.x1) / 2, 3.95, PINE.z0 - .32, Math.PI, 7.4, 1.9);
+    if (!(X41 && X41.skipPine)) boardSign('pine', (PINE.x0 + PINE.x1) / 2, 3.95, PINE.z0 - .32, Math.PI, 7.4, 1.9);   /* 4.1: Pineapple Express moved across the road into its real garden venue (w41_cm.js); this shop becomes a café */
     /* Chat: cafe + guesthouse one block east of the hostel, door on its west side facing the x = 60 lane */
     boardSign('chat', CHAT.x0 - .32, 3.9, (CHAT.z0 + CHAT.z1) / 2, -Math.PI / 2, 6.2, 1.7);
     /* Big Blues: on its facade facing the hostel across Moon Muang Rd (front wall at z = bZ(52) = 40.5) */
@@ -838,7 +842,7 @@ AV.registerWorld({
     T(25.5, 61.6, 2.2, () => tr('Pool table: friendly game vs Nuni', 'Mesa de billar: partida amistosa contra Nuni'), () => { if (crew.nuni.g.position.distanceTo(new THREE.Vector3(25.5, 0, 64)) > 8) return AV.toast(tr('Nuni isn’t here. She’s usually at this table from 17:00.', 'Nuni no está. Suele estar en esta mesa desde las 17:00.')); AV.cm.act('nuni', 'pool_here') });
     T(PX, PZ - .6, 2.2, () => tr('Apeverse Portal: travel to another world', 'Portal Apeverse: viajar a otro mundo'), () => AV.cm.portalPanel());
     /* food & shops */
-    T(PINE.x0 + 3, PINE.z1 - 2.6, 2, () => tr('Pineapple Express: pineapple shake (15)', 'Pineapple Express: batido de piña (15)'), () => buy(15, 'Pineapple shake', tr('Cold, sweet, served in a pineapple. Life is good.', 'Frío, dulce, servido en una piña. La vida es buena.'), 'pineapple_shake'));
+    if (!(X41 && X41.skipPine)) T(PINE.x0 + 3, PINE.z1 - 2.6, 2, () => tr('Pineapple Express: pineapple shake (15)', 'Pineapple Express: batido de piña (15)'), () => buy(15, 'Pineapple shake', tr('Cold, sweet, served in a pineapple. Life is good.', 'Frío, dulce, servido en una piña. La vida es buena.'), 'pineapple_shake'));
     /* V1.2 Chat cafe + guesthouse */
     T(CHAT.x1 - 2.4, CHAT.z0 + 5, 2, () => tr('Chat café: Thai iced tea (15)', 'Café Chat: té tailandés helado (15)'), () => buy(15, 'Thai iced tea', tr('Orange, sweet, condensed milk on ice. The owner asks where you are headed next.', 'Naranja, dulce, leche condensada con hielo. La dueña te pregunta adónde vas después.'), 'thai_tea'));
     T(CHAT.x0 + 2.5, CHAT.z1 - 1.6, 1.8, () => tr('Chat book swap + guestbook', 'Intercambio de libros + libro de visitas de Chat'), () => AV.toast(AV.pick([tr('“Stayed 3 nights, stayed 3 weeks. Pai next!” · a well-thumbed Lonely Planet from 2009.', '“Vine 3 noches, me quedé 3 semanas. ¡Ahora Pai!” · una Lonely Planet de 2009 muy usada.'), tr('“Best khao soi is two streets from here. Ask for extra crispy noodles.”', '“El mejor khao soi está a dos calles. Pide fideos extra crujientes.”'), tr('A swapped paperback: half a novel, all of its bookmarks still inside.', 'Un libro de bolsillo intercambiado: media novela, todos sus marcapáginas dentro.')])));
@@ -1082,7 +1086,7 @@ AV.registerWorld({
       mapRoads: ROADS,   /* V1.1: streets on the minimap (js/minimap.js) */
       places: [...RIVER_CAFES.map(([z, nm], i) => ({ id: 'rivercafe' + i, name: nm, x: 252.8, z: z - 3.1, yaw: -Math.PI / 2 })), { id: 'hostel', name: ['Giant Hostel', 'Giant Hostel'], x: 18, z: 46, yaw: Math.PI }, { id: 'gate', name: ['Tha Phae Gate', 'Puerta Tha Phae'], x: 132, z: 0, yaw: -Math.PI / 2 }, { id: 'bazaar', name: ['Night Bazaar', 'Night Bazaar'], x: 183, z: 11, yaw: Math.PI },
         { id: 'luang', name: ['Wat Chedi Luang', 'Wat Chedi Luang'], x: -28, z: 4, yaw: Math.PI }, { id: 'river', name: ['Ping River pier', 'Muelle del río Ping'], x: 252, z: 30, yaw: -Math.PI / 2 }, { id: 'field', name: ['Lantern Field', 'Campo de Farolillos'], x: -150, z: 0, yaw: Math.PI / 2 }, { id: 'pool', name: ['Rack & Roll Pool Bar', 'Bar de billar Rack & Roll'], x: 151, z: -3, yaw: 0 }, { id: 'blues', name: ['Big Blues live music bar', 'Big Blues, bar de musica en directo'], x: 17, z: 43, yaw: 0 }, { id: 'chat', name: ['Chat cafe + guesthouse', 'Chat cafe + guesthouse'], x: 62, z: 56.5, yaw: -Math.PI / 2 }, { id: 'pine', name: ['Pineapple Express bar (Tha Phae Rd)', 'Bar Pineapple Express (Tha Phae Rd)'], x: (PINE.x0 + PINE.x1) / 2, z: PINE.z0 - 1.8, yaw: Math.PI },
-        { id: 'kae', name: ['Khun Kae’s Juice Bar', 'Khun Kae’s Juice Bar (zumos)'], x: (KAE.x0 + KAE.x1) / 2, z: KAE.z1 + 1.8, yaw: 0 }, { id: 'chada', name: ['Chada’s Vegetarian', 'Chada’s (vegetariano)'], x: (CHADA.x0 + CHADA.x1) / 2, z: CHADA.z0 - 1.8, yaw: Math.PI }],
+        { id: 'kae', name: ['Khun Kae’s Juice Bar', 'Khun Kae’s Juice Bar (zumos)'], x: (KAE.x0 + KAE.x1) / 2, z: KAE.z1 + 1.8, yaw: 0 }, { id: 'chada', name: ['Chada’s Vegetarian', 'Chada’s (vegetariano)'], x: (CHADA.x0 + CHADA.x1) / 2, z: CHADA.z0 - 1.8, yaw: Math.PI }].filter(p => !(X41 && X41.skipPine && p.id === 'pine')),
       musicProfile: { bpm: 90, root: 45, scale: [0, 2, 4, 7, 9], style: 'boom' },
       music: { playlist: 'chiang_mai', pos: { x: 18, y: 2.5, z: 62 }, bed: .45 }
     };

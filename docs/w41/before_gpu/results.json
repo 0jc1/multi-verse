@@ -1,0 +1,82 @@
+[
+ {
+  "n": "setup: Chiang Mai, Medium: page",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "setup: Chiang Mai, Medium: in Chiang Mai",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "setup: Chiang Mai, Medium: w41 present",
+  "pass": true,
+  "d": "not present (before)"
+ },
+ {
+  "n": "view pine_street_day: rendered",
+  "pass": true,
+  "d": "{\"x\":214.2,\"z\":2.5,\"hour\":16.5,\"fps\":40,\"calls\":271,\"tris\":3863105}"
+ },
+ {
+  "n": "view pine_passage_night: rendered",
+  "pass": true,
+  "d": "{\"x\":214.2,\"z\":-5,\"hour\":21.5,\"fps\":43,\"calls\":271,\"tris\":3862743}"
+ },
+ {
+  "n": "view pine_garden_night: rendered",
+  "pass": true,
+  "d": "{\"x\":217.5,\"z\":-21,\"hour\":21.5,\"fps\":49,\"calls\":274,\"tris\":3892831}"
+ },
+ {
+  "n": "view pine_old_plot_day: rendered",
+  "pass": true,
+  "d": "{\"x\":204,\"z\":-2.5,\"hour\":16.5,\"fps\":39,\"calls\":398,\"tris\":4274073}"
+ },
+ {
+  "n": "view nuni_front_night: rendered",
+  "pass": true,
+  "d": "{\"x\":46.5,\"z\":39.5,\"hour\":21.5,\"fps\":40,\"calls\":417,\"tris\":4563500}"
+ },
+ {
+  "n": "view nuni_inside_night: rendered",
+  "pass": true,
+  "d": "{\"x\":46.5,\"z\":52,\"hour\":21.5,\"fps\":34,\"calls\":366,\"tris\":4290593}"
+ },
+ {
+  "n": "view reggae_alley_night: rendered",
+  "pass": true,
+  "d": "{\"x\":2.6,\"z\":-31.4,\"hour\":21.5,\"fps\":41,\"calls\":588,\"tris\":4027791}"
+ },
+ {
+  "n": "view reggae_garden_night: rendered",
+  "pass": true,
+  "d": "{\"x\":21,\"z\":-23,\"hour\":21.5,\"fps\":43,\"calls\":398,\"tris\":3967785}"
+ },
+ {
+  "n": "view basement_lane_night: rendered",
+  "pass": true,
+  "d": "{\"x\":172,\"z\":-9,\"hour\":21.5,\"fps\":44,\"calls\":323,\"tris\":4003599}"
+ },
+ {
+  "n": "view moonbeam_path_night: rendered",
+  "pass": true,
+  "d": "{\"x\":289,\"z\":-43,\"hour\":21.5,\"fps\":49,\"calls\":245,\"tris\":3818465}"
+ },
+ {
+  "n": "city map (T): map open",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "done: no JS errors",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "no uncaught JS errors during the run",
+  "pass": true,
+  "d": ""
+ }
+]

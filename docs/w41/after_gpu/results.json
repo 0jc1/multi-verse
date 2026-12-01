@@ -1,0 +1,82 @@
+[
+ {
+  "n": "setup: Chiang Mai, Medium: page",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "setup: Chiang Mai, Medium: in Chiang Mai",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "setup: Chiang Mai, Medium: w41 present",
+  "pass": true,
+  "d": "{\"built\":{\"chiang_mai\":{\"ms\":114}},\"found\":0,\"music\":null,\"cm\":{\"cols\":442,\"T\":166,\"gaps\":1}}"
+ },
+ {
+  "n": "view pine_street_day: rendered",
+  "pass": true,
+  "d": "{\"x\":214.2,\"z\":2.5,\"hour\":16.5,\"fps\":37,\"calls\":393,\"tris\":4668059}"
+ },
+ {
+  "n": "view pine_passage_night: rendered",
+  "pass": true,
+  "d": "{\"x\":214.2,\"z\":-5,\"hour\":21.5,\"fps\":42,\"calls\":377,\"tris\":4830680}"
+ },
+ {
+  "n": "view pine_garden_night: rendered",
+  "pass": true,
+  "d": "{\"x\":217.5,\"z\":-21,\"hour\":21.5,\"fps\":42,\"calls\":390,\"tris\":4775362}"
+ },
+ {
+  "n": "view pine_old_plot_day: rendered",
+  "pass": true,
+  "d": "{\"x\":204,\"z\":-2.5,\"hour\":16.5,\"fps\":42,\"calls\":484,\"tris\":4618855}"
+ },
+ {
+  "n": "view nuni_front_night: rendered",
+  "pass": true,
+  "d": "{\"x\":46.5,\"z\":39.5,\"hour\":21.5,\"fps\":35,\"calls\":511,\"tris\":5100311}"
+ },
+ {
+  "n": "view nuni_inside_night: rendered",
+  "pass": true,
+  "d": "{\"x\":46.5,\"z\":52,\"hour\":21.5,\"fps\":39,\"calls\":434,\"tris\":4678206}"
+ },
+ {
+  "n": "view reggae_alley_night: rendered",
+  "pass": true,
+  "d": "{\"x\":2.6,\"z\":-31.4,\"hour\":21.5,\"fps\":37,\"calls\":697,\"tris\":4652715}"
+ },
+ {
+  "n": "view reggae_garden_night: rendered",
+  "pass": true,
+  "d": "{\"x\":21,\"z\":-23,\"hour\":21.5,\"fps\":39,\"calls\":433,\"tris\":4495471}"
+ },
+ {
+  "n": "view basement_lane_night: rendered",
+  "pass": true,
+  "d": "{\"x\":172,\"z\":-9,\"hour\":21.5,\"fps\":44,\"calls\":319,\"tris\":4121895}"
+ },
+ {
+  "n": "view moonbeam_path_night: rendered",
+  "pass": true,
+  "d": "{\"x\":289,\"z\":-43,\"hour\":21.5,\"fps\":48,\"calls\":280,\"tris\":4158279}"
+ },
+ {
+  "n": "city map (T): map open",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "done: no JS errors",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "no uncaught JS errors during the run",
+  "pass": true,
+  "d": ""
+ }
+]

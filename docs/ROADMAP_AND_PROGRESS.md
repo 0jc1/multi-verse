@@ -11,6 +11,10 @@ This is the persistent progress report. Every development session appends to the
 - If a task is blocked, document it here and move on to the next independent priority.
 - Mark every FPS figure as either **cloud** (container, software or virtual GPU) or **Iris Xe laptop** (the owner's machine). They are not comparable.
 
+## 4.0 MASTER INTEGRATION (branch `apeverse-4.0-master`, worktree `apeverse-master-wt`, port 8115)
+
+**Status: READY: one playable build** with gameplay (Lila, Lucy, Ape Town life), G4 graphics, 4.1 Chiang Mai venues and the OG Turntablists music. Three.js is the default renderer; Babylon is available with `?engine=babylon`. Full report, fixes, test results and remaining bugs: `docs/MASTER_INTEGRATION_40.md`.
+
 ## 4.0 Graphics: G4 (branch `apeverse-4.0-graphics`, worktree `apeverse-graphics-wt`, port 8109)
 
 The owner's brief (2026-12-01): a generational visual leap, Chiang Mai first, reusable for every world. Design and engine assessment are in `docs/G4_GRAPHICS.md`.
@@ -203,3 +207,4 @@ Nothing here blocks building or testing. Never add the owner's films or music to
     - Stray blue patch in the Wat Chedi Luang sky: open.
     - Handoff: `docs/G4_INTEGRATION.md`. **READY FOR MASTER INTEGRATION.**
 - **2026-12-01** (laptop, 4.0 Music, branch `apeverse-4.0-music`, port 8110): OG Turntablists - the owner's scratch set (Serato Recording 22, 40:12, uncut, hard-linked not copied) at The Crate Cellar / Wharf Block Party / Rooftop Orbit Sessions + a tent at every festival; DJ scratch / crossfader / MC / hype-man / b-girl animation; HRTF spatial audio + club reverb + world-music ducking; kick-reactive lights and crowd; TURNTABLISM FM car radio (+ other playlists as stations); per-venue / per-station position memory. `suite_ogt` 63/63 (cloud-style SwiftShader run on the laptop, ~1-2 FPS: correctness only, no FPS claim); screenshots `docs/shots_music/suite_ogt/`. Not yet measured: FPS on the Iris Xe GPU with a full stage + crowd.
+- **2026-12-01** (laptop, MASTER INTEGRATION 4.0, branch `apeverse-4.0-master`, port 8115): merged gameplay → G4 → 4.1 → music. Fixed: sky cube faces (blue patch, every world), High black frame every 2nd frame (SSAO), overlapping music (OGT crossfade + duplicate set), Babylon watchdog stall false-positive. Media hard-linked (2.9 GB, no copies); Serato **V2** linked. Desktop media folder recorded (`C:UsersAlejoDesktopapeverse`). Open: departed-world memory (bounded plateau ~0.9 GB), Babylon teal floor. Details: `docs/MASTER_INTEGRATION_40.md`.

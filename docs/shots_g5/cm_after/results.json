@@ -1,0 +1,72 @@
+[
+ {
+  "n": "setup: Chiang Mai, Medium (G5 on): page",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "setup: Chiang Mai, Medium (G5 on): in Chiang Mai",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "setup: Chiang Mai, Medium (G5 on): G5",
+  "pass": true,
+  "d": "{\"veh\":true,\"signs\":{\"thai\":31},\"stores\":5,\"photo\":{\"pineapple_express\":true,\"bamboo_leaf_cafe\":true,\"nuni_bar\":true}}"
+ },
+ {
+  "n": "7-ELEVAPE storefront: stores built",
+  "pass": true,
+  "d": "5 stores"
+ },
+ {
+  "n": "7-ELEVAPE storefront: view",
+  "pass": true,
+  "d": "[133.8,9,131.3,20]"
+ },
+ {
+  "n": "7-ELEVAPE at night: ok",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "Pineapple Express entrance: view",
+  "pass": true,
+  "d": "{\"x\":214.2,\"y\":4.15,\"z\":-6.92,\"ry\":0,\"w\":3.8}"
+ },
+ {
+  "n": "Nuni's bar inside (walls): ok",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "traffic on Moon Muang Rd (G5 fleet): cars driving",
+  "pass": true,
+  "d": "17 cars · FPS 23 (Iris Xe laptop, headless)"
+ },
+ {
+  "n": "hostel street FPS (Medium): median FPS",
+  "pass": true,
+  "d": "21 · calls 1144 · tris 3977358 · heap 361 MB"
+ },
+ {
+  "n": "Vienna: parked cars: arrived",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "Vienna: parked cars: parked cars found",
+  "pass": true,
+  "d": "G5 instanced parked_hatch x4"
+ },
+ {
+  "n": "no JS errors: no errors",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "no uncaught JS errors during the run",
+  "pass": true,
+  "d": ""
+ }
+]

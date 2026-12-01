@@ -1,0 +1,57 @@
+[
+ {
+  "n": "setup: Chiang Mai showroom (OLD fleet): page",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "setup: Chiang Mai showroom (OLD fleet): in Chiang Mai",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "setup: Chiang Mai showroom (OLD fleet): vehicles placed",
+  "pass": true,
+  "d": "13 meshes · g5 {\"on\":false,\"tris\":{}}"
+ },
+ {
+  "n": "group cars: drawn",
+  "pass": true,
+  "d": "calls 656 tris 1196513"
+ },
+ {
+  "n": "group utility: drawn",
+  "pass": true,
+  "d": "calls 683 tris 1266649"
+ },
+ {
+  "n": "group two_wheel: drawn",
+  "pass": true,
+  "d": "calls 632 tris 1129057"
+ },
+ {
+  "n": "group big: drawn",
+  "pass": true,
+  "d": "calls 1223 tris 1334260"
+ },
+ {
+  "n": "close-up sedan front three-quarter: ok",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "night: lights: ok",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "no JS errors: no errors",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "no uncaught JS errors during the run",
+  "pass": true,
+  "d": ""
+ }
+]

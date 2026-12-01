@@ -18,3 +18,5 @@ test-results/
 
 # 5.0 media: the owner's Desktop\apeverse library is HARD-LINKED here by tools/link_local_assets.mjs --library (never committed, never copied)
 assets/library/
+# 5.0 G5: free CC0 packs (Kenney Car Kit, Quaternius UAL 1+2, Universal Base Characters). Re-fetch: node tools/assets/fetch_g5.mjs
+assets/models/g5/

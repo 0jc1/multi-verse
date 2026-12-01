@@ -1,0 +1,47 @@
+[
+ {
+  "n": "setup: Chiang Mai (old people): page",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "setup: Chiang Mai (old people): in Chiang Mai",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "setup: Chiang Mai (old people): pedestrians spawned",
+  "pass": true,
+  "d": "{\"loaded\":2,\"spawned\":5,\"err\":null} · G5 null"
+ },
+ {
+  "n": "lineup: walk / idle / talk / phone / eat-drink / dance: G5 people off",
+  "pass": true,
+  "d": "old build: no lineup"
+ },
+ {
+  "n": "close-up: face, hair, hands: skipped",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "street pedestrians (AV.people): pedestrian",
+  "pass": true,
+  "d": "9 visible · calls 953 tris 1024321"
+ },
+ {
+  "n": "hostel street FPS (Medium, traffic on): median FPS",
+  "pass": true,
+  "d": "13 (Iris Xe laptop, headless) · calls 1048 tris 3200481 · heap 319 MB"
+ },
+ {
+  "n": "no JS errors: no errors",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "no uncaught JS errors during the run",
+  "pass": true,
+  "d": ""
+ }
+]

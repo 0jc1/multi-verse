@@ -66,19 +66,24 @@ function tex(t) { if (!t) return null; let e = TEX.get(t.uuid); const img = t.im
     else if (img.tagName === 'IMG' && img.src && !e) { bt = new B.Texture(img.src, scene, false, t.flipY !== false) }
     else if (img.width && img.height) { if (!bt) bt = new B.DynamicTexture('d' + TEX.size, { width: img.width, height: img.height }, scene, true); const ctx = bt.getContext(); ctx.clearRect(0, 0, img.width, img.height); ctx.drawImage(img, 0, 0); bt.update(t.flipY !== false); bt.hasAlpha = true }
     else return null } catch (x) { if (bt && !(e && e.bt === bt)) bt.dispose(); return e ? e.bt : null }   /* never leave a half-made texture in the scene: it would never be 'ready' and blocks the exporter */
+  if (bt && !e) t.addEventListener('dispose', () => DEAD.push([t.uuid, performance.now()]));   /* 4.0: free the Babylon copy when the game frees its texture */
   if (bt) { const rep = t.wrapS === 1000; bt.wrapU = bt.wrapV = rep ? B.Texture.WRAP_ADDRESSMODE : B.Texture.CLAMP_ADDRESSMODE; bt.uScale = t.repeat.x; bt.vScale = t.repeat.y; bt.uOffset = t.offset.x; bt.vOffset = t.offset.y }
   TEX.set(t.uuid, { bt, v: t.version }); if (!e) BB.stats.tex++; return bt }
 /* materials are SHARED by look: Ape Town's ~900 Three materials collapse to ~270 Babylon materials, which also lets static batching group
    meshes (same geometry + same look). A shared material is never mutated: a changed Three material simply maps to another look. */
 const SIG = new Map(), hx = c => c ? c.getHexString() : '';
-const sig = m => (m.isShaderMaterial || m.isRawShaderMaterial) ? 'sh' + m.uuid : [m.type, hx(m.color), hx(m.emissive), m.emissiveIntensity, m.roughness, m.metalness, m.map && m.map.uuid, m.emissiveMap && m.emissiveMap.uuid, m.transparent, m.opacity, m.side, m.alphaTest, m.visible].join('|');
+const sig = m => (m.isShaderMaterial || m.isRawShaderMaterial) ? 'sh' + m.uuid : [m.type, hx(m.color), hx(m.emissive), m.emissiveIntensity, m.roughness, m.metalness, m.map && m.map.uuid, m.emissiveMap && m.emissiveMap.uuid, m.normalMap && m.normalMap.uuid, m.roughnessMap && m.roughnessMap.uuid, m.aoMap && m.aoMap.uuid, m.transparent, m.opacity, m.side, m.alphaTest, m.visible].join('|');
 function mat(m, vc, ic) { if (Array.isArray(m)) m = m[0]; const key = m.uuid + (vc ? 'v' : '') + (ic ? 'i' : '');   /* ic: per-instance colours need their own (frozen) shader variant */ let M = MAT.get(key); tex(m.map); tex(m.emissiveMap); if (M && M.v === m.version) return M.bm;
   const sk = sig(m) + (vc ? 'v' : '') + (ic ? 'i' : ''); let bm = SIG.get(sk); if (bm) { MAT.set(key, { bm, v: m.version }); return bm }
   if (m.isMeshBasicMaterial || m.isSpriteMaterial || m.isPointsMaterial) { if (!bm) bm = new B.StandardMaterial('s' + MAT.size, scene); bm.disableLighting = true; bm.emissiveColor = toC(m.color); const tx = tex(m.map); bm.diffuseTexture = tx; bm.emissiveTexture = tx; if (tx) bm.emissiveColor = toC(m.color) }
   else if ((m.isShaderMaterial || m.isRawShaderMaterial) && BB._shaderMat && (bm = BB._shaderMat(m, scene))) { BB.stats.shaderNative = (BB.stats.shaderNative || 0) + 1 }   /* graphics module: real water etc. */
   else if (m.isShaderMaterial || m.isRawShaderMaterial) { if (!bm) bm = new B.PBRMaterial('sh' + MAT.size, scene); const u = m.uniforms || {}, c = (u.color || u.col || u.uColor || u.tint || {}).value; bm.albedoColor = c && c.isColor ? toC(c) : new B.Color3(.55, .62, .5); bm.roughness = .85; bm.metallic = 0; BB.stats.shaderFallback = (BB.stats.shaderFallback || 0) + 1 }
   else { if (!bm) bm = new B.PBRMaterial('p' + MAT.size, scene); bm.albedoColor = m.color ? toC(m.color) : new B.Color3(1, 1, 1); bm.roughness = m.roughness != null ? m.roughness : .8; bm.metallic = m.metalness || 0; bm.albedoTexture = tex(m.map);
-    if (m.emissive) bm.emissiveColor = toC(m.emissive, m.emissiveIntensity == null ? 1 : m.emissiveIntensity); bm.emissiveTexture = tex(m.emissiveMap); bm.environmentIntensity = .6 }
+    if (m.emissive) bm.emissiveColor = toC(m.emissive, m.emissiveIntensity == null ? 1 : m.emissiveIntensity); bm.emissiveTexture = tex(m.emissiveMap); bm.environmentIntensity = .6;
+    /* 4.0: real PBR maps of imported glTF assets (normal + packed AO/roughness/metal), which the mirror used to drop */
+    const nt = tex(m.normalMap); if (nt) { bm.bumpTexture = nt; bm.invertNormalMapX = false; bm.invertNormalMapY = true; if (m.normalScale) nt.level = Math.abs(m.normalScale.x) || 1 }
+    const rt = tex(m.roughnessMap || m.metalnessMap); if (rt) { bm.metallicTexture = rt; bm.useRoughnessFromMetallicTextureAlpha = false; bm.useRoughnessFromMetallicTextureGreen = true; bm.useMetallnessFromMetallicTextureBlue = true; bm.metallic = m.metalnessMap ? (m.metalness == null ? 1 : m.metalness) : 0; bm.roughness = m.roughness == null ? 1 : m.roughness; if (m.aoMap && m.aoMap === (m.roughnessMap || m.metalnessMap)) bm.useAmbientOcclusionFromMetallicTextureRed = true }
+    else { const at = tex(m.aoMap); if (at) bm.ambientTexture = at } }
   bm.maxSimultaneousLights = BB.maxLights || 2; bm.sideOrientation = B.Material.CounterClockWiseSideOrientation;   /* Three's front faces are CCW (right-handed scene) */
   bm.backFaceCulling = m.side !== 2; bm.alpha = m.transparent ? (m.opacity == null ? 1 : m.opacity) : 1; if (m.transparent && bm.albedoTexture) bm.useAlphaFromAlbedoTexture = true; if (m.transparent && bm.diffuseTexture) bm.useAlphaFromDiffuseTexture = true; if (m.alphaTest) bm.transparencyMode = 1;
   if (vc || m.vertexColors) { /* Babylon multiplies vertex colours in when the mesh has them */ }
@@ -156,7 +161,16 @@ function watchdog() { let lastF = BB.frames, lastT = performance.now(), blanks =
     const now = performance.now(), fps = (BB.frames - lastF) * 1000 / (now - lastT); lastF = BB.frames; lastT = now; BB.stats.babFps = Math.round(fps);
     const fade = document.getElementById('fade'), covered = fade && +fade.style.opacity > .2; if (fps < 1 && (AV.fps || 0) > 5 && !covered) return fallback('no frames were being drawn');   /* the game loop runs but Babylon does not */
     if (!covered && blank()) { if (++blanks >= 3) return fallback('the picture stayed black') } else blanks = 0 }, 2000); BB._wd = iv }
-function frame() { BB.frames++; if (!FLIP) FLIP = new B.Quaternion(0, 1, 0, 0); if (tick % 30 === 15 && FRZ.size) { for (const bm of FRZ) if (bm.isReady && bm.getScene && !bm.isFrozen) { const t = [bm.albedoTexture, bm.diffuseTexture, bm.emissiveTexture].filter(Boolean); if (t.every(x => x.isReady())) { bm.freeze(); FRZ.delete(bm) } } }
+/* 4.0 LEAK FIX: NPC status lines and speech bubbles replace their canvas texture every few seconds (old one disposed in Three). The mirror kept
+   every old Babylon DynamicTexture + the sprite material made for it until the next world change: ~1 new 512x72 texture every 2 s in Ape
+   Town, which froze the Iris Xe GPU after ~2 minutes.  Disposed Three textures are now reaped 1.5 s later (once no mesh shows them). */
+const DEAD = []; BB.stats.reaped = 0;
+function reap() { const now = performance.now(), inUse = new Set(); for (const m of scene.meshes) if (m.material) inUse.add(m.material); let keep = [];
+  for (const d of DEAD.splice(0)) { const [uuid, t] = d; if (now - t < 1500) { keep.push(d); continue } const e = TEX.get(uuid); if (!e) continue; let busy = false;
+    for (const [k, bm] of SIG) { if (k.indexOf(uuid) < 0) continue; if (inUse.has(bm)) { busy = true; continue } SIG.delete(k); FRZ.delete(bm); for (const [mk, M] of MAT) if (M.bm === bm) MAT.delete(mk); try { bm.dispose(false, false) } catch (x) { } }
+    if (busy && now - t < 30000) { keep.push(d); continue } if (!busy) { try { e.bt && e.bt.dispose() } catch (x) { } TEX.delete(uuid); BB.stats.reaped++ } }
+  DEAD.push(...keep) }
+function frame() { BB.frames++; if (DEAD.length && tick % 30 === 7) try { reap() } catch (e) { console.warn('bab reap', e) } if (!FLIP) FLIP = new B.Quaternion(0, 1, 0, 0); if (tick % 30 === 15 && FRZ.size) { for (const bm of FRZ) if (bm.isReady && bm.getScene && !bm.isFrozen) { const t = [bm.albedoTexture, bm.diffuseTexture, bm.emissiveTexture].filter(Boolean); if (t.every(x => x.isReady())) { bm.freeze(); FRZ.delete(bm) } } }
   const t0 = performance.now(), c = AV.cam; c.updateMatrixWorld(); AV.scene.updateMatrixWorld(); if (tick++ % 20 === 0) scan(); const t1 = performance.now();
   for (const [o, n] of BB.map) if (n) syncObj(o, n); if (AV.W && AV.W.id !== sweepW) { sweepW = AV.W.id; sweepAt = performance.now() + 5000 } if (sweepAt && performance.now() > sweepAt && tick % 20 === 5) { sweepAt = 0;   /* 5 s after arrival, once everything was scanned */ try { BB.lastSweep = BB.sweep() } catch (e) { console.warn('bab sweep', e) } }
   if (DIRTY.size) flush(); if (BB._frameHook) try { BB._frameHook(tick) } catch (e) { console.warn('bab hook', e) } const t2 = performance.now();

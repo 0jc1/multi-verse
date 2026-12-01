@@ -1,0 +1,52 @@
+== title: only the Lucy demo button
+  PASS title: only the Lucy demo button: page
+  PASS title: only the Lucy demo button: Chiang Mai tour button gone
+  PASS title: only the Lucy demo button: Family demo button gone
+  PASS title: only the Lucy demo button: Lucy module :: 12
+== start the demo: Ape Town, starter homes, Lucy appears
+  PASS start the demo: Ape Town, starter homes, Lucy appears: in Ape Town :: ape_town
+  PASS start the demo: Ape Town, starter homes, Lucy appears: demo save
+  PASS start the demo: Ape Town, starter homes, Lucy appears: two starter homes :: at_mushroom_studio,cm_nimman_condo
+  PASS start the demo: Ape Town, starter homes, Lucy appears: guide attached
+  PASS start the demo: Ape Town, starter homes, Lucy appears: card shown
+  PASS start the demo: Ape Town, starter homes, Lucy appears: Lucy takes human form :: {"started":1,"done":0,"shown":1,"form":1,"err":null}
+  PASS start the demo: Ape Town, starter homes, Lucy appears: leave-the-flat door
+  PASS start the demo: Ape Town, starter homes, Lucy appears: outside
+  PASS start the demo: Ape Town, starter homes, Lucy appears: Lucy in front of you :: 49.9,90.0
+== walk
+  PASS walk: really walked 11 m :: 11.2
+  PASS walk: walk step done :: phone
+  PASS walk: Lucy followed
+== phone
+  PASS phone: phone step done :: eat
+== eat / drink
+  PASS eat / drink: has a starter snack :: water
+  PASS eat / drink: eat step done :: map
+== maps
+  PASS maps: map step done :: ride
+== ride an own vehicle
+  PASS ride an own vehicle: starter vehicles parked :: car,bicycle,scooter
+  PASS ride an own vehicle: ride step done :: job
+  PASS ride an own vehicle: Lucy went back into the phone while driving
+== take a job
+  PASS take a job: a mission is available :: at_zil_rush
+  PASS take a job: job step done :: earn
+== earn 100
+  PASS earn 100: progress shown ::  work. 60 / 100SkipBack to the phone (L)
+  PASS earn 100: earn step done :: law
+== the law card
+  PASS the law card: Got it button
+  PASS the law card: law step done :: empire
+== empire
+  PASS empire: empire step done :: events
+== calendar
+  PASS calendar: calendar step done :: sleep
+== sleep at home
+  PASS sleep at home: sleep step done :: rules
+== finish
+  PASS finish: demo complete
+  PASS finish: card gone
+  PASS finish: L calls Lucy back
+  PASS finish: no JS errors
+
+37 / 37 passed. Report: C:\Users\Alejo\Downloads\ape multiverse 1\apeverse-4.0-wt\docs\shots_v4\lucy\results.md

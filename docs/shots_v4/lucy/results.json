@@ -1,0 +1,187 @@
+[
+ {
+  "n": "title: only the Lucy demo button: page",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "title: only the Lucy demo button: Chiang Mai tour button gone",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "title: only the Lucy demo button: Family demo button gone",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "title: only the Lucy demo button: Lucy module",
+  "pass": true,
+  "d": "12"
+ },
+ {
+  "n": "start the demo: Ape Town, starter homes, Lucy appears: in Ape Town",
+  "pass": true,
+  "d": "ape_town"
+ },
+ {
+  "n": "start the demo: Ape Town, starter homes, Lucy appears: demo save",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "start the demo: Ape Town, starter homes, Lucy appears: two starter homes",
+  "pass": true,
+  "d": "at_mushroom_studio,cm_nimman_condo"
+ },
+ {
+  "n": "start the demo: Ape Town, starter homes, Lucy appears: guide attached",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "start the demo: Ape Town, starter homes, Lucy appears: card shown",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "start the demo: Ape Town, starter homes, Lucy appears: Lucy takes human form",
+  "pass": true,
+  "d": "{\"started\":1,\"done\":0,\"shown\":1,\"form\":1,\"err\":null}"
+ },
+ {
+  "n": "start the demo: Ape Town, starter homes, Lucy appears: leave-the-flat door",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "start the demo: Ape Town, starter homes, Lucy appears: outside",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "start the demo: Ape Town, starter homes, Lucy appears: Lucy in front of you",
+  "pass": true,
+  "d": "49.9,90.0"
+ },
+ {
+  "n": "walk: really walked 11 m",
+  "pass": true,
+  "d": "11.2"
+ },
+ {
+  "n": "walk: walk step done",
+  "pass": true,
+  "d": "phone"
+ },
+ {
+  "n": "walk: Lucy followed",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "phone: phone step done",
+  "pass": true,
+  "d": "eat"
+ },
+ {
+  "n": "eat / drink: has a starter snack",
+  "pass": true,
+  "d": "water"
+ },
+ {
+  "n": "eat / drink: eat step done",
+  "pass": true,
+  "d": "map"
+ },
+ {
+  "n": "maps: map step done",
+  "pass": true,
+  "d": "ride"
+ },
+ {
+  "n": "ride an own vehicle: starter vehicles parked",
+  "pass": true,
+  "d": "car,bicycle,scooter"
+ },
+ {
+  "n": "ride an own vehicle: ride step done",
+  "pass": true,
+  "d": "job"
+ },
+ {
+  "n": "ride an own vehicle: Lucy went back into the phone while driving",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "take a job: a mission is available",
+  "pass": true,
+  "d": "at_zil_rush"
+ },
+ {
+  "n": "take a job: job step done",
+  "pass": true,
+  "d": "earn"
+ },
+ {
+  "n": "earn 100: progress shown",
+  "pass": true,
+  "d": " work. 60 / 100SkipBack to the phone (L)"
+ },
+ {
+  "n": "earn 100: earn step done",
+  "pass": true,
+  "d": "law"
+ },
+ {
+  "n": "the law card: Got it button",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "the law card: law step done",
+  "pass": true,
+  "d": "empire"
+ },
+ {
+  "n": "empire: empire step done",
+  "pass": true,
+  "d": "events"
+ },
+ {
+  "n": "calendar: calendar step done",
+  "pass": true,
+  "d": "sleep"
+ },
+ {
+  "n": "sleep at home: sleep step done",
+  "pass": true,
+  "d": "rules"
+ },
+ {
+  "n": "finish: demo complete",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "finish: card gone",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "finish: L calls Lucy back",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "finish: no JS errors",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "no uncaught JS errors during the run",
+  "pass": true,
+  "d": ""
+ }
+]

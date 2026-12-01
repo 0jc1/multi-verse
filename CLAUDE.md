@@ -66,3 +66,30 @@ Read this first, then `docs/ROADMAP_AND_PROGRESS.md` (roadmap, status, laptop-on
 **Tests and source files:**
 - `index.html#autotest` sets `LW.AUTOTEST`, which skips the creator on New game. Tests use their own `AV.saveKey` and remove it afterwards.
 - Source files use CRLF on the laptop. Keep edits exact; syntax-check JS (`node --check`) after edits.
+
+## Background development and testing (owner's permanent rule, 2026-12-01)
+
+The owner keeps using the laptop (browsing, video editing) while agents work. Every Apeverse agent must:
+
+- **Run everything in the background.**
+  - Tests run headless: `run_tests.mjs` without `--headed` (Chrome `--headless=new`), or Playwright with `headless: true`.
+  - Never open visible browser or game windows, take over the mouse or keyboard, or steal focus.
+  - Dev servers run as hidden or background processes.
+- **Use separate ports.**
+  - Stable playable builds stay untouched: 8101 Classic, 8103 Babylon fallback.
+  - Development builds use their own ports (4.0: 8105).
+  - Test runners use throwaway ports (8120+).
+- **Keep the laptop usable.**
+  - One resource-heavy test at a time, through the shared GPU lock (`%TEMP%\apeverse_gpu.lock`, `tools/tests/gpu_queue.ps1`).
+  - Run test processes at below-normal priority and limit their CPU and RAM.
+  - Never kill or touch the owner's own browser or apps.
+- **Save results for later.** Screenshots, recordings, console errors and results go to a dedicated testing folder, e.g. `docs/shots_v4/<suite>` or `test-results/<date>/<suite>`. Look at the screenshots: check counts alone prove nothing.
+- **Test gameplay automatically:** movement, driving, NPC interactions, missions, portals, music playback, graphics, collisions and performance. Detect white or black screens, loading errors and broken features; fix them and re-run the relevant suite.
+- **Preserve what works.** Never overwrite existing working versions, assets or saved games. Tests use their own save keys and remove them afterwards.
+- **Desktop engines** (Unreal, Godot): use unattended or offscreen test modes. If a visible window is unavoidable, ask the owner first.
+- **Interrupt the owner only** for authentication, purchases or a genuinely important decision.
+- **When an upgrade is done, report:**
+  1. a working playable link or launch steps;
+  2. the improvements;
+  3. the automated test results;
+  4. remaining bugs and limitations.

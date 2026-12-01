@@ -1,0 +1,67 @@
+[
+ {
+  "n": "setup: Ape Town, Medium, 15:30: page",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "setup: Ape Town, Medium, 15:30: in Ape Town",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "setup: Ape Town, Medium, 15:30: Babylon on",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "setup: Ape Town, Medium, 15:30: 4.0 dressing",
+  "pass": true,
+  "d": "{\"done\":true,\"world\":\"ape_town\",\"models\":19,\"failed\":0,\"placed\":{\"painted_wooden_bench\":61,\"metal_trash_can\":75,\"potted_plant_04\":100,\"anthurium_botany_01\":50,\"shrub_03\":52,\"calathea_orbifolia_01\":52,\"fern_02\":52,\"water_manhole_cover\":53,\"wooden_picnic_table\":20,\"boombox\":7,\"folding_wooden_stool\":7,\"planter_box_01\":49,\"planter_box_02\":49,\"wooden_crate_01\":21,\"plastic_crate_01\":21,\"trashbag\":35,\"street_lamp_02\":210,\"outdoor_table_chair_set_01\":33,\"standing_chalkboard_01\":16},\"ms\":11127,\"err\":null,\"cafes\":19}"
+ },
+ {
+  "n": "view jungle_avenue: rendered",
+  "pass": true,
+  "d": "{\"view\":\"jungle_avenue\",\"fps\":29,\"ms\":{\"scan\":4.61,\"sync\":1.97,\"render\":16.72,\"active\":711},\"v4\":{\"drawn\":3,\"byModel\":{\"painted_wooden_bench\":0,\"metal_trash_can\":0,\"potted_plant_04\":0,\"anthurium_botany_01\":0,\"shrub_03\":0,\"calathea_orbifolia_01\":0,\"fern_02\":0,\"water_manhole_cover\":0,\"wooden_picnic_table\":0,\"boombox\":0,\"folding_wooden_stool\":0,\"planter_box_01\":0,\"planter_box_02\":0,\"wooden_crate_01\":0,\"plastic_crate_01\":0,\"trashbag\":0,\"street_lamp_02\":3,\"outdoor_table_chair_set_01\":0,\"standing_chalkboard_01\":0}},\"heapMB\":1140,\"bab\":{\"meshes\":2342,\"tex\":281,\"geos\":1176,\"mats\":477},\"surf\":199}"
+ },
+ {
+  "n": "view canal_quay: rendered",
+  "pass": true,
+  "d": "{\"view\":\"canal_quay\",\"fps\":30,\"ms\":{\"scan\":4.07,\"sync\":2.19,\"render\":16.63,\"active\":643},\"v4\":{\"drawn\":14,\"byModel\":{\"painted_wooden_bench\":1,\"metal_trash_can\":1,\"potted_plant_04\":0,\"anthurium_botany_01\":0,\"shrub_03\":0,\"calathea_orbifolia_01\":0,\"fern_02\":0,\"water_manhole_cover\":0,\"wooden_picnic_table\":0,\"boombox\":0,\"folding_wooden_stool\":0,\"planter_box_01\":0,\"planter_box_02\":0,\"wooden_crate_01\":0,\"plastic_crate_01\":0,\"trashbag\":0,\"street_lamp_02\":6,\"outdoor_table_chair_set_01\":5,\"standing_chalkboard_01\":1}},\"heapMB\":1168,\"bab\":{\"meshes\":2363,\"tex\":291,\"geos\":1181,\"mats\":487},\"surf\":198}"
+ },
+ {
+  "n": "view canal_square: rendered",
+  "pass": true,
+  "d": "{\"view\":\"canal_square\",\"fps\":32,\"ms\":{\"scan\":4.25,\"sync\":2.17,\"render\":15.18,\"active\":627},\"v4\":{\"drawn\":15,\"byModel\":{\"painted_wooden_bench\":1,\"metal_trash_can\":1,\"potted_plant_04\":0,\"anthurium_botany_01\":0,\"shrub_03\":0,\"calathea_orbifolia_01\":0,\"fern_02\":0,\"water_manhole_cover\":0,\"wooden_picnic_table\":0,\"boombox\":0,\"folding_wooden_stool\":0,\"planter_box_01\":0,\"planter_box_02\":0,\"wooden_crate_01\":0,\"plastic_crate_01\":0,\"trashbag\":0,\"street_lamp_02\":8,\"outdoor_table_chair_set_01\":3,\"standing_chalkboard_01\":2}},\"heapMB\":1165,\"bab\":{\"meshes\":2387,\"tex\":295,\"geos\":1194,\"mats\":489},\"surf\":198}"
+ },
+ {
+  "n": "view old_quarter_street: rendered",
+  "pass": true,
+  "d": "{\"view\":\"old_quarter_street\",\"fps\":34,\"ms\":{\"scan\":3.91,\"sync\":1.83,\"render\":13.57,\"active\":576},\"v4\":{\"drawn\":31,\"byModel\":{\"painted_wooden_bench\":1,\"metal_trash_can\":2,\"potted_plant_04\":2,\"anthurium_botany_01\":1,\"shrub_03\":0,\"calathea_orbifolia_01\":0,\"fern_02\":0,\"water_manhole_cover\":0,\"wooden_picnic_table\":1,\"boombox\":0,\"folding_wooden_stool\":0,\"planter_box_01\":3,\"planter_box_02\":2,\"wooden_crate_01\":0,\"plastic_crate_01\":0,\"trashbag\":0,\"street_lamp_02\":19,\"outdoor_table_chair_set_01\":0,\"standing_chalkboard_01\":0}},\"heapMB\":1188,\"bab\":{\"meshes\":2389,\"tex\":300,\"geos\":1195,\"mats\":494},\"surf\":198}"
+ },
+ {
+  "n": "view music_district: rendered",
+  "pass": true,
+  "d": "{\"view\":\"music_district\",\"fps\":24,\"ms\":{\"scan\":4.46,\"sync\":2.28,\"render\":14.55,\"active\":557},\"v4\":{\"drawn\":29,\"byModel\":{\"painted_wooden_bench\":0,\"metal_trash_can\":0,\"potted_plant_04\":4,\"anthurium_botany_01\":2,\"shrub_03\":0,\"calathea_orbifolia_01\":0,\"fern_02\":0,\"water_manhole_cover\":2,\"wooden_picnic_table\":2,\"boombox\":0,\"folding_wooden_stool\":0,\"planter_box_01\":0,\"planter_box_02\":0,\"wooden_crate_01\":1,\"plastic_crate_01\":1,\"trashbag\":1,\"street_lamp_02\":16,\"outdoor_table_chair_set_01\":0,\"standing_chalkboard_01\":0}},\"heapMB\":1177,\"bab\":{\"meshes\":2389,\"tex\":304,\"geos\":1195,\"mats\":498},\"surf\":198}"
+ },
+ {
+  "n": "view market_maze: rendered",
+  "pass": true,
+  "d": "{\"view\":\"market_maze\",\"fps\":27,\"ms\":{\"scan\":4.46,\"sync\":2.28,\"render\":14.55,\"active\":557},\"v4\":{\"drawn\":33,\"byModel\":{\"painted_wooden_bench\":1,\"metal_trash_can\":2,\"potted_plant_04\":4,\"anthurium_botany_01\":2,\"shrub_03\":0,\"calathea_orbifolia_01\":0,\"fern_02\":0,\"water_manhole_cover\":1,\"wooden_picnic_table\":0,\"boombox\":0,\"folding_wooden_stool\":0,\"planter_box_01\":1,\"planter_box_02\":1,\"wooden_crate_01\":0,\"plastic_crate_01\":0,\"trashbag\":1,\"street_lamp_02\":20,\"outdoor_table_chair_set_01\":0,\"standing_chalkboard_01\":0}},\"heapMB\":1176,\"bab\":{\"meshes\":2389,\"tex\":304,\"geos\":1195,\"mats\":498},\"surf\":198}"
+ },
+ {
+  "n": "summary: median FPS across views (laptop, Medium)",
+  "pass": true,
+  "d": "30 [24,27,29,30,32,34]"
+ },
+ {
+  "n": "summary: no JS errors",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "no uncaught JS errors during the run",
+  "pass": true,
+  "d": ""
+ }
+]

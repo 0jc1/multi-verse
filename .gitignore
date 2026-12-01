@@ -4,3 +4,8 @@ assets/music/library/
 assets/music/jungle_dub/
 assets/music/stone_ape_band/
 /exports/
+
+# 4.0: CC0 Poly Haven models are fetched by tools/assets/fetch_polyhaven.mjs (80 MB), not stored in git
+assets/models/polyhaven/*/
+assets/models/polyhaven/textures/
+assets/models/polyhaven/textures/

@@ -12,3 +12,6 @@ assets/models/polyhaven/textures/
 
 # G4: CC0 Poly Haven surface textures are fetched by tools/assets/fetch_g4.mjs, not stored in git
 assets/g4/tex/
+# 4.0 music: the OG Turntablists set is a HARD LINK to the owner's recording (tools/music_link.mjs), never committed or copied
+assets/music/og_turntablists/
+test-results/

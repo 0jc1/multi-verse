@@ -82,6 +82,24 @@ Then open **http://localhost:8107**. It has its own save (separate from 8101 / 8
 - `suite_gta.js`: 41/41. Amsterdam with 22 cars at 35–45 FPS, Chiang Mai 56 FPS (Iris Xe laptop, headless GPU, Medium).
 - `suite_cities32.js`: Ape Town + Amsterdam East views and FPS.
 
+## 4.0 Music (branch `apeverse-4.0-music`, worktree `apeverse-music-wt`, port 8110)
+
+Cut from `d982870` on 2026-12-01 (same baseline as `apeverse-4.0-graphics`). Scope: music, animated DJs, live bands, concerts, radio, playlists, spatial audio. Do not touch gameplay or graphics work.
+
+| Item | Status |
+|---|---|
+| OG Turntablists: owner's scratch set (Serato Recording 22, 40:12, ~89 BPM) at 3 venues + every festival | done, `js/og_turntablists.js` |
+| DJ / MC / hype-man / b-girl animation (scratch, crossfader, mixing, headphone cue, head nod) | done (gesture hook `C.GEST` in `js/chars_real.js`) |
+| Spatial audio (HRTF panner at the speakers, floor bed, club reverb), world music ducks | done |
+| Music-reactive lights + crowd (kick detection on the recording) | done |
+| Car radio: TURNTABLISM FM + the other playlists as stations (N while riding) | done |
+| Playback position memory per venue + per station (save `S.ogt`) | done |
+| Live bands / concerts / more stations / more DJs | next |
+
+Venues: The Crate Cellar (Ape Town, underground club, 20-05), Wharf Block Party (Amsterdam NDSM, 12-21), Rooftop Orbit Sessions (Astro-9 rooftop bar, 17-01), turntablism tent beside any running festival.
+The recording is NOT copied: `assets/music/og_turntablists/serato_recording_22.mp3` is a hard link to the owner's Downloads file (`node tools/music_link.mjs`), gitignored. Without it the venues stay silent and the board says so.
+Test: `tools/tests/suite_ogt.js` (headless, through `gpu_queue.ps1`); results in `test-results/<date>/suite_ogt*` (gitignored), screenshots copied to `docs/shots_music/`.
+
 ## How to play the 3.0 build
 
 On the owner's laptop (Windows), after a reboot, run in PowerShell:
@@ -130,6 +148,7 @@ These are not in git, so a clone or cloud environment does not have them:
 | `assets/music/stone_ape_band/` (7) | 18 MB | owner's band tracks | Lotus Stage band silent |
 | `assets/maps/` (16 PNG) | 65 MB | illustrated city maps (T map) | T map falls back to the drawn map |
 | `assets/models/quaternius/{flower_group,mushroom_b,twisted_tree_a}.glb` | 8 MB | CC0 models | procedural fallbacks |
+| `assets/music/og_turntablists/` (1) | 34 MB | hard link to the owner's Serato Recording 22 (OG Turntablists) | venues + TURNTABLISM FM silent |
 | `local/`, `exports/` | | audio library catalogue, GLB exports | not needed |
 
 Nothing here blocks building or testing. Never add the owner's films or music to the public repo without the owner's explicit decision.
@@ -183,3 +202,4 @@ Nothing here blocks building or testing. Never add the owner's films or music to
     - High check: 10/12, 21 FPS. Two daytime pixel probes read zero while the screenshots are correct: open.
     - Stray blue patch in the Wat Chedi Luang sky: open.
     - Handoff: `docs/G4_INTEGRATION.md`. **READY FOR MASTER INTEGRATION.**
+- **2026-12-01** (laptop, 4.0 Music, branch `apeverse-4.0-music`, port 8110): OG Turntablists - the owner's scratch set (Serato Recording 22, 40:12, uncut, hard-linked not copied) at The Crate Cellar / Wharf Block Party / Rooftop Orbit Sessions + a tent at every festival; DJ scratch / crossfader / MC / hype-man / b-girl animation; HRTF spatial audio + club reverb + world-music ducking; kick-reactive lights and crowd; TURNTABLISM FM car radio (+ other playlists as stations); per-venue / per-station position memory. `suite_ogt` 63/63 (cloud-style SwiftShader run on the laptop, ~1-2 FPS: correctness only, no FPS claim); screenshots `docs/shots_music/suite_ogt/`. Not yet measured: FPS on the Iris Xe GPU with a full stage + crowd.

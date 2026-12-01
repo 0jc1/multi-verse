@@ -346,3 +346,102 @@
 - **Vehicle models:** traffic uses period colours on the shared models. The body shapes are not 1970s cars.
 - **Scale:** the map is compressed like the 1990s city. Positions follow the illustrated map, not GIS data.
 - **Music:** there are no real 1970s break recordings. The radio uses the owner's turntable set, and the break titles are fictional.
+
+
+## Milestone 4: New York 1925 — Prohibition (Timeline C)
+
+- **World:** `ny_1925`. You reach it through the Time Rift at Apeverse HQ once "The Cedar Park Jam" (1979) is finished. You return through the grandfather clock in The Velvet Club.
+- **Masterplan:** the owner's "Apeverse New York 1920s — The Prohibition Era" map.
+- **Files:**
+  - `js/x50_newyork.js`: the 1925 era (landmarks, bridges, heights, storefronts).
+  - `js/x50_ny25_live.js`: life, characters and the campaign.
+  - `js/gta_streets.js`: the `us25` fleet.
+  - `index.html`: the script tag.
+
+### Measured (`suite_x50_m4.js`, **86 / 86**; results and screenshots in `docs/x50/m4/`)
+
+| | |
+|---|---|
+| Navigable area | **4,345,416 m²** |
+| Buildings / blocks | 4,200 / 508; heights capped (the Woolworth Building is the tallest tower) |
+| Businesses with counters | 220 (named-business coverage 98 / 98, 100 %) |
+| Live layer | 356 interactions, 27 landmarks, built in 128 ms |
+| FPS (headless GPU) | Woolworth skyline 49 · Little Italy 50 · Third Avenue El 60 · Speakeasy District at night 60 · Waldorf 59 · Brooklyn Bridge 60 |
+
+### Period accuracy
+
+The suite checks each of these points.
+
+**Removed (not yet built in 1925)**
+- **Empire State Building** (1931) and the **World Trade Center**.
+- **The Unisphere** and **both airports**.
+- **The Apollo name:** the building was still a burlesque house until 1934.
+- **The 1990s and 1979 sites,** including Apeverse HQ and The Vault.
+- **The modern Chinatown gate.**
+- **Triborough Bridge** (1936) and **Verrazzano Bridge** (1964): removed from the roads, decks and traffic as well.
+
+**Kept**
+- Brooklyn, Manhattan, Williamsburg and Queensboro bridges.
+- Yankee Stadium (1923), Coney Island (Wonder Wheel 1920), the Statue of Liberty and Ellis Island.
+
+**Added**
+- **The Woolworth Building** (1913; tallest in the world until 1930), with a copper-green crown.
+- **The old Waldorf-Astoria** on 34th St, where the Empire State Building now stands.
+- **Radio Row** on Cortlandt St.
+- **Doyers Street:** the Golden Lantern tea parlor.
+- **Fictional venues:** The Velvet Club speakeasy behind Velvet Tailoring, The Lenox Lantern jazz club and The Starlight Ballroom in Harlem, and the Orpheum Royale marquee on Times Square.
+
+**Architecture**
+- No glass curtain walls (they become art deco).
+- Housing projects become tenements.
+- Heights are capped.
+
+**Names and storefronts**
+- **District names:** no SoHo, Tribeca or DUMBO. They appear as the Cast-Iron District, Washington Market and Fulton Ferry, and the World Trade Center area as Radio Row.
+- **Storefronts:** soda fountains instead of bars (Prohibition), haberdashers, phonograph and 78 shops, chop suey houses, nickelodeons, painted and gold-leaf signs.
+
+**Transport**
+- **Third Avenue and Ninth Avenue els:** with moving wooden-car trains.
+- **Subway:** IRT/BMT kiosks with a **nickel fare** (Times Sq, 125 St, Canal St, Wall St, Brooklyn Bridge, Yankee Stadium, Coney Island).
+- **Ferries:** the Staten Island Ferry and the Ellis Island ferry.
+- **Taxis and traffic:** 1925 yellow cabs; dark sedans and delivery trucks (`us25`).
+- **A zeppelin** circles Manhattan, as on the owner's map.
+
+### The Maranzano Affair (story campaign, 10 chapters)
+
+**Characters.** All are fictional; the game uses no real gangsters, musicians, voices or recordings.
+- **Donnie Maranzano:** from the owner's map; owns The Velvet Club.
+- **Lulu Delacroix:** singer at the club.
+- **"Professor" Eli Brooks:** stride pianist at the Lenox Lantern.
+- **Sal Vitale:** the Vitale family, Little Italy.
+- **Mickey O'Shea:** the O'Shea crew, Hell's Kitchen.
+- **Mae Chen:** tea parlor and peacekeeper, Doyers Street.
+- **Agent Ruby Hale:** Prohibition Bureau.
+- **Scoop:** the newsie.
+
+**Chapters**
+1. **A Nickel and a Password:** buy Scoop's paper, then find Velvet Tailoring. The door refuses you without the password.
+2. **The Velvet Club:** Donnie's bookkeeper Benny has vanished with the ledger.
+3. **Jazz Night:** play a set with Lulu and the band (rhythm game).
+4. **The Missing Ledger:** three clues across town (a Chinatown laundry ticket, a Fulton Ferry warehouse matchbook, a napkin melody at the Lenox Lantern).
+5. **Rival Families:** hear Sal Vitale and Mickey O'Shea, then call a parley over tea at Mae Chen's.
+6. **Rum Row:** signal the boat from the Fulton Ferry docks after 9 pm and unload the "machine parts".
+7. **Harlem Nights:** win the cutting contest, then dance the Charleston at the Starlight.
+8. **Broadway:** see "The Follies of 1925" at the Orpheum Royale, then decode the program's margins on Radio Row.
+9. **Coney Island:** take the nickel subway and find Benny under the Wonder Wheel.
+10. **The Raid:** bring the ledger back as Agent Hale's whistles sound, and lead everyone out through the secret tunnel to the Bowery. Donnie leaves you his pocket watch, engraved "Apeverse 1993", and walks into the rift. The mystery continues.
+
+**Speakeasy and collections**
+- **The Velvet Club:** tea-service bar ("tea" in teacups), the band stage, a dice room and the secret tunnel.
+- **Collections:** 12 jazz 78s (fictional titles), 10 vintage ad posters (fictional products) and 10 historical discoveries. Each discovery is a plaque with a fact: Volstead Act and Prohibition from 17 January 1920; Woolworth 1913–1930; Yankee Stadium 1923; Wonder Wheel 1920; the nickel fare; the els; the Harlem Renaissance; the Immigration Act of 1924; the Holland Tunnel under construction (opened 1927); Radio Row.
+- **Memorabilia:** the pocket watch, the 78s crate, the poster set and the history notebook.
+- **Radio:** WJAZ 1925 uses the procedural jazz profile. There are no licensed 1920s recordings.
+
+### Known limitations
+
+- **Interiors:** The Velvet Club is a teleport interior on the closed-off island footprint, which every era uses for a different interior.
+- **Transport:** subway rides and ferries fade and arrive; the els cannot be boarded. Traffic uses period colours on the shared modern car models.
+- **Music:** the radio and the venues use the procedural jazz style (no recordings). This is the main audio gap for this era.
+- **Street grid:** the same compressed geography as the other eras. Hell's Kitchen, the Village and the Bowery are labelled districts and do not have bespoke street plans.
+- **Rum Row:** depicted as a mission about bootlegging (crates of "machine parts"), with no violence.
+- **One screenshot,** `x50m4_harlem_lenox.png`, shows a wall in front of the club. The camera is fixed in the suite and will be correct on the next run.

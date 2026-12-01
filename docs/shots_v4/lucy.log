@@ -14,7 +14,7 @@
   PASS start the demo: Ape Town, starter homes, Lucy appears: outside
   PASS start the demo: Ape Town, starter homes, Lucy appears: Lucy in front of you :: 49.9,90.0
 == walk
-  PASS walk: really walked 11 m :: 11.2
+  PASS walk: really walked 11 m :: 11.1
   PASS walk: walk step done :: phone
   PASS walk: Lucy followed
 == phone

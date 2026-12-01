@@ -13,7 +13,7 @@ window.APE_T = (() => {
   let prevSave = null;
   step('title: only the Lucy demo button', async c => { c('page', await until(() => window.AV && AV.boot && AV.lucy, 120000)); try { prevSave = localStorage.getItem('apeverse_demo_lucy') } catch (e) { }
     c('Chiang Mai tour button gone', !$('bTour')); c('Family demo button gone', !$('bFam')); c('Lucy module', !!AV.lucy && AV.lucy.STEPS.length === 12, AV.lucy.STEPS.length) });
-  step('start the demo: Ape Town, starter homes, Lucy appears', async c => { $('gq') && ($('gq').value = 'Medium'); try { AV.bab.gfx.set('medium') } catch (e) { } AV.lucy.start();
+  step('start the demo: Ape Town, starter homes, Lucy appears', async c => { $('gq') && ($('gq').value = 'Medium'); try { AV.bab.gfx.set('medium') } catch (e) { } AV.lucy.start({ guide: 'lucy' });
     c('in Ape Town', await until(() => AV.W && AV.W.id === 'ape_town' && AV.running && $('fade').style.opacity === '0', 240000), AV.W && AV.W.id);
     c('demo save', AV.saveKey === 'apeverse_demo_lucy'); c('two starter homes', Object.keys(AV.S.homes || {}).length >= 2, Object.keys(AV.S.homes || {}).join(','));
     c('guide attached', await until(() => L() && L().i === 0, 30000)); c('card shown', await until(() => $('lucyCard'), 6000));

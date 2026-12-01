@@ -82,7 +82,7 @@ function eligible(m) { if (!(m instanceof B.PBRMaterial) || m.albedoTexture || m
   const e = m.emissiveColor; if (e && e.r + e.g + e.b > .3) return false; if (m._apeChar) return false; return true }
 let t0 = 0, charT = 0;
 function sweep() { if (!SF.stats.ready) return; const on = want(); SF.on = on; let n = 0, en = 0;
-  if (performance.now() - charT > 4000) { charT = performance.now(); for (const me of scene.meshes) if ((me.skeleton || /people|lucy|npc|char|crowd|ped/i.test(me.name)) && me.material) me.material._apeChar = true }
+  if (performance.now() - charT > 4000) { charT = performance.now(); for (const me of scene.meshes) if ((me.skeleton || /people|lucy|lila|npc|char|crowd|ped/i.test(me.name)) && me.material) me.material._apeChar = true }
   for (const m of scene.materials) { let p = m._apeDet; const ok = on && eligible(m);
     if (!p) { if (!ok) continue; p = m._apeDet = new Plugin(m); n++ }
     if (p.on !== ok) { if (m.isFrozen) m.unfreeze(); p.on = ok; if (AV.bab._frz) AV.bab._frz.add(m) } if (p.on) en++ }

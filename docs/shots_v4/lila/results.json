@@ -1,0 +1,132 @@
+[
+ {
+  "n": "title + start the Lila demo: page",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "title + start the Lila demo: in Ape Town",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "title + start the Lila demo: guide is Lila",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "title + start the Lila demo: card says Lila",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "title + start the Lila demo: Lila built and in the world",
+  "pass": true,
+  "d": "{\"built\":1,\"discovered\":0,\"pets\":0,\"fetches\":0,\"teleports\":2,\"err\":null}"
+ },
+ {
+  "n": "close-up: Lila standing (side view): visible",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "walk 25 m: she follows: walked",
+  "pass": true,
+  "d": "25.5"
+ },
+ {
+  "n": "walk 25 m: she follows: Lila caught up",
+  "pass": true,
+  "d": "3.7"
+ },
+ {
+  "n": "close-up: running: moving",
+  "pass": true,
+  "d": "follow"
+ },
+ {
+  "n": "stand still: she sits, then lies down: sits",
+  "pass": true,
+  "d": "sit"
+ },
+ {
+  "n": "pet + treat: pets counted",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "pet + treat: mood full",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "fetch: ball thrown",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "fetch: ball comes back",
+  "pass": true,
+  "d": "{\"st\":\"sit\",\"d\":\"1.2\"}"
+ },
+ {
+  "n": "fetch: fetch counted",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "discovery: Lila finds something to do: found a target",
+  "pass": true,
+  "d": "place 🚗 Ride your small car"
+ },
+ {
+  "n": "discovery: Lila finds something to do: runs there and reports",
+  "pass": true,
+  "d": "follow"
+ },
+ {
+  "n": "ride along in a vehicle: own vehicle here",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "ride along in a vehicle: Lila hops in (hidden)",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "ride along in a vehicle: got off",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "ride along in a vehicle: hops out next to you",
+  "pass": true,
+  "d": "1.2"
+ },
+ {
+  "n": "portal: Lila follows to Chiang Mai: arrived",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "portal: Lila follows to Chiang Mai: Lila is here",
+  "pass": true,
+  "d": "1.6"
+ },
+ {
+  "n": "summary: no JS errors",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "summary: stats",
+  "pass": true,
+  "d": "{\"built\":1,\"discovered\":1,\"pets\":1,\"fetches\":1,\"teleports\":2,\"err\":null}"
+ },
+ {
+  "n": "no uncaught JS errors during the run",
+  "pass": true,
+  "d": ""
+ }
+]

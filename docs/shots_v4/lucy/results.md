@@ -1,4 +1,4 @@
-# Apeverse test run 2026-12-01 06:20 (win32, GPU)
+# Apeverse test run 2026-12-01 06:53 (win32, GPU)
 
 **37 / 37 passed** (desktop)
 
@@ -17,7 +17,7 @@
 | start the demo: Ape Town, starter homes, Lucy appears: leave-the-flat door | PASS |  |
 | start the demo: Ape Town, starter homes, Lucy appears: outside | PASS |  |
 | start the demo: Ape Town, starter homes, Lucy appears: Lucy in front of you | PASS | 49.9,90.0 |
-| walk: really walked 11 m | PASS | 11.2 |
+| walk: really walked 11 m | PASS | 11.1 |
 | walk: walk step done | PASS | phone |
 | walk: Lucy followed | PASS |  |
 | phone: phone step done | PASS | eat |

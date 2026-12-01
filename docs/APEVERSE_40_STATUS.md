@@ -115,3 +115,55 @@ Tested with `suite_v4_look`, the same 6 views, Iris Xe laptop, Medium preset, GP
 - It is spawned, follows you and hides while driving, by the checks.
 - It no longer renders as exploded shards: its packed vertex data is now converted the way `gta_people.js` does it.
 - But the screenshots taken outside the starter flat do not show her yet. Next: check her placement and scale.
+
+## Session 2 (2026-12-01): Lila, Lucy as an option, renderer fix, Ape Town gameplay
+
+**Division of work (owner's decision):** architecture, lighting and environment belong to the dedicated graphics agent.
+- `js/v4_dress.js` (street props) and `js/v4_surface.js` (surface detail) stay as they are, for that agent to integrate or replace.
+- This agent now works on companions, gameplay, missions and NPCs.
+
+### Babylon renderer fix: moving objects stuck where they first appeared (commit `bf637ee`)
+- **Cause:** `babylon_mirror.js` `syncObj` re-froze each mirrored mesh with `freezeWorldMatrix(m, true)` while it was already frozen, so Babylon kept the first world matrix.
+- **Symptom:** anything that moved after it first appeared was drawn at its starting point. This is why Lucy's human form and Lila were invisible.
+- **Fix:** unfreeze before re-freezing, for meshes and for merged character meshes.
+- **Verified headless:** Lila's world matrix now matches Three's. Lila and Lucy are visible next to the player (`docs/shots_v4/lila/lila_1_side.png`, `docs/shots_v4/lucy/lucy_1_human_form.png`).
+- Committed on its own so the graphics agent can cherry-pick it.
+
+### Lila, the owner's black-and-tan dachshund (`js/v4_lila.js`)
+- **Model:** procedural, no files. Lofted body, head, ears and tail; short crooked front legs; tan points (eyebrows, muzzle, chest, paws); glossy eyes and nose; pink collar and tag.
+- **Animation:** lateral walk, bounding run with spine flex, spring ears, mood-driven tail wag, head tracking, sniff, head tilt, sit, lie down, play bow, panting, happy wiggle and hop, fetch.
+- **Companion:**
+  - follows everywhere: walks, trots and runs to catch up;
+  - sits when you stop and lies down when you wait;
+  - rides along in vehicles and hops out next to you;
+  - follows you through portals.
+- **Discovery:** every 1–2 minutes she runs to someone with an available mission (via `AV.mis`), or else a shop or activity, barks and sits. The card offers a GPS route.
+- **E near her:** pet, treat, fetch, sit, or "find something to do".
+- **Mission events:** `lila_found`, `lila_pet`, `lila_fetch`.
+- **The title-screen demo is now "🐾 Gameplay demo with Lila".** Same 12 steps, in Lila's voice ("ApePhone dog translator"); at the job step she runs to a mission giver.
+
+### Lucy, now an optional purchase (`js/v4_lucy.js`, nothing removed)
+- 🤖 Lucy AI app in the ApePhone: 2,500 ¢ installs her as your home AI. L or the app then calls her human form.
+- `AV.lucy.start({ guide: 'lucy' })` still runs the original Lucy demo (`suite_v4_lucy`: 37/37).
+
+### Ape Town gameplay (`js/v4_apetown_life.js`)
+- **Resident lives** (the AV.life system, as in Chiang Mai) for Zil, Luma, Pip, Sol and Kiko: job, goal, friends, memories, greetings that change with your choices. Five paid job invitations, from Zil's morning rush to Luma's school tour.
+- **"Lila's Nose", a branching chain:**
+  1. **Lila's lost tag** (Pip → lotus pond → Lila sniffs → Kiko): pay 20, haggle to 10, or let Lila "sit pretty" for free.
+  2. **Lunch for the band** (Sol): walk with Lila or take the scooter; the drummer wants to see fetch.
+  3. **A corner for Lila** (Zil):
+     - invest 400 for a daily share (more on festival days);
+     - become Ape Town's dog walker (unlocks a repeatable 75 ¢ job);
+     - or decline (Zil remembers).
+- **Tests:** `suite_v4_apetown`, `suite_v4_lila`, and `suite_v4_soak` (22 portal trips over about 30 minutes, with memory, blank-screen and error checks).
+
+### Stability: long sessions and repeated portal travel
+- **Soak test** (`suite_v4_soak`): 22 portal trips through 11 worlds, walking in each.
+- **First run:** all 22 trips arrived, with no JS errors and renderer textures and materials flat. Two problems:
+  1. The test's own pixel readback switched Babylon off after the first trip. That check is now replaced by "Babylon still on, not fallen back, FPS > 0", backed by screenshots.
+  2. **A real memory leak: no world was ever freed after you left it.** The JS heap grew about 250 MB per trip (4 GB after 22 trips). Holders found by an in-page reference search: the police/hospital tables (`LW.station`, `LW.hospital`), `AV.apetownExt.last.venues`, `AV.brandDistrict`, `AV.canals.water`, and the world LOD list `AV.kit._lod` (hundreds of old objects).
+- **Fix: `js/v4_janitor.js`.** 3 s after each arrival it:
+  - drops every reference to the departed world: per-world records removed, 3D-object references replaced by an empty detached group, list entries removed;
+  - detaches the old scene tree;
+  - swaps the old world's arrays for empty ones (never mutating shared data).
+- **Result so far:** about 135 MB per trip instead of about 220 MB, with no JS errors after the placeholder fix. The old world object itself is still kept alive by some function closure, but it is now mostly an empty shell. Finding the last closure needs a heap snapshot, which is too heavy to run on the owner's laptop while they use it.

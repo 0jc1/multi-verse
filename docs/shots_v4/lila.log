@@ -1,0 +1,38 @@
+== title + start the Lila demo
+  PASS title + start the Lila demo: page
+  PASS title + start the Lila demo: in Ape Town
+  PASS title + start the Lila demo: guide is Lila
+  PASS title + start the Lila demo: card says Lila
+  PASS title + start the Lila demo: Lila built and in the world :: {"built":1,"discovered":0,"pets":0,"fetches":0,"teleports":2,"err":null}
+== close-up: Lila standing (side view)
+  PASS close-up: Lila standing (side view): visible
+== walk 25 m: she follows
+  PASS walk 25 m: she follows: walked :: 25.5
+  PASS walk 25 m: she follows: Lila caught up :: 3.7
+== close-up: running
+  PASS close-up: running: moving :: follow
+== stand still: she sits, then lies down
+  PASS stand still: she sits, then lies down: sits :: sit
+== pet + treat
+  PASS pet + treat: pets counted
+  PASS pet + treat: mood full
+== fetch
+  PASS fetch: ball thrown
+  PASS fetch: ball comes back :: {"st":"sit","d":"1.2"}
+  PASS fetch: fetch counted
+== discovery: Lila finds something to do
+  PASS discovery: Lila finds something to do: found a target :: place 🚗 Ride your small car
+  PASS discovery: Lila finds something to do: runs there and reports :: follow
+== ride along in a vehicle
+  PASS ride along in a vehicle: own vehicle here
+  PASS ride along in a vehicle: Lila hops in (hidden)
+  PASS ride along in a vehicle: got off
+  PASS ride along in a vehicle: hops out next to you :: 1.2
+== portal: Lila follows to Chiang Mai
+  PASS portal: Lila follows to Chiang Mai: arrived
+  PASS portal: Lila follows to Chiang Mai: Lila is here :: 1.6
+== summary
+  PASS summary: no JS errors
+  PASS summary: stats :: {"built":1,"discovered":1,"pets":1,"fetches":1,"teleports":2,"err":null}
+
+26 / 26 passed. Report: C:\Users\Alejo\Downloads\ape multiverse 1\apeverse-4.0-wt\docs\shots_v4\lila\results.md

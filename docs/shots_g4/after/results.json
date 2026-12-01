@@ -1,0 +1,157 @@
+[
+ {
+  "n": "setup: Chiang Mai, Medium, engine three: page",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "setup: Chiang Mai, Medium, engine three: in Chiang Mai",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "setup: Chiang Mai, Medium, engine three: renderer",
+  "pass": true,
+  "d": "Three.js r128 · preset Medium · G4 {\"preset\":\"Medium\",\"on\":true,\"world\":\"chiang_mai\",\"shadow\":1024,\"casters\":81,\"ao\":5262,\"surf\":{\"state\":\"ready\",\"mats\":40,\"size\":512,\"ms\":9559,\"err\":null,\"layers\":14},\"flora\":{\"world\":\"chiang_mai\",\"trees\":116,\"plants\":210,\"tufts\":0,\"tris\":48758,\"ms\":40},\"night\":{\"lamps\":47,\"real\":0,\"spill\":138,\"k\":0,\"vis\":false,\"inGraph\":true},\"ssao\":false,\"tiles\":478,\"ms\":220}"
+ },
+ {
+  "n": "view hostel_street: rendered",
+  "pass": true,
+  "d": "{\"view\":\"hostel_street\",\"fps\":31,\"calls\":1046,\"tris\":3653606,\"heapMB\":282,\"img\":{\"mean\":84,\"std\":67,\"sat\":31},\"g4\":{\"preset\":\"Medium\",\"on\":true,\"world\":\"chiang_mai\",\"shadow\":1024,\"casters\":81,\"ao\":5262,\"surf\":{\"state\":\"ready\",\"mats\":40,\"size\":512,\"ms\":9559,\"err\":null,\"layers\":14},\"flora\":{\"world\":\"chiang_mai\",\"trees\":116,\"plants\":210,\"tufts\":0,\"tris\":48758,\"ms\":40},\"night\":{\"lamps\":47,\"real\":0,\"spill\":138,\"k\":0,\"vis\":false,\"inGraph\":true},\"ssao\":false,\"tiles\":478,\"ms\":220}}"
+ },
+ {
+  "n": "view hostel_street: not a white / black / flat screen",
+  "pass": true,
+  "d": "{\"mean\":84,\"std\":67,\"sat\":31}"
+ },
+ {
+  "n": "view big_blues_front: rendered",
+  "pass": true,
+  "d": "{\"view\":\"big_blues_front\",\"fps\":33,\"calls\":702,\"tris\":1176879,\"heapMB\":278,\"img\":{\"mean\":77,\"std\":75,\"sat\":89},\"g4\":{\"preset\":\"Medium\",\"on\":true,\"world\":\"chiang_mai\",\"shadow\":1024,\"casters\":81,\"ao\":5262,\"surf\":{\"state\":\"ready\",\"mats\":40,\"size\":512,\"ms\":9559,\"err\":null,\"layers\":14},\"flora\":{\"world\":\"chiang_mai\",\"trees\":116,\"plants\":210,\"tufts\":0,\"tris\":48758,\"ms\":40},\"night\":{\"lamps\":47,\"real\":0,\"spill\":138,\"k\":0,\"vis\":false,\"inGraph\":true},\"ssao\":false,\"tiles\":478,\"ms\":220}}"
+ },
+ {
+  "n": "view big_blues_front: not a white / black / flat screen",
+  "pass": true,
+  "d": "{\"mean\":77,\"std\":75,\"sat\":89}"
+ },
+ {
+  "n": "view ratchadamnoen: rendered",
+  "pass": true,
+  "d": "{\"view\":\"ratchadamnoen\",\"fps\":39,\"calls\":1065,\"tris\":1379153,\"heapMB\":273,\"img\":{\"mean\":89,\"std\":73,\"sat\":28},\"g4\":{\"preset\":\"Medium\",\"on\":true,\"world\":\"chiang_mai\",\"shadow\":1024,\"casters\":81,\"ao\":5262,\"surf\":{\"state\":\"ready\",\"mats\":40,\"size\":512,\"ms\":9559,\"err\":null,\"layers\":14},\"flora\":{\"world\":\"chiang_mai\",\"trees\":116,\"plants\":210,\"tufts\":0,\"tris\":48758,\"ms\":40},\"night\":{\"lamps\":47,\"real\":0,\"spill\":138,\"k\":0,\"vis\":false,\"inGraph\":true},\"ssao\":false,\"tiles\":478,\"ms\":220}}"
+ },
+ {
+  "n": "view ratchadamnoen: not a white / black / flat screen",
+  "pass": true,
+  "d": "{\"mean\":89,\"std\":73,\"sat\":28}"
+ },
+ {
+  "n": "view tha_phae_gate: rendered",
+  "pass": true,
+  "d": "{\"view\":\"tha_phae_gate\",\"fps\":31,\"calls\":1153,\"tris\":1369313,\"heapMB\":289,\"img\":{\"mean\":118,\"std\":73,\"sat\":39},\"g4\":{\"preset\":\"Medium\",\"on\":true,\"world\":\"chiang_mai\",\"shadow\":1024,\"casters\":81,\"ao\":5262,\"surf\":{\"state\":\"ready\",\"mats\":40,\"size\":512,\"ms\":9559,\"err\":null,\"layers\":14},\"flora\":{\"world\":\"chiang_mai\",\"trees\":116,\"plants\":210,\"tufts\":0,\"tris\":48758,\"ms\":40},\"night\":{\"lamps\":47,\"real\":0,\"spill\":138,\"k\":0.39,\"vis\":true,\"inGraph\":true},\"ssao\":false,\"tiles\":478,\"ms\":220}}"
+ },
+ {
+  "n": "view tha_phae_gate: not a white / black / flat screen",
+  "pass": true,
+  "d": "{\"mean\":118,\"std\":73,\"sat\":39}"
+ },
+ {
+  "n": "view wat_chedi_luang: rendered",
+  "pass": true,
+  "d": "{\"view\":\"wat_chedi_luang\",\"fps\":37,\"calls\":903,\"tris\":1364691,\"heapMB\":287,\"img\":{\"mean\":95,\"std\":86,\"sat\":32},\"g4\":{\"preset\":\"Medium\",\"on\":true,\"world\":\"chiang_mai\",\"shadow\":1024,\"casters\":81,\"ao\":5262,\"surf\":{\"state\":\"ready\",\"mats\":40,\"size\":512,\"ms\":9559,\"err\":null,\"layers\":14},\"flora\":{\"world\":\"chiang_mai\",\"trees\":116,\"plants\":210,\"tufts\":0,\"tris\":48758,\"ms\":40},\"night\":{\"lamps\":47,\"real\":0,\"spill\":138,\"k\":0,\"vis\":false,\"inGraph\":true},\"ssao\":false,\"tiles\":478,\"ms\":220}}"
+ },
+ {
+  "n": "view wat_chedi_luang: not a white / black / flat screen",
+  "pass": true,
+  "d": "{\"mean\":95,\"std\":86,\"sat\":32}"
+ },
+ {
+  "n": "view old_city_lane: rendered",
+  "pass": true,
+  "d": "{\"view\":\"old_city_lane\",\"fps\":42,\"calls\":736,\"tris\":1026470,\"heapMB\":291,\"img\":{\"mean\":101,\"std\":69,\"sat\":33},\"g4\":{\"preset\":\"Medium\",\"on\":true,\"world\":\"chiang_mai\",\"shadow\":1024,\"casters\":81,\"ao\":5262,\"surf\":{\"state\":\"ready\",\"mats\":40,\"size\":512,\"ms\":9559,\"err\":null,\"layers\":14},\"flora\":{\"world\":\"chiang_mai\",\"trees\":116,\"plants\":210,\"tufts\":0,\"tris\":48758,\"ms\":40},\"night\":{\"lamps\":47,\"real\":0,\"spill\":138,\"k\":0,\"vis\":false,\"inGraph\":true},\"ssao\":false,\"tiles\":478,\"ms\":220}}"
+ },
+ {
+  "n": "view old_city_lane: not a white / black / flat screen",
+  "pass": true,
+  "d": "{\"mean\":101,\"std\":69,\"sat\":33}"
+ },
+ {
+  "n": "view night_bazaar: rendered",
+  "pass": true,
+  "d": "{\"view\":\"night_bazaar\",\"fps\":40,\"calls\":640,\"tris\":1019469,\"heapMB\":279,\"img\":{\"mean\":109,\"std\":80,\"sat\":39},\"g4\":{\"preset\":\"Medium\",\"on\":true,\"world\":\"chiang_mai\",\"shadow\":1024,\"casters\":81,\"ao\":5262,\"surf\":{\"state\":\"ready\",\"mats\":40,\"size\":512,\"ms\":9559,\"err\":null,\"layers\":14},\"flora\":{\"world\":\"chiang_mai\",\"trees\":116,\"plants\":210,\"tufts\":0,\"tris\":48758,\"ms\":40},\"night\":{\"lamps\":47,\"real\":0,\"spill\":138,\"k\":0,\"vis\":false,\"inGraph\":true},\"ssao\":false,\"tiles\":478,\"ms\":220}}"
+ },
+ {
+  "n": "view night_bazaar: not a white / black / flat screen",
+  "pass": true,
+  "d": "{\"mean\":109,\"std\":80,\"sat\":39}"
+ },
+ {
+  "n": "view ping_river: rendered",
+  "pass": true,
+  "d": "{\"view\":\"ping_river\",\"fps\":35,\"calls\":871,\"tris\":1246003,\"heapMB\":264,\"img\":{\"mean\":111,\"std\":74,\"sat\":43},\"g4\":{\"preset\":\"Medium\",\"on\":true,\"world\":\"chiang_mai\",\"shadow\":1024,\"casters\":81,\"ao\":5262,\"surf\":{\"state\":\"ready\",\"mats\":40,\"size\":512,\"ms\":9559,\"err\":null,\"layers\":14},\"flora\":{\"world\":\"chiang_mai\",\"trees\":116,\"plants\":210,\"tufts\":0,\"tris\":48758,\"ms\":40},\"night\":{\"lamps\":47,\"real\":0,\"spill\":138,\"k\":0.78,\"vis\":true,\"inGraph\":true},\"ssao\":false,\"tiles\":478,\"ms\":220}}"
+ },
+ {
+  "n": "view ping_river: not a white / black / flat screen",
+  "pass": true,
+  "d": "{\"mean\":111,\"std\":74,\"sat\":43}"
+ },
+ {
+  "n": "view hostel_street_night: rendered",
+  "pass": true,
+  "d": "{\"view\":\"hostel_street_night\",\"fps\":21,\"calls\":1091,\"tris\":3435991,\"heapMB\":272,\"img\":{\"mean\":60,\"std\":59,\"sat\":31},\"g4\":{\"preset\":\"Medium\",\"on\":true,\"world\":\"chiang_mai\",\"shadow\":1024,\"casters\":81,\"ao\":5262,\"surf\":{\"state\":\"ready\",\"mats\":40,\"size\":512,\"ms\":9559,\"err\":null,\"layers\":14},\"flora\":{\"world\":\"chiang_mai\",\"trees\":116,\"plants\":210,\"tufts\":0,\"tris\":48758,\"ms\":40},\"night\":{\"lamps\":47,\"real\":0,\"spill\":138,\"k\":1,\"vis\":true,\"inGraph\":true},\"ssao\":false,\"tiles\":478,\"ms\":220}}"
+ },
+ {
+  "n": "view hostel_street_night: not a white / black / flat screen",
+  "pass": true,
+  "d": "{\"mean\":60,\"std\":59,\"sat\":31}"
+ },
+ {
+  "n": "view cinematic third person (G4 camera): third person camera on",
+  "pass": true,
+  "d": "g4 cinematic true · fov 72.0 · img {\"mean\":68,\"std\":73,\"sat\":28}"
+ },
+ {
+  "n": "view cinematic third person (G4 camera): not a white / black / flat screen",
+  "pass": true,
+  "d": "{\"mean\":68,\"std\":73,\"sat\":28}"
+ },
+ {
+  "n": "third person off again: first person restored",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "probe: biggest triangle sources (hostel street): top triangle sources",
+  "pass": true,
+  "d": "sum 2104409 :: 92721 SkinnedMesh   | 58792 SkinnedMesh   | 58792 SkinnedMesh  shadow | 58792 SkinnedMesh   | 58792 SkinnedMesh   | 58792 SkinnedMesh   | 54788 SkinnedMesh   | 54788 SkinnedMesh   | 49914 SkinnedMesh   | 48458 SkinnedMesh   | 48454 SkinnedMesh   | 48450 SkinnedMesh   | 48416 SkinnedMesh   | 48416 SkinnedMesh  "
+ },
+ {
+  "n": "probe: cost of each G4 feature (hostel street): FPS with each feature switched off",
+  "pass": true,
+  "d": "{\"all\":22,\"no_surface\":35,\"no_shadows\":29,\"no_flora\":35,\"no_ao_pools\":30,\"no_post\":32}"
+ },
+ {
+  "n": "probe: what lies under a street lamp (night pools / contact AO height): hits below a lamp",
+  "pass": true,
+  "d": "surface 0 :: Mesh@11.29 | batch_g4tile@11.10 | Mesh@0.09 T | Mesh@0.09 T | batch_g4tile@-0.00 :: pools true op 0.95 count 185"
+ },
+ {
+  "n": "probe: what lies under a street lamp (night pools / contact AO height): pool mesh submitted for drawing",
+  "pass": true,
+  "d": "onBeforeRender calls 96 · calls 1063"
+ },
+ {
+  "n": "summary: median FPS across views (Medium)",
+  "pass": true,
+  "d": "35 [21,31,31,33,35,37,39,40,42]"
+ },
+ {
+  "n": "summary: no JS errors",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "no uncaught JS errors during the run",
+  "pass": true,
+  "d": ""
+ }
+]

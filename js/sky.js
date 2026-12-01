@@ -247,14 +247,14 @@ const DU = SK.dispU = {
   uSunCol: { value: COL(0xffffff) }, uMoonCol: { value: COL(0xc8d8ff) },
   uSunAng: { value: .0062 }, uMoonAng: { value: .0056 }, uSunDisk: { value: 0 }, uMoonDisk: { value: 0 },
   uStar: { value: 0 }, uTime: { value: 0 }, uNight: { value: 0 }, uPix: { value: .001 },
-  uFogCol: { value: V3(.5, .6, .7) }, uFogBand: { value: .05 },
+  uFogCol: { value: V3(.5, .6, .7) }, uFogBand: { value: .05 }, uSkyK: { value: 1 },
   uAur: { value: 0 }, uAur1: { value: COL(0x7affc8) }, uAur2: { value: COL(0xff6ad5) }
 };
 const DISP_VS = 'varying vec3 vDir; void main(){ vDir = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }';
 const DISP_FS = `
 uniform samplerCube uSky; uniform sampler2D uNoise;
 uniform vec3 uSunDir, uMoonDir, uSunCol, uMoonCol, uFogCol, uAur1, uAur2;
-uniform float uSunAng, uMoonAng, uSunDisk, uMoonDisk, uStar, uTime, uNight, uPix, uFogBand, uAur;
+uniform float uSunAng, uMoonAng, uSunDisk, uMoonDisk, uStar, uTime, uNight, uPix, uFogBand, uAur, uSkyK;
 varying vec3 vDir;
 float h13(vec3 p){ p = fract(p * 0.1031); p += dot(p, p.yzx + 33.33); return fract((p.x + p.y) * p.z); }
 vec3 h33(vec3 p){ p = fract(p * vec3(0.1031, 0.1030, 0.0973)); p += dot(p, p.yxz + 33.33); return fract((p.xxy + p.yxx) * p.zyx); }
@@ -321,6 +321,7 @@ void main(){
       }
     }
   }
+  col *= uSkyK;   /* G4: per-world sky radiance scale (a bright tropical noon sky otherwise tone-maps to white) */
   /* horizon haze: the same colour as the scene fog, so terrain melts into the sky */
   col = mix(col, uFogCol, smoothstep(uFogBand, -0.02, d.y));
   float dig = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453);
@@ -442,6 +443,7 @@ SK.tick = function (mins, dt) {
   const T = useMoon ? [.55, .62, .85] : transmitJ(sx, sy, sz);
   let inten = useMoon ? (SK.nightK * moonUp * .55) : (1.55 * Math.pow(SK.dayK, .75) * (1 - .32 * SK.cloud));
   if (F) inten = F.sun == null ? .35 : F.sun;
+  if (useMoon && W && W.sky && W.sky.moonK) inten *= W.sky.moonK;   /* G4: per-world moonlight (a full moon was lighting streets like dusk) */
   { const m = Math.max(T[0], T[1], T[2]) || 1; SK.lightCol = T.map(v => v / m) }
   SK.lightIntensity = inten;
 
@@ -486,6 +488,7 @@ SK.tick = function (mins, dt) {
     fog = radianceJ(fx, .03, fz);
     const tf = SK.tintFog; if (tf[3] > 0) { const L = .2126 * fog[0] + .7152 * fog[1] + .0722 * fog[2]; fog = fog.map((v, i) => v * (1 - tf[3]) + L * tf[i] * tf[3]) }
   }
+  { const sk = (W && W.sky && W.sky.skyK) || 1; DU.uSkyK.value = sk; if (sk !== 1) fog = fog.map(v => v * sk) }   /* G4: the fog matches the scaled sky */
   SK.fogLinear = fog;
   const hdr = !!(AV.gfx && AV.gfx.active && AV.gfx.hdr);
   SK.fogDisplay = hdr ? fog : dispJ(fog);
@@ -498,7 +501,7 @@ SK.tick = function (mins, dt) {
   if (HSl) {
     HSl.color.setRGB(ar / al * .5, ag / al * .5, ab / al * .5);
     HSl.groundColor.setRGB(.34, .26, .20);
-    HSl.intensity = aim;
+    HSl.intensity = aim * ((W && W.sky && W.sky.amb) || 1);   /* G4: per-world ambient (fill) scale, so sun shadows keep their depth */
   }
   R.toneMappingExposure = SK.exposure;
   if (AV.gfx && AV.gfx.night) AV.gfx.night(SK.nightK);

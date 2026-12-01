@@ -266,6 +266,16 @@
 <script src="js/v4_lucy.js"></script>
 <script src="js/v4_apetown_life.js"></script>
 <script src="js/v4_dress.js"></script>
+<!-- G4 graphics branch: the new graphics system runs on Three.js (the stable game's engine). Babylon stays available with ?engine=babylon -->
+<script>if (!/engine=/.test(location.search)) history.replaceState(null, '', location.pathname + (location.search ? location.search + '&' : '?') + 'engine=three' + location.hash)</script>
+<script src="js/g4_core.js"></script>
+<script src="js/g4_surface.js"></script>
+<script src="js/g4_flora.js"></script>
+<script src="js/g4_night.js"></script>
+<script src="js/g4_backdrop.js"></script>
+<script src="js/g4_ssao.js"></script>
+<script src="js/g4_camera.js"></script>
+<script src="js/g4_cm.js"></script>
 <script src="js/babylon_mirror.js"></script>
 <script src="js/babylon_native.js"></script>
 <script src="js/babylon_gfx.js"></script>

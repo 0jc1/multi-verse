@@ -9,3 +9,6 @@ assets/music/stone_ape_band/
 assets/models/polyhaven/*/
 assets/models/polyhaven/textures/
 assets/models/polyhaven/textures/
+
+# G4: CC0 Poly Haven surface textures are fetched by tools/assets/fetch_g4.mjs, not stored in git
+assets/g4/tex/

@@ -11,6 +11,45 @@ This is the persistent progress report. Every development session appends to the
 - If a task is blocked, document it here and move on to the next independent priority.
 - Mark every FPS figure as either **cloud** (container, software or virtual GPU) or **Iris Xe laptop** (the owner's machine). They are not comparable.
 
+## 4.0 Graphics: G4 (branch `apeverse-4.0-graphics`, worktree `apeverse-graphics-wt`, port 8109)
+
+The owner's brief (2026-12-01): a generational visual leap, Chiang Mai first, reusable for every world. Design and engine assessment are in `docs/G4_GRAPHICS.md`.
+
+**Play it:** **http://localhost:8109**. The server runs hidden. To restart it after a reboot:
+
+```powershell
+$A = "C:\Users\Alejo\Downloads\ape multiverse 1\apeverse-graphics-wt"; Start-Process node -ArgumentList "`"$A\tools\serve.mjs`" --port 8109" -WorkingDirectory $A -WindowStyle Hidden
+```
+
+- This branch runs on Three.js by default. Add `?engine=babylon` to compare with Babylon. `?g4=0` switches the whole G4 system off.
+- **Missing textures** (fresh clone): `node tools/assets/fetch_g4.mjs` and `node tools/assets/fetch_polyhaven.mjs`.
+
+| Area | Status (2026-12-01) |
+|---|---|
+| Engine decision | **Done.** Three.js native, no new engine, no Babylon dependency (`babylon_mirror.js` not modified; the gameplay agent owns its fix). |
+| Presets Low / Medium / High / Ultra | **Done.** Ultra added to the menus and the Q cycle. |
+| PBR surfaces (14 CC0 Poly Haven sets, chosen per pixel) | **Done** for Chiang Mai. |
+| Shadows on Medium, contact AO, SSAO (High / Ultra) | **Done.** |
+| Tropical vegetation (leaf-card trees, palms, bananas, bougainvillea, grass) | **Done** for Chiang Mai. |
+| Night: lamp light pools + halos, shopfront light spill (138 open shops), real lights on High / Ultra, weaker moonlight | **Done.** Hostel street at night: 26 FPS before, 21 in the full run, 30 after the backdrop fix (`docs/shots_g4/after_backdrop_fix/`). |
+| Sky / fog / moon per world, mountain backdrop with aerial perspective (Doi Suthep) | **Done.** The afternoon sky is still paler than a real one. |
+| Cinematic third-person camera | **Done** (default in G4 cities, C switches). |
+| Performance: draw only near prop instances, 80 m tiles + fog culling, character shadow LOD, shadow refresh every 2nd frame on Medium | **Done.** 4.0–6.7 M → 1.0–3.8 M triangles per frame. |
+| Building architecture (facade depth, interiors), vehicles, characters | **Not started in G4.** Vehicles and characters belong to other agents' files. |
+
+**Tests** (`tools/tests/suite_g4_cm.js`, 9 fixed views + probes; Iris Xe laptop, headless GPU, 1536×864, Medium):
+
+| | Before (`d982870`) | After (G4) |
+|---|---|---|
+| Checks | 24 / 24 | 31 / 31 |
+| Median FPS | 28 | 35 |
+| Night view (hostel street) | 26 FPS | 30 FPS (backdrop-fix re-run) |
+| Triangles per frame | 4.0–6.7 M | 1.0–3.7 M |
+
+Screenshots: `docs/shots_g4/before/` and `docs/shots_g4/after/`. The comparison viewer is `docs/shots_g4/compare.html` (open it through the 8109 server: http://localhost:8109/docs/shots_g4/compare.html).
+
+The verified Babylon renderer fix from the gameplay agent (`bf637ee`, moving objects stuck at their first position) is cherry-picked here as `dd01611`.
+
 ## 3.2 Street Life (branch `apeverse-3.2-street-life`, port 8107)
 
 Cut from `225e192` on 2026-11-30, at the owner's request: "steal any car or scooter, GTA-style police, respawn at the police station or hospital, cities expanded from the new illustrated maps, better NPCs / traffic / graphics, lots of missions".
@@ -132,3 +171,15 @@ Nothing here blocks building or testing. Never add the owner's films or music to
 - **2026-11-29** (laptop): cross-platform tooling added (`tools/serve.mjs`, `tools/tests/run_tests.mjs`) so the project builds and tests without Windows; this report; agent instructions in `CLAUDE.md`.
 - **2026-11-30** (laptop; the cloud session never produced commits, so development resumed locally): ApeEstate finished: 24 new homes, real photos (76 JPEGs, ~2 MB) + facts index, app + integrations; suite_estate 28/28; screenshots `docs/shots/apeestate/`.
 - **2026-11-30** (laptop, 3.2 Street Life, branch `apeverse-3.2-street-life`): traffic in every city + steal anything + chase cam + police pursuit / rams / gunfire / roadblocks / helicopter + police stations + 105 street jobs (`b9ec717`); Amsterdam East (`88cc23c`); Ape Town Reimagined, 13 districts (`ac86335`); richer fleet + fleeing pedestrians (`9eaa739`). suite_gta 41/41 (Iris Xe laptop: Amsterdam 35-45 FPS with 22 cars, Chiang Mai 56 FPS).
+- **2026-12-01** (laptop, 4.0 Graphics G4, branch `apeverse-4.0-graphics`):
+  - Restored the laptop-only assets in this worktree as hard links: Poly Haven models, films, paintings, music, maps, Quaternius models.
+  - Measured the Chiang Mai baseline.
+  - Built the G4 system (`e19e8b1`): presets incl. Ultra, PBR surfaces, Medium shadows, contact AO, SSAO, leaf-card vegetation, night pools, cinematic camera, tiling/culling.
+  - Fixed the 4.0 prop streamer drawing zero-scaled instances (~2–3 M wasted triangles per frame).
+  - Later the same day: night light pools fixed (they worked but were too faint), shopfront spill added, mountain backdrop, sky/moon/ambient tuning, a pale-albedo cap, the cinematic camera tested, and the gameplay agent's Babylon fix cherry-picked.
+  - Final `suite_g4_cm`: before 24/24 (median 28 FPS), after 31/31 (median 35 FPS) (Iris Xe laptop, headless GPU, Medium).
+  - Integration checkpoint:
+    - G4 vegetation respects the 4.1 reserved venue plots.
+    - High check: 10/12, 21 FPS. Two daytime pixel probes read zero while the screenshots are correct: open.
+    - Stray blue patch in the Wat Chedi Luang sky: open.
+    - Handoff: `docs/G4_INTEGRATION.md`. **READY FOR MASTER INTEGRATION.**

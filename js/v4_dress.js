@@ -29,7 +29,7 @@ function parts(id) { if (partsP[id]) return partsP[id]; const def = manifest && 
 const BASE = { lamp: ['street_lamp_02'], slot: [['bench', 3], ['planter', 2], ['pots', 2], ['utility', 1], ['shrubs', 2], ['crates', 1], ['bin', 1], ['picnic', .5]],
   cafe: ['outdoor_table_chair_set_01', 'bar_chair_round_01', 'plastic_monobloc_chair_01', 'standing_chalkboard_01'] };
 const MIX = V.MIX = { ape_town: { slot: [['planter', 3], ['pots', 3], ['shrubs', 3], ['bench', 3], ['picnic', 1], ['crates', 1], ['bin', 1], ['music', .3]] },
-  chiang_mai: { slot: [['pots', 3], ['crates', 2], ['stools', 2], ['bench', 1], ['utility', 2], ['barrels', 1], ['bin', 1]] }, pai: { slot: [['pots', 3], ['stools', 2], ['crates', 2], ['shrubs', 2]] },
+  chiang_mai: { lamp: [null] /* G4: Chiang Mai has its own concrete poles + lamps; the European lamp model was 514k triangles on one street */, slot: [['pots', 3], ['crates', 2], ['stools', 2], ['bench', 1], ['utility', 2], ['barrels', 1], ['bin', 1]] }, pai: { slot: [['pots', 3], ['stools', 2], ['crates', 2], ['shrubs', 2]] },
   koh_tao: { slot: [['pots', 2], ['stools', 2], ['crates', 1], ['shrubs', 3], ['barrels', 1]] }, da_nang: { slot: [['stools', 3], ['pots', 2], ['crates', 2], ['utility', 1]] },
   amsterdam: { slot: [['bench', 2], ['planter', 2], ['bin', 2], ['utility', 1], ['pots', 2]] }, vienna: { slot: [['bench', 3], ['planter', 2], ['bin', 2], ['utility', 1]] } };
 const SLOT = { bench: [['painted_wooden_bench', 0, 0], ['metal_trash_can', 1.6, 0]], planter: [['planter_box_01', 0, 0], ['planter_box_02', 1.4, 0]], pots: [['potted_plant_04', 0, 0], ['potted_plant_04', .7, .25], ['anthurium_botany_01', 1.3, -.1]],
@@ -57,7 +57,7 @@ function plan(W, net) { const items = {}, add = (id, x, z, yaw, sc) => { (items[
     for (let s = 8; s < l.L - 6; s += 24) { const sd = (lampK++ % 2) ? 1 : -1;
       for (const [k, side] of [[0, sd], [12, -sd]]) { const ss = s + k; if (ss > l.L - 6) continue; const x = l.a.x + l.dx * ss + l.rx * kerb * side, z = l.a.z + l.dz * ss + l.rz * kerb * side; if (nearNode(x, z)) continue;
         const face = Math.atan2(-l.rx * side, -l.rz * side);   /* local +z towards the road */
-        if (k === 0) { if (okAt(x, z, .45)) { add(m.lamp[0], x, z, face); taken.push([x, z, .6]) } continue }
+        if (k === 0) { if (m.lamp[0] && okAt(x, z, .45)) { add(m.lamp[0], x, z, face); taken.push([x, z, .6]) } continue }
         const kind = pick(), set = SLOT[kind]; if (!set) continue; const back = .55, bx = x + l.rx * side * back, bz = z + l.rz * side * back; let ok = true;
         const pts = set.map(([id, along, out]) => [id, bx + l.dx * along + l.rx * side * out, bz + l.dz * along + l.rz * side * out]); for (const p of pts) if (!okAt(p[1], p[2], .5)) { ok = false; break } if (!ok) continue;
         for (const [id, px, pz] of pts) { add(id, px, pz, face + (id === 'painted_wooden_bench' || id === 'wooden_picnic_table' ? 0 : (R() - .5) * .8)); taken.push([px, pz, .55]) } } }
@@ -82,7 +82,7 @@ async function dress(W) {
   const { items, cafes } = plan(W, net); V.stats.cafes = cafes; const q = Math.max(0, Math.min(2, W.ctx.q || 0)), live = [];
   for (const [id, list] of Object.entries(items)) { const P = await parts(id); if (AV.W !== W) return; if (!P || !list.length) continue; const [rad, caps] = radOf(id), cap = Math.min(list.length, caps[q]);
     const ims = P.parts.map((p, k) => { const mat = Array.isArray(p.mat) ? p.mat.map(x => x.clone()) : p.mat.clone(); const one = m => { if (m.roughness != null) m.roughness = Math.min(1, (m.roughness || .5) + .0007 * (k + 1)); m.userData.lin = 1; m.userData.v4 = id }; (Array.isArray(mat) ? mat : [mat]).forEach(one);
-      const im = new THREE.InstancedMesh(p.geo, mat, cap); im.name = 'v4_' + id + '_' + k; im.frustumCulled = false; im.castShadow = q >= 1 && P.h > .6; im.receiveShadow = true; im.userData.noMerge = true; for (let i = 0; i < cap; i++) im.setMatrixAt(i, ZERO); W.ctx.group.add(im); return im });
+      const im = new THREE.InstancedMesh(p.geo, mat, cap); im.name = 'v4_' + id + '_' + k; im.frustumCulled = false; im.castShadow = q >= 1 && P.h > .6; im.receiveShadow = true; im.userData.noMerge = true; for (let i = 0; i < cap; i++) im.setMatrixAt(i, ZERO); im.count = 0; W.ctx.group.add(im); return im });
     const glow = id === 'street_lamp_02' ? ims.flatMap(im => (Array.isArray(im.material) ? im.material : [im.material])).filter(m => /glass|light|lamp|bulb|emit/i.test(m.name || '') || m.emissiveMap) : [];
     const grid = new Map(); for (const it of list) { const k = Math.floor(it.x / 32) + ',' + Math.floor(it.z / 32); (grid.get(k) || grid.set(k, []).get(k)).push(it) }
     live.push({ id, ims, list, grid, rad, cap, glow, dy: -P.minY }); V.stats.placed[id] = list.length }
@@ -93,7 +93,7 @@ function stream(force) { const L = V.live, P = AV.P; if (!L || !P) return; if (!
   for (const e of L.live) { const r = e.rad, c0x = Math.floor((P.x - r) / 32), c1x = Math.floor((P.x + r) / 32), c0z = Math.floor((P.z - r) / 32), c1z = Math.floor((P.z + r) / 32), near = [];
     for (let gx = c0x; gx <= c1x; gx++) for (let gz = c0z; gz <= c1z; gz++) { const l = e.grid.get(gx + ',' + gz); if (l) for (const it of l) { const d = Math.hypot(it.x - P.x, it.z - P.z); if (d < r) near.push([d, it]) } }
     near.sort((a, b) => a[0] - b[0]); const n = Math.min(near.length, e.cap);
-    for (const im of e.ims) { for (let i = 0; i < e.cap; i++) { if (i < n) { const it = near[i][1]; q4.setFromAxisAngle(UP, it.yaw); m4.compose(v3.set(it.x, it.y + Math.max(-.3, Math.min(.3, e.dy)), it.z), q4, s3.set(it.s, it.s, it.s)); im.setMatrixAt(i, m4) } else im.setMatrixAt(i, ZERO) } im.instanceMatrix.needsUpdate = true }
+    for (const im of e.ims) { for (let i = 0; i < e.cap; i++) { if (i < n) { const it = near[i][1]; q4.setFromAxisAngle(UP, it.yaw); m4.compose(v3.set(it.x, it.y + Math.max(-.3, Math.min(.3, e.dy)), it.z), q4, s3.set(it.s, it.s, it.s)); im.setMatrixAt(i, m4) } else im.setMatrixAt(i, ZERO) } im.count = n; im.instanceMatrix.needsUpdate = true }   /* G4: draw only the near instances (zero-scaled ones still cost every vertex: ~6 M tris per frame in Chiang Mai) */
     e.n = n; drawn += n } L.drawn = drawn }
 function night() { const L = V.live; if (!L || !AV.S) return; const t = AV.S.time % 1440, on = t < 6.5 * 60 || t > 19 * 60; if (on === lastNight) return; lastNight = on;
   for (const e of L.live) for (const m of e.glow) { if (!m.emissive) continue; m.emissive.setHex(on ? 0xffc878 : 0x000000).convertSRGBToLinear(); m.emissiveIntensity = on ? 2.2 : 0; if (!m.emissiveMap && m.map && on) m.emissiveMap = m.map; m.needsUpdate = true } }

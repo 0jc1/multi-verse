@@ -300,6 +300,7 @@ AV.registerWorld({
       if (!lanna) for (const u of [.12, L - .12]) P(wallM, BG.box, sh(.9), u, h / 2, .05, .24, h, .12);
       const sf = lanna ? 'fwood' : SHOP[r() * SHOP.length | 0];
       P(facM, cell(sf), 0xffffff, L / 2, 1.58, .03, L - .55, 3.15, .06, OPEN[sf] ? .75 : 0);
+      if (OPEN[sf]) { const sv = new THREE.Vector3(L / 2, 0, 1.6).applyMatrix4(FR); (ctx.g4spill = ctx.g4spill || []).push([sv.x, 3.1, sv.z, 0xffe6c0, Math.min(5.5, L * .7)]) }   /* G4: light spilling from open shops at night */
       P(wallM, BG.box, sh(.94), L / 2, 3.25, .06, L - .3, .2, .14);
       if (!lanna || r() < .6) { const sw = Math.min(L - .9, 4.6), shh = Math.min(lanna ? .52 : .95, sw / 4.4); P(facM, cell('s' + (r() * 16 | 0)), 0xffffff, L / 2, 3.38 + shh / 2, .16, sw, shh, .1, .9) }
       if (!lanna && r() < .75) { const ac = AWN[r() * AWN.length | 0], dep = 1.3 + r() * .5; P(awnM, BG.box, ac, L / 2, 3.0, dep / 2, L - .3, .04, dep, 0, .2); P(awnM, BG.box, ac, L / 2, 3.0 - Math.sin(.2) * dep / 2 - .07, dep * Math.cos(.2) - .02, L - .3, .14, .03);
@@ -363,6 +364,7 @@ AV.registerWorld({
         if (q > 0 && i % 5 === 2) { B.decor.add(MT.shiny, A.geo('cyl'), 0x8a9098, M(x, 5.6, z + .45, .32, .8, .32)); B.decor.add(MT.v, BG.box, 0x4a4a4a, M(x, 5.6, z + .22, .08, .5, .3)); for (const s of [-1, 1]) B.decor.add(MT.v, A.geo('cyl6'), 0xd8d0c0, M(x + s * .12, 6.12, z + .45, .04, .2, .04)) }   // pole-top transformer
         if (q > 0 && i % 3 === 1) B.decor.add(MT.v, BG.box, 0x8a8a84, M(x, 2.2, z, .3, .4, .3));   // junction box
         ctx.circles.push([x, z, .2]) });
+      ctx.g4lamps = (ctx.g4lamps || []).concat(poles.filter((_, i) => i % 2 === 0).map(([x, z]) => [x + .3, 5.05, z]));   /* G4: night light pools (js/g4_night.js) */
       const wl = new THREE.LineSegments(new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(wire, 3)), new THREE.LineBasicMaterial({ color: 0x1a1a1a })); grp.add(wl) }
 
     /* =======================================================================================
@@ -636,11 +638,13 @@ AV.registerWorld({
     const palms = pickV([24, 40, 56][q], WORLD, (x, z) => freeV(x, z, 3), 2, 3); palms.forEach(p => ctx.circles.push([p.x, p.z, .4]));
     const palmFb = it => K.scatter(ctx, K.species.palm(0x8a5a2a, 0x2fa04a), K.floraMat(.01), it.map(o => Object.assign({}, o, { s: o.s * .55 })), { far: K.far(false), cell: 70 });
     ['palm_a', 'palm_b', 'palm_c'].forEach((k, j) => K.instModel(ctx, 'quaternius/' + k, palms.filter((_, i) => i % 3 === j), palmFb, { sway: .004, far: K.far(false), cell: 70 }));
-    const rain = pickV([30, 50, 70][q], WORLD, (x, z) => freeV(x, z, 4), 1.8, 2.8); rain.forEach(p => ctx.circles.push([p.x, p.z, .6]));
-    K.scatter(ctx, K.species.candyTree(0x5a3a2a, 0x3a8a3a, 0x2f7a3a, 0x4a9a3a), K.floraMat(.006), rain, { far: K.far(false), cell: 80 });
-    const bush = pickV(K.n(40), WORLD, (x, z) => freeV(x, z, 2.2), .9, 1.6); K.scatter(ctx, K.species.bush(0x3a9a4a, 0xff6ab8), K.floraMat(.03), bush, { far: K.far(false), cell: 64 });
+    /* G4: the leaf-card vegetation (js/g4_flora.js) replaces the old blob trees, blob bushes and ferns from Medium up (same rng use, so the rest of the layout is unchanged) */
+    const g4v = !!(AV.g4 && AV.g4.on && AV.g4.WORLDS.chiang_mai && AV.g4.P().shadow);
+    const rain = pickV([30, 50, 70][q], WORLD, (x, z) => freeV(x, z, 4), 1.8, 2.8); if (!g4v) rain.forEach(p => ctx.circles.push([p.x, p.z, .6]));
+    if (!g4v) K.scatter(ctx, K.species.candyTree(0x5a3a2a, 0x3a8a3a, 0x2f7a3a, 0x4a9a3a), K.floraMat(.006), rain, { far: K.far(false), cell: 80 });
+    const bush = pickV(K.n(40), WORLD, (x, z) => freeV(x, z, 2.2), .9, 1.6); if (!g4v) K.scatter(ctx, K.species.bush(0x3a9a4a, 0xff6ab8), K.floraMat(.03), bush, { far: K.far(false), cell: 64 });
     K.field(ctx, K.species.bush(0x3a8a3a, 0xff3aa8), K.floraMat(.03), K.n(40), { x0: -98, x1: 98, z0: -98, z1: 98 }, { H: () => 0, s0: .8, s1: 1.4, ok: (x, z) => Math.max(Math.abs(x), Math.abs(z)) > 96.5 && Math.max(Math.abs(x), Math.abs(z)) < 99.5 && roadDist(x, z) > 1, far: K.far(false), cell: 64 });   // bougainvillea along the wall
-    K.scatter(ctx, K.species.fern(0x2f9a3a), K.floraMat(.06, { double: true }), pickV(K.n(30), WORLD, (x, z) => freeV(x, z, 2), 1.1, 1.8), { shadow: false, cell: 48, far: K.far(true) });
+    { const fe = pickV(K.n(30), WORLD, (x, z) => freeV(x, z, 2), 1.1, 1.8); if (!g4v) K.scatter(ctx, K.species.fern(0x2f9a3a), K.floraMat(.06, { double: true }), fe, { shadow: false, cell: 48, far: K.far(true) }) } //K.n(30), WORLD, (x, z) => freeV(x, z, 2), 1.1, 1.8), { shadow: false, cell: 48, far: K.far(true) });
     [[0xff4ad2, 0xffe040], [0xffd84a, 0xe83a30], [0xffffff, 0xffd84a]].forEach(c => K.field(ctx, K.species.flower(c[0], c[1]), K.floraMat(.15), K.n(60), WORLD, { H: () => 0, s0: .9, s1: 1.6, shadow: false, cell: 48, far: K.far(true), ok: (x, z) => freeV(x, z, 1.2) }));
     { const lp = []; for (let i = 0; i < [30, 60, 90][q]; i++) { const side = rng() * 4 | 0, t = (rng() * 2 - 1) * 108, d = 104.5 + rng() * 7.5; const x = side === 0 ? t : side === 1 ? t : side === 2 ? d : -d, z = side === 0 ? d : side === 1 ? -d : t; if (!inMoat(x, z)) continue; lp.push({ x, y: WY + .02, z, s: 1.1 + rng(), ry: rng() * TAU }) } K.instModel(ctx, 'quaternius/lilypad', lp, it => K.scatter(ctx, K.species.lotus(0xffa0d8, 0x2f8a4a), K.floraMat(0, { double: true }), it.map(o => Object.assign({}, o, { s: o.s * .7 })), { shadow: false }), { shadow: false }) }
     K.field(ctx, K.species.giantFlower(0xffd84a, 0xe83a30), K.floraMat(.02), K.n(10), FIELD, { H: () => 0, s0: 1, s1: 1.6, ok: (x, z) => Math.hypot(x - (FIELD.x0 + FIELD.x1) / 2, z) > 30 });

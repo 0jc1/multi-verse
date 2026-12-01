@@ -312,6 +312,7 @@ function festSync(W) {
 
 /* ======================= per-frame: choose what plays, spatialise, animate ======================= */
 let acc = 0, accSlow = 0;
+const NEAR = 30, EAR = 55;   /* master 4.0: a venue is at full level within NEAR m and silent beyond EAR m (Canal Square's stage is 78 m from the Crate Cellar) */
 function frame(dt0) {
   if (!AV.running || !AV.W) return; const dt = Math.min(.1, dt0 > 0 ? dt0 : 1 / 60), P = AV.P, now = AV.now(), dtF = clamp(now - (OG.lastT || now), 0, .5); OG.lastT = now; acc += dt; accSlow += dt;
   /* 1. venues: liveness, crew in / out, nearest live one */
@@ -323,7 +324,10 @@ function frame(dt0) {
   /* 2. what should the one player play? radio (riding) > nearest live venue (within earshot) > nothing */
   let w = null, ctx = null;
   if (A.on && !A.hold) { if (R.inVehicle()) { const r = R.want(); if (r) { w = r; ctx = { kind: 'radio' } } }
-    if (!w && best && best.near < 95 && !OG.missing) { w = { key: 'venue:' + best.v.id, file: FILE }; ctx = { kind: 'venue', B: best } } }
+    /* master 4.0: a venue is heard within EAR m only, and it yields while the world track already plays this same set (e.g. a 4.1
+       hip-hop night at Pineapple Express): two copies of one recording at two positions were out of sync */
+    const dup = A.track && A.track.active && A.track.key === 'og_turntablists';
+    if (!w && best && best.near < EAR && !OG.missing && !dup) { w = { key: 'venue:' + best.v.id, file: FILE }; ctx = { kind: 'venue', B: best } } }
   /* switching = fade the current source out (0.4 s), then load the next one where it was left and fade it in */
   const same = w && SRC.cur && SRC.cur.key === w.key;
   if (same) { SRC.ctx = ctx; SRC.fade = Math.min(1, SRC.fade + dtF / .8) } else if (SRC.cur) { SRC.fade -= dtF / .4; if (SRC.fade <= 0) { SRC.fade = 0; setSource(w); SRC.ctx = ctx } } else if (w) { setSource(w); SRC.ctx = ctx }
@@ -331,14 +335,14 @@ function frame(dt0) {
   /* 3. gains: spatial at the speakers + a bed on the floor + reverb, or the radio path; the world music ducks under it */
   let duck = 0; const e = SRC.el;
   if (SRC.cur && e && ctx) { if (e.paused && SRC.ready && !SRC.blocked) play();
-    const K = ctx && ctx.B ? KINDS[ctx.B.v.kind] : null, d = ctx && ctx.B ? ctx.B.near : 0, far = ctx && ctx.kind === 'venue' ? clamp(1 - (d - 60) / 35, 0, 1) : 1;
+    const K = ctx && ctx.B ? KINDS[ctx.B.v.kind] : null, d = ctx && ctx.B ? ctx.B.near : 0, far = ctx && ctx.kind === 'venue' ? clamp(1 - (d - NEAR) / (EAR - NEAR), 0, 1) : 1;
     const g = SRC.fade * far * (ctx && ctx.kind === 'radio' ? .8 : 1);
     if (SRC.graph) { const t = A.ctx.currentTime, set = (n, v) => n.gain.setTargetAtTime(v, t, .12);
       if (ctx && ctx.kind === 'venue') { const B = ctx.B, [sx, sz] = B.toW(0, -.2), p = SRC.pan; if (p.positionX) { p.positionX.value = sx; p.positionY.value = B.y + 2.2; p.positionZ.value = sz } else p.setPosition(sx, B.y + 2.2, sz);
         const close = clamp(1 - (d - 5) / 22, 0, 1); set(SRC.posG, 1); set(SRC.bedG, .32 * close); set(SRC.radG, 0); set(SRC.wetG, K.wet * (.4 + .6 * close)); set(SRC.out, g * .95) }
       else { set(SRC.posG, 0); set(SRC.bedG, 0); set(SRC.wetG, 0); set(SRC.radG, 1); set(SRC.out, g) } }
     else { const S = AV.S.set, mv = A.mute ? 0 : (S.vm == null ? .8 : S.vm), near = ctx && ctx.kind === 'venue' ? Math.min(1, 7 / Math.max(7, 7 + 1.15 * (d - 7))) : 1; e.volume = clamp(mv * g * near, 0, 1) }
-    duck = (ctx && ctx.kind === 'radio' ? 1 : clamp(1.35 - d / 45, 0, 1)) * SRC.fade;
+    duck = (ctx && ctx.kind === 'radio' ? 1 : far) * SRC.fade;   /* master 4.0: the world music ducks exactly as much as the set is heard (was 1.35 - d/45: both played between ~30 and 95 m) */
     /* dancers, stage lights and the band beat follow the set while it dominates */
     if (duck > .5 && SRC.cur.file === FILE) { A.bpm = BPM; A.beat = OG.beat() }
     if (accSlow > 1 && SRC.ready) remember() }

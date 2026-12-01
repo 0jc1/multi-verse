@@ -1,0 +1,242 @@
+[
+ {
+  "n": "setup: Verdalux, the jungle moon (kept): page",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "setup: Verdalux, the jungle moon (kept): on the moon",
+  "pass": true,
+  "d": "verdalux"
+ },
+ {
+  "n": "setup: Verdalux, the jungle moon (kept): built without errors",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "setup: Verdalux, the jungle moon (kept): stats",
+  "pass": true,
+  "d": "{\"wrapped\":1,\"live\":{\"ms\":101,\"T\":65,\"places\":9}}"
+ },
+ {
+  "n": "setup: Verdalux, the jungle moon (kept): Drum Log + glow-trees kept",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "setup: Verdalux, the jungle moon (kept): jungle keeps normal gravity",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "setup: Verdalux, the jungle moon (kept): far side is low gravity",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "setup: Verdalux, the jungle moon (kept): catalogue: Moon Planet",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "area: the jungle vs the far side: far side is big",
+  "pass": true,
+  "d": "{\"total_m2\":1093712,\"jungle_m2\":9744,\"ratio\":112.2}"
+ },
+ {
+  "n": "area: the jungle vs the far side: walk out of the jungle onto the regolith",
+  "pass": true,
+  "d": "{\"nul\":0,\"maxStep\":0.15}"
+ },
+ {
+  "n": "the maglev to Selene Station, the observatory, the Lunar Bounce: start",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "the maglev to Selene Station, the observatory, the Lunar Bounce: maglev",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "the maglev to Selene Station, the observatory, the Lunar Bounce: at Selene",
+  "pass": true,
+  "d": "[4,-214]"
+ },
+ {
+  "n": "the maglev to Selene Station, the observatory, the Lunar Bounce: observatory",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "the maglev to Selene Station, the observatory, the Lunar Bounce: Lunar Bounce",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "the maglev to Selene Station, the observatory, the Lunar Bounce: lounge",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "the maglev to Selene Station, the observatory, the Lunar Bounce: regolith brew",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "the maglev to Selene Station, the observatory, the Lunar Bounce: far side mission complete",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "low-gravity jump (vs the jungle): jumps much higher in 0.38 g",
+  "pass": true,
+  "d": "{\"jungle\":1.06,\"far_side\":2.85}"
+ },
+ {
+  "n": "rover, Crater Rim Village, samples, assay: start",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "rover, Crater Rim Village, samples, assay: rover",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "rover, Crater Rim Village, samples, assay: at the village",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "rover, Crater Rim Village, samples, assay: 8 samples",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "rover, Crater Rim Village, samples, assay: assay",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "rover, Crater Rim Village, samples, assay: prospector complete",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "rover, Crater Rim Village, samples, assay: memorabilia: rocks",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "mysteries: probe, ice cave, monolith: start",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "mysteries: probe, ice cave, monolith: probe",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "mysteries: probe, ice cave, monolith: ice cave",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "mysteries: probe, ice cave, monolith: inside the ice cave",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "mysteries: probe, ice cave, monolith: ice columns",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "mysteries: probe, ice cave, monolith: out",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "mysteries: probe, ice cave, monolith: monolith",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "mysteries: probe, ice cave, monolith: mysteries complete",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "mysteries: probe, ice cave, monolith: memorabilia: monolith",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "low-g games: golf + crater slide: start",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "low-g games: golf + crater slide: golf",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "low-g games: golf + crater slide: slide",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "low-g games: golf + crater slide: fun complete",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "moon map: map open",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "moon map: search finds Selene",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "view jungle_to_far_side: rendered",
+  "pass": true,
+  "d": "{\"fps\":60,\"calls\":72,\"tris\":222553}"
+ },
+ {
+  "n": "view earthrise_over_craters: rendered",
+  "pass": true,
+  "d": "{\"fps\":60,\"calls\":422,\"tris\":318687}"
+ },
+ {
+  "n": "view crater_slide: rendered",
+  "pass": true,
+  "d": "{\"fps\":60,\"calls\":60,\"tris\":156767}"
+ },
+ {
+  "n": "view selene_from_maglev: rendered",
+  "pass": true,
+  "d": "{\"fps\":60,\"calls\":66,\"tris\":160777}"
+ },
+ {
+  "n": "summary + no errors: summary",
+  "pass": true,
+  "d": "{\"area\":{\"total_m2\":1093712,\"jungle_m2\":9744,\"ratio\":112.2},\"jump\":{\"jungle\":1.06,\"far_side\":2.85},\"fps_jungle_to_far_side\":60,\"fps_earthrise_over_craters\":60,\"fps_crater_slide\":60,\"fps_selene_from_maglev\":60}"
+ },
+ {
+  "n": "summary + no errors: no JS errors",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "no uncaught JS errors during the run",
+  "pass": true,
+  "d": ""
+ }
+]

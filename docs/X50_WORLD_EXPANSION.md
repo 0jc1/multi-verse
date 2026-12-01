@@ -679,3 +679,126 @@ Jungle Dub stays the calm, mystical dub planet with the working album. Jungle Ra
 - **Astro-9 Outer Rings:** reached by tram, or on foot by the causeway from the temple and hangar paths. The towers are solid blocks with frontages; they are not enterable.
 - **Moss Quarter frame rate:** about 41–52 fps headless (many neon strips and towers). This is the heaviest new view.
 - **Jungle Dub:** the highlands use a coarser terrain (4 m cells) than the clearing. The treehouse platforms are reached by ladder (teleport).
+
+
+## Milestone 8: Moon Planet (Verdalux and its far side)
+
+- **Which world:** no world called "Moon Planet" exists in this repository or in any other worktree. The only moon in the multiverse is **Verdalux**, the V0.8 "jungle moon" with glow-trees, Grakk, the Drum Log and moon-berries, so this milestone treats Verdalux as the Moon Planet. **Owner to confirm.**
+- **Kept unchanged:** the jungle clearing (r < 56) and everything in it. Its catalogue name becomes "Moon Planet · Verdalux (the jungle moon)".
+- **Files:**
+  - `js/x50_moon.js`: wraps `verdalux`.
+  - `index.html`: one script tag.
+- **Tests and screenshots:** `docs/x50/m8/` (`suite_x50_m8.js`, **48 / 48**).
+
+### Measured
+
+| | |
+|---|---|
+| Walkable area | **1,093,712 m²**, against 9,744 m² for the jungle clearing (**112×**) |
+| Gravity | 1 g in the jungle, **0.38 g** on the far side. A jump reaches 1.06 m in the jungle and 2.85 m on the far side |
+| FPS (headless GPU) | 60 in every view (jungle edge, earthrise over the craters, crater slide, Selene) |
+
+### The far side
+
+**Terrain.** Silver-grey regolith plains, 8 craters with raised rims, and ridges. You walk out of the jungle onto it (the test walks the edge with no gaps). The blue-green Ape planet hangs in the sky.
+
+**Places**
+- **Selene Station** (the moon settlement):
+  - Five domes joined by hab tubes, and a radio dish.
+  - The **Dark Side Lounge** (space jazz, regolith stout).
+  - **Lunar Bounce**, a low-gravity club.
+  - A **moon-berry greenhouse**.
+  - An **observatory** to watch the planet rise.
+  - A **rover garage**.
+- **Moon Maglev:** from the Verdalux portal stop to Selene, with a moving pod.
+- **Crater Rim Village:** prospectors' huts and the rock assay office.
+
+**Games and discoveries**
+- **Games:** Moon Golf (300–600 m drives in 0.38 g) and the **Crater Slide**.
+- **Hidden:**
+  - The **Ice Cave**, with singing ice columns.
+  - The **monolith**.
+  - A crashed **Ape-Probe 7**.
+  - **8 moon-rock samples**.
+
+**People:** settlers, robots, aliens, and spirits in the ice cave.
+
+**Missions:** The Far Side · Prospector · A Moon That Listens · Low-G Games. Memorabilia: the rock set and the monolith.
+
+### "Expand all other worlds"
+
+This milestone covers the Moon Planet. Other fictional worlds expanded in this release:
+- **Astro-9 and Jungle Dub** (M7).
+- **Jungle Rave** (M6), a new world.
+
+**Not expanded in 5.0:**
+- **Playable worlds:** Nimbus and Jurassic Koh Samui.
+- **Catalogue-only worlds** that are not playable yet: Cyberpunk, Bio Jungle, Mayan, Robot and the others.
+
+These are next in line.
+
+### Known limitations
+
+- **Moon Planet = Verdalux** is an assumption; see the top of this section.
+- **Interiors:** the Ice Cave is a teleport room.
+- **Transport:** rover rides and the maglev fade and arrive.
+- **Sky:** the sky keeps Verdalux's purple night, so the regolith reads lavender.
+
+
+## Integration handover (5.0 world expansion, M1–M8)
+
+- **Branch:** `apeverse-5.0-world-expansion`, from master `24792c4`. Pushed after every milestone. **Do not** merge it from this agent; the integration agent merges.
+- **Load order:** every new file is a classic script added to `index.html` after `x50_ny_live.js`, in this order:
+  1. `x50_timeshift.js`
+  2. `x50_ny79_live.js`
+  3. `x50_ny25_live.js`
+  4. `x50_kohtao.js`
+  5. `x50_junglerave.js`
+  6. `x50_astro9.js`
+  7. `x50_jungledub.js`
+  8. `x50_moon.js`
+
+  Each file needs `AV.w41` (w41_kit) and the world file it extends, already registered.
+
+### How the new worlds plug in
+
+- **Wrapped worlds:** `x50_kohtao.js`, `x50_astro9.js`, `x50_jungledub.js` and `x50_moon.js` wrap `AV.worldDefs[id].build`. They call the original first, then extend the result: surface, arrivals, places, map data. The original world code is untouched, and every original interaction and position is kept.
+- **New worlds:**
+  - `ny_1979` and `ny_1925` come from `NY.mkWorld(era)`. They are reached only through the Time Rift, so they are not in `WORLDS_DATA`.
+  - `jungle_rave` is pushed to `WORLDS_DATA` on first discovery.
+- **Interior rooms** sit far from each world's map and are reached by teleport, so they never overlap the world:
+
+  | World | Interior room | Position |
+  |---|---|---|
+  | NY eras | Vault / rec room / Velvet Club | Roosevelt Island |
+  | Koh Tao | Dive sites | x > 1300 |
+  | Jungle Rave | Cave | x 2000 |
+  | Astro-9 | Undervault | x 2600 |
+  | Jungle Dub | Echo Cave | x 3000 |
+  | Moon | Ice cave | x 3400 |
+
+### Shared files touched (small and additive)
+
+| File | Change |
+|---|---|
+| `js/minimap.js` | `W.mapLimit` / `W.mapProbe` (M1); `W.mapIgnore(x,z)` keeps interior rooms out of the map bounds (M6) |
+| `js/w41_kit.js` | `karaoke({auto:1})`: a rhythm game over the venue music, with no song picker and no karaoke toast (M3) |
+| `js/gta_streets.js` | `us79` and `us25` traffic fleets for the NY eras |
+| `js/x50_ny_live.js` (mine) | Working Time Rift gateways; the memorabilia shelf; Vault builder flush (a fix for an M2 bug) |
+
+### Save keys (all optional; old saves load unchanged)
+
+- **Per world:** `S.ny79`, `S.ny25`, `S.kt50`, `S.jr`, `S.a9x`, `S.jd`, `S.moon`.
+- **Cross-era memorabilia:** `S.x50mem`. Do not use `S.mem`, which `chat.js` uses for NPC memory.
+- **Era and time-shift progress:** `S.ny.unlock.{b,c,d}` and `S.timeline`.
+
+### Possible conflicts with other agents
+
+- **Gameplay and missions:** mission ids are prefixed `hh_`, `pz_`, `kt_`, `jr_`, `a9x_`, `jd_`, `mo_`, so they do not collide with the gameplay agent's `v5_*` or other ids. Missions use the shared `AV.mis` (lw_missions).
+- **Media:** none of the new worlds place films or media. Astro-9's Moss Quarter screen is generative canvas art.
+  **For the media agent:** music videos and posters (including the owner's Jungle Rave posters) can be mapped to venues by id (`jr_main`, `jr_cave`, `a9o_halo`, `mo_bounce` and others).
+- **Music:**
+  - Venues use `W41.register` with genre rotations.
+  - Jungle Rave's main stage uses `MU.jr_ztoned`, built from the owner's `chiang_mai` ZtonedApe songs.
+  - The 1990s NY radio (M2) includes the Stone Ape Band set. Earlier `w41_kit` rules avoided the old Stone Ape band set. **Owner to confirm** whether WAPE 97.3 should keep it.
+- **Graphics:** no shared materials are changed. All geometry uses `W41.builder` and `kit` batches.

@@ -225,6 +225,11 @@ function buildCube(size, steps, lsteps) {
   SK.rt = new THREE.WebGLCubeRenderTarget(size, { minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, generateMipmaps: false, format: THREE.RGBAFormat, type: HALF ? THREE.HalfFloatType : THREE.UnsignedByteType });
   SK.rt.texture.encoding = THREE.LinearEncoding;
   cubeCam = new THREE.CubeCamera(.1, 20, SK.rt);
+  /* master 4.0 fix (the sharp blue patch in the sky): r128 only refreshes a camera's world matrix inside render() when the camera has
+     no parent, and renderFace() renders CubeCamera's six child cameras directly (never cubeCam.update()). Their matrices stayed
+     identity, so all six faces held a copy of the -Z view; the +Y face then showed that copy's below-horizon half as a hard-edged
+     patch near the zenith. Compute the face cameras' matrices once (cubeCam never moves). */
+  cubeCam.updateMatrixWorld(true); SK.cubeCam = cubeCam;
   if (!cubeScene) {
     cubeScene = new THREE.Scene();
     SK.cubeScene = cubeScene; SK.cubeCam = cubeCam;      /* debug handles */

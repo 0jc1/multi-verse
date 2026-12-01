@@ -27,10 +27,14 @@ const shader = taps => ({
       gl_FragColor = vec4(col.rgb * (.35 + .65 * ao), col.a); }` });
 X.preBloom = X.preBloom || [];
 X.preBloom.push((C, rt, w, h, q) => { if (!want()) { S.on = false; return null } const taps = G4.preset() === 'Ultra' ? 16 : 10;
-  rt.depthTexture = new THREE.DepthTexture(w, h); rt.depthTexture.type = THREE.UnsignedIntType; rt.depthBuffer = true; if (C.renderTarget2) C.renderTarget2.depthTexture = null;
+  /* master 4.0 fix (black frame every 2nd frame on High): the composer ping-pongs renderTarget1 / renderTarget2, so the scene lands in
+     either one. BOTH need their own depth texture, and the pass samples the depth of the buffer it reads this frame (sampling the
+     target it is writing to was a feedback loop = a black frame). */
+  const dt = () => { const d = new THREE.DepthTexture(w, h); d.type = THREE.UnsignedIntType; return d };
+  rt.depthTexture = dt(); rt.depthBuffer = true; if (C.renderTarget2) { C.renderTarget2.depthTexture = dt(); C.renderTarget2.depthBuffer = true }
   const p = new THREE.ShaderPass(shader(taps)); p.material.extensions = { derivatives: true }; p.uniforms.tDepth.value = rt.depthTexture; p.uniforms.uRes.value.set(w, h);
   const ss = p.setSize ? p.setSize.bind(p) : null; p.setSize = (a, b) => { p.uniforms.uRes.value.set(a, b); if (ss) ss(a, b) };
-  const cam = AV.cam; const r0 = p.render.bind(p); p.render = function () { p.uniforms.uProj.value.copy(cam.projectionMatrix); p.uniforms.uProjInv.value.copy(cam.projectionMatrixInverse); return r0.apply(this, arguments) };
+  const cam = AV.cam; const r0 = p.render.bind(p); p.render = function (ren, wb, rb) { if (rb && rb.depthTexture) p.uniforms.tDepth.value = rb.depthTexture; p.uniforms.uProj.value.copy(cam.projectionMatrix); p.uniforms.uProjInv.value.copy(cam.projectionMatrixInverse); return r0.apply(this, arguments) };
   S.on = true; S.taps = taps; return p });
 /* rebuild the post chain when the preset or the world changes (High <-> Ultra share gfx.js's quality index, so force it) */
 let last = ''; const sync = () => { const k = G4.preset() + '|' + (AV.W && AV.W.id); if (k === last) return; last = k; try { if (X.active) X.debug().rebuild() } catch (e) { } };

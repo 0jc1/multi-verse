@@ -14,7 +14,7 @@
 'use strict';
 (function (AV) {
 const R = AV.R, scene = AV.scene, SUN = AV.SUN; if (!R || !scene) return;
-const G4 = AV.g4 = { WORLDS: {}, LOOK: {}, st: { world: null, ao: 0, shadowCasters: 0, ms: 0, done: true }, on: !/g4=0/.test(location.search) };
+const G4 = AV.g4 = { WORLDS: {}, LOOK: {}, st: { world: null, ao: 0, shadowCasters: 0, ms: 0, done: true }, on: !/g4=0/.test(location.search) && /engine=three/.test(location.search) };   /* master 4.0: G4 is Three-native; under ?engine=babylon the Babylon path (v4_surface) runs instead, never both */
 const PRESETS = G4.PRESETS = {
   Low: { shadow: 0, surf: 0, ao: 0, pr: 1, veg: .6 },
   Medium: { shadow: 1024, frustum: 40, surf: 512, ao: 1, pr: 1.15, veg: 1, shadowEvery: 2 },

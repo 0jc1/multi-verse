@@ -1,0 +1,382 @@
+[
+ {
+  "n": "setup: 1990s New York with Timeline B unlocked: page",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "setup: 1990s New York with Timeline B unlocked: in New York 1990s",
+  "pass": true,
+  "d": "new_york"
+ },
+ {
+  "n": "setup: 1990s New York with Timeline B unlocked: 1990 live ok",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "the Time Rift: cinematic shift to 1979: HQ door",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "the Time Rift: cinematic shift to 1979: rift offers 1979",
+  "pass": true,
+  "d": "🌀 The Time RiftA hum behind the HQ records. Some nights the city flickers into another decade.🌀 Timeline B — The Birth of Hip-Hop · South Bronx · 1979UNLOCKED · step into the rift.🌀 Shift to 1979🌀"
+ },
+ {
+  "n": "the Time Rift: cinematic shift to 1979: 1925 still locked",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "the Time Rift: cinematic shift to 1979: time-shift overlay plays",
+  "pass": true,
+  "d": "1988"
+ },
+ {
+  "n": "the Time Rift: cinematic shift to 1979: arrived in 1979",
+  "pass": true,
+  "d": "ny_1979"
+ },
+ {
+  "n": "the Time Rift: cinematic shift to 1979: era 1979",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "the Time Rift: cinematic shift to 1979: era atmosphere on",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "the Time Rift: cinematic shift to 1979: 1979 built without errors",
+  "pass": true,
+  "d": "{\"err\":null,\"stats\":{\"buildings\":4200,\"blocks\":510,\"meshes\":455,\"biz\":220,\"roads\":342,\"buildMs\":536,\"crowdNodes\":7435,\"live\":{\"ms\":139,\"T\":375,\"places\":55},\"visible\":149,\"live79\":{\"ms\":27,\"T\":333,\"places\":36}}}"
+ },
+ {
+  "n": "the Time Rift: cinematic shift to 1979: period landmarks only (no HQ, no Vault, no MCU Park)",
+  "pass": true,
+  "d": "empire_state,wtc,times_square,apollo,wall_st,washington_sq,record_row,statue_of_liberty,ellis,chelsea_piers,yankee,bronx_zoo,graffiti_yards,unisphere,dumbo,prospect,coney,stgeorge_ferry,whitehall,snug_harbor,chinatown_gate,little_italy,bushwick_walls,bedstuy_block,red_hook,gowanus,astoria,lic,jfk,lga,sedgwick_1520,rec_center,writers_bench,harlem_roof,lot_jam"
+ },
+ {
+  "n": "the Time Rift: cinematic shift to 1979: burned-out lots in the South Bronx",
+  "pass": true,
+  "d": "7"
+ },
+ {
+  "n": "the Time Rift: cinematic shift to 1979: gypsy cabs",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "navigable area: area",
+  "pass": true,
+  "d": "{\"navigable_m2\":4337262,\"buildings\":4200,\"blocks\":510,\"businesses\":220,\"lots\":7,\"live\":{\"ms\":27,\"T\":333,\"places\":36}}"
+ },
+ {
+  "n": "campaign 1: meet Mama Cedar, the rec room at 1520 Sedgwick: 9 chapters defined",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "campaign 1: meet Mama Cedar, the rec room at 1520 Sedgwick: mentors spawned",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "campaign 1: meet Mama Cedar, the rec room at 1520 Sedgwick: start ch.1",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "campaign 1: meet Mama Cedar, the rec room at 1520 Sedgwick: spot: Mama Cedar",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "campaign 1: meet Mama Cedar, the rec room at 1520 Sedgwick: 1520 Sedgwick door",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "campaign 1: meet Mama Cedar, the rec room at 1520 Sedgwick: in the rec room",
+  "pass": true,
+  "d": "[-496.5,-326]"
+ },
+ {
+  "n": "campaign 1: meet Mama Cedar, the rec room at 1520 Sedgwick: ch.1 complete",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "campaign 2-4: breaks, sound system, back-to-school jam: start ch.2",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "campaign 2-4: breaks, sound system, back-to-school jam: 12 break crates",
+  "pass": true,
+  "d": "12"
+ },
+ {
+  "n": "campaign 2-4: breaks, sound system, back-to-school jam: ch.2 complete",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "campaign 2-4: breaks, sound system, back-to-school jam: start ch.3",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "campaign 2-4: breaks, sound system, back-to-school jam: 3 gear parts",
+  "pass": true,
+  "d": "3"
+ },
+ {
+  "n": "campaign 2-4: breaks, sound system, back-to-school jam: ch.3 complete + memorabilia",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "campaign 2-4: breaks, sound system, back-to-school jam: start ch.4",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "campaign 2-4: breaks, sound system, back-to-school jam: decks",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "campaign 2-4: breaks, sound system, back-to-school jam: ch.4 complete",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "campaign 5: rock the mic in Cedar Park: start ch.5",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "campaign 5: rock the mic in Cedar Park: mic",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "campaign 5: rock the mic in Cedar Park: ch.5 complete",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "campaign 6-8: b-boys, writers, each one teach one: start ch.6",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "campaign 6-8: b-boys, writers, each one teach one: battle",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "campaign 6-8: b-boys, writers, each one teach one: ch.6 complete",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "campaign 6-8: b-boys, writers, each one teach one: start ch.7",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "campaign 6-8: b-boys, writers, each one teach one: bench",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "campaign 6-8: b-boys, writers, each one teach one: ch.7 complete",
+  "pass": true,
+  "d": "null"
+ },
+ {
+  "n": "campaign 6-8: b-boys, writers, each one teach one: start ch.8",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "campaign 6-8: b-boys, writers, each one teach one: teach",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "campaign 6-8: b-boys, writers, each one teach one: garden",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "campaign 6-8: b-boys, writers, each one teach one: ch.8 complete",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "campaign 9: the Cedar Park Jam unlocks Prohibition: start ch.9",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "campaign 9: the Cedar Park Jam unlocks Prohibition: lamp-post power",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "campaign 9: the Cedar Park Jam unlocks Prohibition: ch.9 complete",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "campaign 9: the Cedar Park Jam unlocks Prohibition: Timeline C unlocked",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "campaign 9: the Cedar Park Jam unlocks Prohibition: memorabilia: crew photo",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "Harlem rooftop + Apollo + flyers: roof def",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "Harlem rooftop + Apollo + flyers: fire escape",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "Harlem rooftop + Apollo + flyers: on the roof",
+  "pass": true,
+  "d": "18.0"
+ },
+ {
+  "n": "Harlem rooftop + Apollo + flyers: 10 flyers",
+  "pass": true,
+  "d": "10"
+ },
+ {
+  "n": "Harlem rooftop + Apollo + flyers: flyer set memorabilia",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "business coverage: businesses interactive >= 40 %",
+  "pass": true,
+  "d": "{\"total\":104,\"interactive\":104,\"pct\":100}"
+ },
+ {
+  "n": "business coverage: record shops to dig in",
+  "pass": true,
+  "d": "19"
+ },
+ {
+  "n": "the 1979 map: map open",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "the 1979 map: search finds 1520 Sedgwick",
+  "pass": true,
+  "d": "[\"1520 Sedgwick Avenue (the rec room)\"]"
+ },
+ {
+  "n": "the 1979 map: no 1990s HQ on the 1979 map",
+  "pass": true,
+  "d": "[]"
+ },
+ {
+  "n": "map close: closed",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "view sedgwick_ave: rendered",
+  "pass": true,
+  "d": "{\"fps\":60,\"calls\":211,\"tris\":1187478}"
+ },
+ {
+  "n": "view south_bronx_lots: rendered",
+  "pass": true,
+  "d": "{\"fps\":60,\"calls\":209,\"tris\":1349504}"
+ },
+ {
+  "n": "view bronx_el_train: rendered",
+  "pass": true,
+  "d": "{\"fps\":60,\"calls\":178,\"tris\":750997}"
+ },
+ {
+  "n": "view concourse: rendered",
+  "pass": true,
+  "d": "{\"fps\":60,\"calls\":144,\"tris\":1231186}"
+ },
+ {
+  "n": "view lot_jam_night: rendered",
+  "pass": true,
+  "d": "{\"fps\":59,\"calls\":201,\"tris\":1417168}"
+ },
+ {
+  "n": "view harlem_125th: rendered",
+  "pass": true,
+  "d": "{\"fps\":60,\"calls\":261,\"tris\":1084922}"
+ },
+ {
+  "n": "the phone booth: shift back to the 1990s: booth",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "the phone booth: shift back to the 1990s: overlay",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "the phone booth: shift back to the 1990s: back in 1993",
+  "pass": true,
+  "d": "new_york"
+ },
+ {
+  "n": "the phone booth: shift back to the 1990s: era overlay off",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "the phone booth: shift back to the 1990s: 1990 landmarks back",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "the phone booth: shift back to the 1990s: 1990 live ok",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "regression: the 1990s Vault interior is visible: inside",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "summary + no errors: summary",
+  "pass": true,
+  "d": "{\"area\":{\"navigable_m2\":4337262,\"buildings\":4200,\"blocks\":510,\"businesses\":220,\"lots\":7,\"live\":{\"ms\":27,\"T\":333,\"places\":36}},\"mem\":[\"The first Cedar Park sound system\",\"Cedar Park Jam, 1979 (the crew photo)\"],\"biz\":{\"total\":104,\"interactive\":104,\"pct\":100},\"fps_sedgwick_ave\":60,\"fps_south_bronx_lots\":60,\"fps_bronx_el_train\":60,\"fps_concourse\":60,\"fps_lot_jam_night\":59,\"fps_harlem_125th\":60}"
+ },
+ {
+  "n": "summary + no errors: no JS errors",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "no uncaught JS errors during the run",
+  "pass": true,
+  "d": ""
+ }
+]

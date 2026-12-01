@@ -254,3 +254,95 @@
 - **Cannabis:** the fictional rules allow it in the lounges (`LW.RULES.new_york`), although it was illegal in 1990s New York.
 - **Real names:** real landmarks appear as period scenery. Business names are fictional.
 - **Timelines B and C:** the Time Rift lists them but cannot take you there until those cities exist.
+
+
+## Milestone 3: New York 1979 — the Birth of Hip-Hop (Timeline B)
+
+- **World:** `ny_1979`. It is not listed in the travel guide. You reach it through the **Time Rift** at Apeverse HQ (1990s), which opens after the mission "The Time Rift". You leave through the glowing phone booth at the Cedar Community Center, which takes you back to 1993.
+- **Files:**
+  - `js/x50_newyork.js`: the era system and the 1979 world factory.
+  - `js/x50_timeshift.js`: the cinematic time shift, cross-era memorabilia and era atmosphere.
+  - `js/x50_ny79_live.js`: life, mentors and the campaign.
+  - `js/x50_ny_live.js`: the working rift gateways and the memorabilia shelf.
+
+### Measured (`suite_x50_m3.js`, **76 / 76**; results and screenshots in `docs/x50/m3/`)
+
+| | |
+|---|---|
+| Navigable area | **4,337,262 m²** (3 m grid; same five-borough footprint as the 1990s) |
+| Buildings / blocks / rubble lots | 4,200 / 510 / 7 |
+| Businesses with counters | 220 (named-business coverage 104 / 104, 100 %) |
+| Live layer | 333 interactions, 36 map places, built in 27 ms |
+| FPS (headless GPU, 1280×720) | 60 at Sedgwick Ave, the South Bronx lots, the Bronx el, the Concourse and Harlem 125th St · 59 at the Lot jam at night |
+
+### Time shift (both directions)
+
+- **Not a portal.** The time shift is a full-screen sequence: VHS static, the year counter rolling (1993 → 1979 → 1993), a colour wash in the destination's grade and a filtered whoosh. The world loads while the screen is covered.
+- **Era atmosphere.** Each era has its own layer: 1979 uses warm film grain and a vignette; 1925 (ready for M4) uses sepia and flicker.
+- **Memorabilia.** Memorabilia from every era is stored in `S.x50mem` and shown on the Apeverse HQ memorabilia shelf.
+
+### The 1979 city (same geography, a different era)
+
+- **Landmarks.** The era filter removes Apeverse HQ, The Vault, Pier 96, Queens Street Market and MCU Park. Period sites are added:
+  - **1520 Sedgwick Avenue:** a tall brick apartment block with a community room.
+  - **Cedar Park:** across the avenue.
+  - **The Cedar Community Center:** with a basketball court.
+  - **The Writers' Bench:** at 149th St.
+  - **A Harlem rooftop:** for DJ sessions.
+  - **The Lot:** a rubble lot turned into a community garden and jam spot.
+- **Decay.** In the South Bronx, Morrisania, Hunts Point, Bushwick, Brownsville and East New York, some tenements are burned out (boarded or black windows, soot). Some blocks are rubble lots: walkable, fenced, with a burnt wall.
+- **Storefronts.** Signs use 1970s colours: Disco Inferno Records, Bronx Breaks Exchange, Shell Toe Shoes, Bronx Stereo & Electronics, The Glitter Box (disco), Pinball Palace and others.
+- **Transport:**
+  - **The Bronx el:** with a moving train of graffiti whole cars.
+  - **Graffiti trains:** in the yards.
+  - **Gypsy cabs:** with a hand-written CAR SERVICE card.
+  - **Traffic:** 1970s colours (the `us79` fleet).
+- **Radio:** WBRK 1979, built from the owner's OG Turntablists set. Venue music is genre-based: funk and breaks at the jams, disco at The Glitter Box, amateur night at the Apollo.
+
+### The Cedar Park Crew (story campaign, 9 chapters)
+
+**Mentors.** All mentors are fictional and inspired by the era. The game uses no real names, faces, voices or recordings.
+- **Mama Cedar:** community organiser.
+- **DJ Thunderfoot:** breaks on two copies.
+- **MC Starchild:** the first MCs.
+- **Pop-Lock Pete:** b-boy.
+- **Tag Saint:** writer.
+- **Little Kev:** a kid at the center.
+
+**Chapters**
+1. **Summer of '79:** meet Mama Cedar, then go down to the community room at 1520 Sedgwick.
+2. **Digging for Breaks:** find 3 records with a drum break.
+3. **The Sound System:** speaker columns from Hunts Point, a power amp from Fordham, two turntables and a mixer from a Harlem pawn shop.
+4. **Back to School Jam:** juggle the break on two copies in the rec room (rhythm game).
+5. **Rock the Mic:** in Cedar Park.
+6. **Battle of the B-Boys:** "moves, not fists".
+7. **The Writers' Bench:** then paint 3 pieces on the el, in the yards and on the walls.
+8. **Each One Teach One:** teach Little Kev to scratch, then help in the community garden. Knowledge is the fifth element.
+9. **The Cedar Park Jam:** power from the park lamp post, the decks and the MCs. This unlocks **Timeline C (Prohibition)**.
+
+**Activities and collectibles**
+- **Collectibles:** 12 break records (fictional titles), 3 sound-system parts and 10 hand-drawn party flyers.
+- **Memorabilia:** the first Cedar Park sound system, the crew photo and the complete flyer set.
+- **Jams:** a jam moves between the rec room, Cedar Park, the Lot, the Harlem rooftop and the community center every three game hours. The map pin follows it.
+- **Elsewhere:** Apollo amateur night, crate digging in the record shops, the rooftop session, hoops, and 70s-palette crowds and dancers.
+
+### Fixes in shared or earlier code
+
+- **The Vault (M2) was invisible.** The 1990s live layer never flushed its builder batch, so the Vault walls, floor and props were never added. Now flushed; a screenshot is in `docs/x50/m3/x50m3_vault_1990_fixed.png`.
+- **Memorabilia storage.** It first used `S.mem`, which `chat.js` already uses for NPC memory. It now uses `S.x50mem`.
+- **`js/w41_kit.js`:** `W41.karaoke({auto:1})` skips the song list. Rhythm games played over the venue music (DJ juggling, b-boy battles, cutting contests) use it. Default behaviour is unchanged.
+- **Sedgwick Avenue, Cedar Park and the 1979 arrival** were moved a few metres onto land; they had been on the Harlem River edge.
+
+### Historical notes
+
+- **1520 Sedgwick Avenue** is widely credited as the birthplace of hip-hop. The back-to-school party in its community room was in August 1973.
+- **The setting:** jams in Cedar Park and in parks and rec rooms across the Bronx, breaking on cardboard, the Writers' Bench at 149th St–Grand Concourse, whole-car graffiti on the IRT, and burned-out blocks in the South Bronx at the end of the 1970s. The game sets these in a generic "summer of '79" without depicting real people.
+- **The Apollo:** amateur nights have run since the 1930s.
+
+### Known limitations
+
+- **Interiors:** the rec room is a teleport interior. It shares its closed-off island footprint with the 1990s Vault, which is a different world, so they do not collide.
+- **Transport:** the Bronx el cannot be boarded. There is no 1979 subway fast travel; use gypsy cabs or walk.
+- **Vehicle models:** traffic uses period colours on the shared models. The body shapes are not 1970s cars.
+- **Scale:** the map is compressed like the 1990s city. Positions follow the illustrated map, not GIS data.
+- **Music:** there are no real 1970s break recordings. The radio uses the owner's turntable set, and the break titles are fictional.

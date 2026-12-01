@@ -69,12 +69,12 @@ function chiangMai(W) {
   let capDay = -1; PX.capTick = () => { const d = AV.S.day; if (d === capDay || !W41 || !W41.venues.cm_pineapple_express) return; capDay = d; const ev = W41.tonight(W41.venues.cm_pineapple_express), c = cv.getContext('2d'); c.clearRect(0, 0, 1024, 64); c.fillStyle = 'rgba(10,6,24,.75)'; c.fillRect(0, 0, 1024, 64); c.fillStyle = '#ffd23a'; c.font = 'bold 30px "Arial Black",Impact,sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('PINEAPPLE EXPRESS PRESENTS · ' + String(W41.say(ev.title || '')).toUpperCase() + ' · ' + W41.genreName(ev.genre).toUpperCase(), 512, 34); ct.needsUpdate = true };
   PX.capTick();
   /* Nuni's bar: white inside walls + TV on the left wall */
-  const NB = { x0: 40.5, x1: 52.5, z0: 49.7, z1: 61.7 }, wm = AV.std(0xf2f0ea, .85), h = 4.25;
+  const NB = { x0: 40.5, x1: 52.5, z0: 49.7, z1: 61.7 }, h = 4.25, wm = new THREE.MeshStandardMaterial({ color: 0xf4f2ec, roughness: .9 }); wm.userData.g4skip = 1;   /* flat white paint: G4 would give pale walls its old-plaster texture */
   AV.mk(AV.G.box, wm, NB.x0 + .345, h / 2, (NB.z0 + NB.z1) / 2, .02, h - .05, NB.z1 - NB.z0 - .64, g, false);
   AV.mk(AV.G.box, wm, NB.x1 - .345, h / 2, (NB.z0 + NB.z1) / 2, .02, h - .05, NB.z1 - NB.z0 - .64, g, false);
   AV.mk(AV.G.box, wm, (NB.x0 + NB.x1) / 2, h / 2, NB.z1 - .345, NB.x1 - NB.x0 - .7, h - .05, .02, g, false);
   for (const sx of [NB.x0 + 1.6 / 2 + .15, NB.x1 - 1.6 / 2 - .15]) AV.mk(AV.G.box, wm, sx, 1.5, NB.z0 + .335, 1.3, 2.95, .02, g, false);   /* inside of the front wall, both sides of the door */
-  NUNI = V.add(g, { id: 'nuni_tv', x: NB.x0 + .38, y: 2.45, z: 55.9, rotY: Math.PI / 2, w: 3.2, h: 1.8, items: POOL.mv(), name: "Nuni's bar TV", audio: { near: 2.5, far: 8, prio: 1.4 }, glow: 0xff4ad2, maxD: 60 });
+  NUNI = V.add(g, { id: 'nuni_tv', x: NB.x0 + .38, y: 2.45, z: 55.9, rotY: Math.PI / 2, w: 3.2, h: 1.8, items: POOL.mv(), name: "Nuni's bar TV", audio: { near: 4, far: 12, prio: 1.4 }, glow: 0xff4ad2, maxD: 60 });
   NUNI.kar = null;
 }
 /* ---------- karaoke on Nuni's TV ---------- */
@@ -100,6 +100,6 @@ function hookYield() { const OG = AV.ogt; if (!OG || OG.__m5k) return; const y0 
 let karFilled = false; function karSongs() { const MU = AV.MUSIC; if (karFilled || !MU || !MU.m5_ztonedape || !MU.w41_karaoke) return; karFilled = true; const have = new Set(MU.w41_karaoke.tracks.map(t => t.file)); for (const t of MU.m5_ztonedape.tracks) if (!have.has(t.file)) MU.w41_karaoke.tracks.push({ file: t.file, title: t.title + ' (music video)' }) }
 
 const pe = AV.onWorldEnter; AV.onWorldEnter = function (W) { if (pe) pe(W); NUNI = PX = null; M5.karaoke = false; if (!W || !W.group) return; setTimeout(() => { if (AV.W === W) placeWorld(W) }, 60) };
-let acc = 0; AV.frameFns.push(dt => { if (!AV.W) return; acc += dt; if (acc < .2) return; acc = 0; hookYield(); karSongs(); karTick(); if (PX && PX.capTick) PX.capTick() });
+let lastT = 0; AV.frameFns.push(() => { if (!AV.W) return; const now = performance.now(); if (now - lastT < 200) return; lastT = now; hookYield(); karSongs(); karTick(); if (PX && PX.capTick) PX.capTick() });
 PL.state = () => ({ placed: PL.made.filter(m => m.W === AV.W).map(m => ({ kind: m.kind, x: +m.x.toFixed(1), z: +m.z.toFixed(1), items: m.scr.items.length })), px: !!PX, nuni: !!NUNI, karaoke: M5.karaoke, noSpot: PL.stats.noSpot });
 })(window.AV);

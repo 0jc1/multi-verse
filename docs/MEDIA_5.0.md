@@ -178,12 +178,38 @@ Small edits to shared files:
 
 ## 3. Tests
 
-RESULTS_PLACEHOLDER
+- **Suite:** `tools/tests/suite_m5.js`, run headless through `gpu_queue.ps1` (SwiftShader, below-normal priority, test port 8124).
+- **Final full run: 60 / 60 passed.** Report in `docs/shots_media5/results_full.md`.
+- **Chiang Mai re-check after the reserved-plot fix: all passed** (`docs/shots_media5/results_chiangmai_recheck.md`). This was not re-run as a full suite: the fix only affects Chiang Mai.
+- **Screenshots:** `docs/shots_media5/`, all reviewed by eye.
+
+| Area | Result |
+|---|---|
+| Library | catalogue 193 entries; library film reachable with range requests; 8 playlists from the library (house 3, dub mix 1, hip-hop mix 1, experimental 1, ZtonedApe 26, jazz-hop 6, psychedelic 11, xmas 1) |
+| V2 tempo | decoded 1174.5 s; 77 windows; 74-108 BPM (median-smoothed mean 90). It is not constant. |
+| Volume | music −8.6 dBFS peak at the Ape Town arrival (after the leveller); mute → silent plus badge and saved; low music volume → badge, and a click restores 80 %; Master / Video / Mute in settings |
+| Billboards | Ape Town: 3 placed, live at 32 m (not only up close). Screenshot: the Oktavia promo near Finca Snacks. |
+| Cinema | trailer loop moving before any ticket; box office lists the full movie and Star Bros; ticket paid; seat → the **full film plays on the big screen**, the film owns the sound (−11.3 dBFS); seeks to 30:00, pause, progress saved, resume at the saved time, fullscreen view, back to the loop |
+| Pineapple Express | screen behind the booth plays music videos; the venue music stays in charge |
+| Nuni's bar | white walls; the TV plays with sound inside the bar (mixer dominant); 31 karaoke songs; karaoke takes over (OG venues yield, TV sound off), then hands back. The kiosk and 7-ELEVAPE stores are no longer inside the bar (kiosk at (36, 64), 5 stores elsewhere). |
+| Club Graviton | the wall plays only music videos and animation; videos of the old world released after travel |
+| Guide | hip-hop filter lists the 3 OG venues; cinema screenings listed; "Travel" to the Amsterdam block party → arrives, with the GPS route "Ferry, then Wharf Block Party" |
+| Performance | at most 5 decoders; videos created/released 9/9 over the run (portal release works); about 75 rate-limited texture uploads |
+| JS errors | none |
+
+**FPS:** the runs are software-rendered (1-2 FPS) and say nothing about speed. **The Iris Xe laptop has not been measured yet**; next step: `run_tests.ps1 -Gpu` with a screen-heavy walk.
+
+**Bugs found and fixed along the way:**
+- **Videos stuck at "loading":** the browser allows 6 HTTP/1.1 connections per host, and every playing video held an open-ended range response. Both local servers (`tools/serve.ps1`, `tools/tests/run_tests.mjs` → `serve.mjs`) now answer `bytes=N-` with 8 MB chunks. **This also matters for the master build's server.**
+- **Kiosk and stores inside Nuni's bar** (existing bug): the ApeMart Express roll-out kiosk and a 7-ELEVAPE store were placed by world-enter hooks that ran before the 4.1 hook declared its reserved plots. `w41_kit.js` now applies `W41.noLotEarly` (defined in `w41_cm.js`) **before** the rest of the enter chain.
+- **G4 textured the white wall panels as old plaster:** they now use their own material with `userData.g4skip`.
 
 ## 4. Integration
 - **Shared files touched:**
   - `js/audio.js` and `js/audio2.js`: 3 one-token edits;
-  - `js/og_turntablists.js`;
+  - `js/og_turntablists.js`: the yieldTo hook and the tempo map; `data/ogt_tempo.js` is new;
+  - `js/w41_kit.js` and `js/w41_cm.js` (4.1, city builder): reserved plots applied early, 3 lines;
+  - `tools/serve.ps1` and `tools/tests/run_tests.mjs`: 8 MB range chunks;
   - `index.html`: script tags after `w41_cm.js`, and `data/media_catalog.js` after `data/films.js`;
   - `.gitignore`.
 - **Other 5.0 agents** (read-only check, 2026-12-01; none has committed yet):
@@ -208,4 +234,6 @@ RESULTS_PLACEHOLDER
 - Museum / gallery / projection-mapping installations.
 - Drive-in and rooftop cinemas.
 - A festival screening programme.
+- **Screen visibility:** it uses the camera frustum only, not occlusion, so a screen behind a building still decodes when it is in view direction and range. That's fine at the 5-decoder cap; ray-checks are a later optimisation.
+- **Iris Xe FPS:** not measured with many screens.
 - Funk / soul / Thai recordings: none exist in the library, so those 4.1 nights stay procedural. That's an honest gap: the owner would need to supply such recordings.

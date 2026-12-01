@@ -205,7 +205,8 @@ AV.isFree = function (W, x, z, m) { const nl = W && W.noLot; if (nl) for (const 
 
 /* ======================= per-frame + world hooks ======================= */
 AV.frameFns.push(dt => { if (!AV.W || !AV.running) return; try { W41.musicTick(); W41.discoverTick() } catch (e) { if (!W41._warned) { W41._warned = 1; console.warn('w41', e) } } });
-{ const pe = AV.onWorldEnter; AV.onWorldEnter = function (W) { if (pe) pe(W); cur = null; curKey = ''; sticky = null; if (!W) return; const h = W41.worldHooks[W.id]; if (!h) return;
+{ const pe = AV.onWorldEnter; AV.onWorldEnter = function (W) { const nl0 = W && W41.noLotEarly && W41.noLotEarly[W.id]; if (nl0) W.noLot = (W.noLot || []).concat(nl0);   /* 5.0: reserved 4.1 plots exist BEFORE the rest of the enter chain places kiosks and stores (they had landed inside Nuni's bar) */
+  if (pe) pe(W); cur = null; curKey = ''; sticky = null; if (!W) return; const h = W41.worldHooks[W.id]; if (!h) return;
   W.upd.push(pinVenue); const t0 = performance.now(); try { h(W); W41.stats.built[W.id] = { ms: Math.round(performance.now() - t0) } } catch (e) { console.error('w41 build', W.id, e); W41.stats.built[W.id] = { err: String(e && e.message || e) } }
   const s = st(); for (const v of W41.list(W.id)) if (v.kind !== 'hidden' || s.found[v.id]) addPlace(W, v); W41.stats.found = Object.keys(s.found).length } }
 })(window.AV);

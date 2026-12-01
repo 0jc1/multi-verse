@@ -23,6 +23,8 @@ const RG = { alley: [-31.6, -29.2], yard: { x0: 18.4, x1: 42.6, z0: -42.6, z1: -
 const BS = { door: [167.9, -34.75], room: { x0: 292, x1: 308, z0: 120, z1: 142 } };
 const MB = { clear: { x0: 291, x1: 308, z0: -112, z1: -88 } };
 const inR = (r, x, z) => x > r.x0 && x < r.x1 && z > r.z0 && z < r.z1;
+const NOLOT = [[199.5, 233.5, -50.5, -18.6], [211.5, 216.8, -18.6, -5.4], [40.3, 52.7, 47.4, 62], [6, 42.8, -42.8, -19.2], [158.5, 170.5, -40.5, -29.5], [290, 310, 118, 144], [288, 310, -114, -40]];
+W41.noLotEarly = Object.assign(W41.noLotEarly || {}, { chiang_mai: NOLOT });   /* 5.0: applied by w41_kit before the other world-enter hooks */
 
 /* ---------- plan for world_chiang_mai.js (called at the start of every Chiang Mai build) ---------- */
 W41.cmPlan = () => { plan.gaps = []; return {
@@ -102,7 +104,7 @@ function drawWoodSign(t1, t2, bg, fg) { return (c, W, H) => { c.fillStyle = bg; 
 W41.worldHooks.chiang_mai = function (W) {
   const T = (x, z, r, label, fn, show) => { const t = { x, z, r, label, fn, show }; W.T.push(t); return t };
   const anim = []; W.upd.push((dt, t) => { for (const f of anim) f(dt, t || AV.now()) });
-  W.noLot = (W.noLot || []).concat([[199.5, 233.5, -50.5, -18.6], [211.5, 216.8, -18.6, -5.4], [40.3, 52.7, 47.4, 62], [6, 42.8, -42.8, -19.2], [158.5, 170.5, -40.5, -29.5], [290, 310, 118, 144], [288, 310, -114, -40]]);
+  if (!(W.noLot || []).some(r => r === NOLOT[2])) W.noLot = (W.noLot || []).concat(NOLOT);
   buildPineapple(W, T, anim); buildLeafCafe(W, T); buildNuni(W, T, anim); buildIrie(W, T); buildBasement(W, T, anim); buildMoonbeam(W, T, anim);
   W41.stats.cm = { cols: W.cols.length, T: W.T.length, gaps: plan.gaps.length } };
 

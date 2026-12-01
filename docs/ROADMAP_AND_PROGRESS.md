@@ -11,6 +11,19 @@ This is the persistent progress report. Every development session appends to the
 - If a task is blocked, document it here and move on to the next independent priority.
 - Mark every FPS figure as either **cloud** (container, software or virtual GPU) or **Iris Xe laptop** (the owner's machine). They are not comparable.
 
+## 5.0 Media (branch `apeverse-5.0-media`, worktree `apeverse-media-wt`, port 8112)
+
+**Milestone 1 done.** The owner's Desktopapeverse library is catalogued and hard-linked: 130 files, 15.35 GB, no copies. Also built:
+- the sound badge, plus master and video volume and the priority mixer;
+- continuous video screens;
+- the full-film cinema (box office, seat, full movie, saved progress, fullscreen);
+- Pineapple Express and Nuni's screens, with karaoke;
+- billboards in 4 worlds;
+- the Entertainment Guide (F2);
+- the measured tempo map of the V2 set.
+
+Details, test results and the integration notes are in `docs/MEDIA_5.0.md`; the catalogue is in `docs/MEDIA_CATALOG_5.0.md`.
+
 ## 4.0 MASTER INTEGRATION (branch `apeverse-4.0-master`, worktree `apeverse-master-wt`, port 8115)
 
 **Status: READY: one playable build** with gameplay (Lila, Lucy, Ape Town life), G4 graphics, 4.1 Chiang Mai venues and the OG Turntablists music. Three.js is the default renderer; Babylon is available with `?engine=babylon`. Full report, fixes, test results and remaining bugs: `docs/MASTER_INTEGRATION_40.md`.
@@ -153,6 +166,7 @@ These are not in git, so a clone or cloud environment does not have them:
 | `assets/maps/` (16 PNG) | 65 MB | illustrated city maps (T map) | T map falls back to the drawn map |
 | `assets/models/quaternius/{flower_group,mushroom_b,twisted_tree_a}.glb` | 8 MB | CC0 models | procedural fallbacks |
 | `assets/music/og_turntablists/` (1) | 34 MB | hard link to the owner's Serato Recording 22 (OG Turntablists) | venues + TURNTABLISM FM silent |
+| `assets/library/` (127) | 15.3 GB | hard links to `Desktopapeverse` (`node tools/link_local_assets.mjs --library`) | screens show the animated card, the box office says not on this machine, playlists fall back |
 | `local/`, `exports/` | | audio library catalogue, GLB exports | not needed |
 
 Nothing here blocks building or testing. Never add the owner's films or music to the public repo without the owner's explicit decision.
@@ -208,3 +222,4 @@ Nothing here blocks building or testing. Never add the owner's films or music to
     - Handoff: `docs/G4_INTEGRATION.md`. **READY FOR MASTER INTEGRATION.**
 - **2026-12-01** (laptop, 4.0 Music, branch `apeverse-4.0-music`, port 8110): OG Turntablists - the owner's scratch set (Serato Recording 22, 40:12, uncut, hard-linked not copied) at The Crate Cellar / Wharf Block Party / Rooftop Orbit Sessions + a tent at every festival; DJ scratch / crossfader / MC / hype-man / b-girl animation; HRTF spatial audio + club reverb + world-music ducking; kick-reactive lights and crowd; TURNTABLISM FM car radio (+ other playlists as stations); per-venue / per-station position memory. `suite_ogt` 63/63 (cloud-style SwiftShader run on the laptop, ~1-2 FPS: correctness only, no FPS claim); screenshots `docs/shots_music/suite_ogt/`. Not yet measured: FPS on the Iris Xe GPU with a full stage + crowd.
 - **2026-12-01** (laptop, MASTER INTEGRATION 4.0, branch `apeverse-4.0-master`, port 8115): merged gameplay → G4 → 4.1 → music. Fixed: sky cube faces (blue patch, every world), High black frame every 2nd frame (SSAO), overlapping music (OGT crossfade + duplicate set), Babylon watchdog stall false-positive. Media hard-linked (2.9 GB, no copies); Serato **V2** linked. Desktop media folder recorded (`C:UsersAlejoDesktopapeverse`). Open: departed-world memory (bounded plateau ~0.9 GB), Babylon teal floor. Details: `docs/MASTER_INTEGRATION_40.md`.
+- **2026-12-01** (laptop, 5.0 Media M1, branch `apeverse-5.0-media`, port 8112): catalogued the owner's media library and hard-linked it (`tools/media_catalog.mjs`, `tools/link_local_assets.mjs`). Found two causes of quiet music: the 0.55 music gain, and the DJ booth master fader being the saved global volume. Added the leveller, the badge, the Master and Video sliders, and the priority mixer with hysteresis. Built continuous screens (shared decoders, LOD uploads, timeline memory), the full-film cinema, Pineapple Express and Nuni screens with karaoke, billboards, and the Guide. The test servers now chunk open-ended ranges to 8 MB (6-connection limit). V2 tempo map: 74-108 BPM, mean 90. Tests: `docs/MEDIA_5.0.md`. FPS on the Iris Xe laptop is not measured yet (SwiftShader runs only).

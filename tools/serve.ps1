@@ -39,7 +39,7 @@ $handler = {
       $len = $fs.Length; $start = [int64]0; $end = $len - 1
       $range = $req.Headers['Range']
       if ($range -and $range -match 'bytes=(\d*)-(\d*)') {
-        if ($Matches[1] -ne '') { $start = [int64]$Matches[1]; if ($Matches[2] -ne '') { $end = [Math]::Min([int64]$Matches[2], $len - 1) } }
+        if ($Matches[1] -ne '') { $start = [int64]$Matches[1]; if ($Matches[2] -ne '') { $end = [Math]::Min([int64]$Matches[2], $len - 1) } else { $end = [Math]::Min($len - 1, $start + 8388607) } }   # 5.0: open-ended ranges get 8 MB chunks (6 connections per host)
         elseif ($Matches[2] -ne '') { $start = [Math]::Max([int64]0, $len - [int64]$Matches[2]) }
         if ($start -gt $end -or $start -ge $len) { $res.StatusCode = 416; $res.AddHeader('Content-Range', "bytes */$len"); return }
         $res.StatusCode = 206; $res.AddHeader('Content-Range', "bytes $start-$end/$len")

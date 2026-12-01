@@ -30,7 +30,9 @@ function initOut() {
     a.tone.disconnect(); a.tone.connect(comp); comp.connect(make); make.connect(vol); vol.connect(lim); lim.connect(c.destination);
     const vb = c.createGain(); vb.connect(a.tone);   /* video & cinema bus (own volume), mixed before the leveller like everything else */
     const an = c.createAnalyser(); an.fftSize = 2048; lim.connect(an);
-    out = { comp, make, vol, lim, an, buf: new Float32Array(2048) }; M5.videoBus = vb; a.MUSIC_GAIN = .8; a.applyVol(); M5.applyVol(); return true;
+    out = { comp, make, vol, lim, an, buf: new Float32Array(2048) }; M5.videoBus = vb; a.MUSIC_GAIN = .8;
+    const av0 = a.applyVol; a.applyVol = function () { const r = av0.apply(this, arguments); try { M5.applyVol() } catch (e) { } return r };   /* every volume change (DJ booth fader, M, settings) refreshes the badge */
+    a.applyVol(); return true;
   } catch (e) { console.warn('m5 output stage', e); return false }
 }
 M5.applyVol = function () { const S = set(), a = A(); if (!out || !a || !a.ctx) return; const t = a.ctx.currentTime; out.vol.gain.setTargetAtTime(a.mute ? 0 : clamp(S.vmaster, 0, 1.5), t, .05); M5.videoBus.gain.setTargetAtTime(clamp(S.vvid, 0, 1.5), t, .05); badge() };

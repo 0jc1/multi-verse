@@ -101,3 +101,17 @@ Tested with `suite_v4_look`, the same 6 views, Iris Xe laptop, Medium preset, GP
   - Recovered: the 3.1 and 3.2 work was all committed and pushed, so nothing was lost. Servers restarted.
   - 4.0 branch created (3.1 + 3.2).
   - Lucy demo; Poly Haven props + surface materials + PBR maps in the mirror; asset shopping list.
+
+## Test results (2026-12-01; headless from the owner's background-testing rule on)
+
+| Suite | Result | Notes |
+|---|---|---|
+| `suite_v4_lucy` | 37 / 37 | All 12 demo steps complete through real game actions; no JS errors. |
+| `suite_v4_look` before | 13 / 13 | Median 35 FPS (laptop, Medium). |
+| `suite_v4_look` after | 13 / 13 | Median 30 FPS. |
+| Texture-leak check (4 min standing still) | 33 / 33 | Before the fix: froze at 2:16. |
+
+**Open issue: Lucy's human form is not yet confirmed on screen.**
+- It is spawned, follows you and hides while driving, by the checks.
+- It no longer renders as exploded shards: its packed vertex data is now converted the way `gta_people.js` does it.
+- But the screenshots taken outside the starter flat do not show her yet. Next: check her placement and scale.

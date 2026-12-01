@@ -157,9 +157,13 @@ function notice(msg) { let n = document.getElementById('babNotice'); if (!n) { n
 BB.note = msg => notice(msg);
 function fallback(why) { if (!BB.on && BB.fellBack) return; BB.fellBack = why; BB.setOn(false); console.warn('[Apeverse] Babylon off: ' + why); notice('Babylon renderer switched off (' + why + '). The game continues with the stable renderer.') }
 function blank() { try { const c = document.createElement('canvas'); c.width = 32; c.height = 18; const g = c.getContext('2d'); g.drawImage(cv, 0, 0, 32, 18); const d = g.getImageData(0, 0, 32, 18).data; let s = 0, s2 = 0; const n = d.length / 4; for (let i = 0; i < d.length; i += 4) { const v = (d[i] + d[i + 1] + d[i + 2]) / 3; s += v; s2 += v * v } const m = s / n, sd = Math.sqrt(Math.max(0, s2 / n - m * m)); return m < 3 || sd < 1.5 } catch (e) { return false } }
-function watchdog() { let lastF = BB.frames, lastT = performance.now(), blanks = 0; const iv = setInterval(() => { if (!BB.on) return; if (!AV.running || document.hidden) { lastF = BB.frames; lastT = performance.now(); return }
-    const now = performance.now(), fps = (BB.frames - lastF) * 1000 / (now - lastT); lastF = BB.frames; lastT = now; BB.stats.babFps = Math.round(fps);
-    const fade = document.getElementById('fade'), covered = fade && +fade.style.opacity > .2; if (fps < 1 && (AV.fps || 0) > 5 && !covered) return fallback('no frames were being drawn');   /* the game loop runs but Babylon does not */
+function watchdog() { let lastF = BB.frames, lastT = performance.now(), blanks = 0, dead = 0; const iv = setInterval(() => { if (!BB.on) return; if (!AV.running || document.hidden) { lastF = BB.frames; lastT = performance.now(); dead = 0; return }
+    const now = performance.now(), span = now - lastT, fps = (BB.frames - lastF) * 1000 / span; lastF = BB.frames; lastT = now; BB.stats.babFps = Math.round(fps);
+    /* master 4.0 (Babylon switched off after ~13 portal trips): a long main-thread stall (Babylon compiling a new world's materials
+       after the fade lifts) starves this timer too and looked like one window with no frames, while AV.fps was still the smoothed
+       pre-stall value. A starved window is a stall, not a dead renderer; a dead one has to stay dead for 3 normal windows (6 s). */
+    if (span > 3500) { BB.stats.stalls = (BB.stats.stalls || 0) + 1; BB.stats.longestStall = Math.max(BB.stats.longestStall || 0, Math.round(span)); dead = 0; return }
+    const fade = document.getElementById('fade'), covered = fade && +fade.style.opacity > .2; if (fps < 1 && (AV.fps || 0) > 5 && !covered) { if (++dead >= 3) return fallback('no frames were being drawn') } else dead = 0;   /* the game loop runs but Babylon does not */
     if (!covered && blank()) { if (++blanks >= 3) return fallback('the picture stayed black') } else blanks = 0 }, 2000); BB._wd = iv }
 /* 4.0 LEAK FIX: NPC status lines and speech bubbles replace their canvas texture every few seconds (old one disposed in Three). The mirror kept
    every old Babylon DynamicTexture + the sprite material made for it until the next world change: ~1 new 512x72 texture every 2 s in Ape

@@ -29,7 +29,7 @@ wrap.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagatio
 const placeOf = p => Array.isArray(p) ? { id: p[0], name: [p[1], p[2] || p[1]], x: +p[3], z: +p[4] } : p && { id: p.id, name: Array.isArray(p.name) ? p.name : [p.name || p.id, p.name || p.id], x: +p.x, z: +p.z };
 MM.places = () => ((AV.W && AV.W.places) || []).map(placeOf).filter(p => p && isFinite(p.x) && isFinite(p.z));
 function bounds(W) {
-  let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; const add = (x, z) => { if (!isFinite(x) || !isFinite(z)) return; x0 = Math.min(x0, x); x1 = Math.max(x1, x); z0 = Math.min(z0, z); z1 = Math.max(z1, z) };
+  let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; const add = (x, z) => { if (!isFinite(x) || !isFinite(z) || (W.mapIgnore && W.mapIgnore(x, z))) return;   /* 5.0: far-away interior rooms (caves, dive sites) stay off the map bounds */ x0 = Math.min(x0, x); x1 = Math.max(x1, x); z0 = Math.min(z0, z); z1 = Math.max(z1, z) };
   W.cols.forEach(c => { add(c[0], c[2]); add(c[1], c[3]) }); MM.places().forEach(p => add(p.x, p.z)); W.T.forEach(t => add(t.x, t.z)); Object.values(W.arrivals || {}).forEach(a => add(a.x, a.z)); add(AV.P.x, AV.P.z);
   const cxm = (x0 + x1) / 2 || 0, czm = (z0 + z1) / 2 || 0;   // probe the walkable surface outwards from the middle
   for (let k = 0; k < 32; k++) { const a = k / 32 * TAU; let last = null; for (let r = 0; r < (W.mapProbe || 760); r += 6) { const x = cxm + Math.cos(a) * r, z = czm + Math.sin(a) * r; if (W.surface(x, z) !== null) last = [x, z] } if (last) add(last[0], last[1]) }

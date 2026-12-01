@@ -89,7 +89,7 @@ DEF.build = function (ctx) { const t0 = performance.now(), terr0 = AV.terrain, w
     PLc('kt50_aoleuk', 'Ao Leuk', 'Ao Leuk', 522, 212), PLc('kt50_shark', 'Shark Bay', 'Shark Bay', 432, 496), PLc('kt50_freedom', 'Freedom Bay', 'Freedom Bay', 298, 606), PLc('kt50_suwan', 'John-Suwan Viewpoint', 'Mirador John-Suwan', 240, 662),
     PLc('kt50_chalok', 'Chalok Baan Kao', 'Chalok Baan Kao', 150, 555), PLc('kt50_ridge', 'Jungle Ridge viewpoint', 'Mirador de la cresta', 300, -300), PLc('kt50_yoga', 'Ocean Breath Yoga', 'Ocean Breath Yoga', 108, 300)]);
   W.arrivals = Object.assign({}, W.arrivals, { home: { x: 14, z: 214, yaw: Math.PI / 2 }, maehaad: { x: 30, z: 196, yaw: 0 } }); const S = AV.S; if (S.kt50 && S.kt50.spawn) W.defaultArrival = 'home';
-  W.fog = [110, 760]; W.mapLimit = 2400; W.mapProbe = 1200; W.mapOwnLabels = true; W.mapLand = [COAST]; W.era = 0;
+  W.fog = [110, 760]; W.mapIgnore = x => x > 1300; W.mapLimit = 2000; W.mapProbe = 1200; W.mapOwnLabels = true; W.mapLand = [COAST]; W.era = 0;
   W.mapDistricts = [['SAIREE', -10, -40], ['MAE HAAD', 40, 250], ['CHALOK', 160, 540], ['TANOTE', 440, -250], ['SHARK BAY', 420, 470], ['MANGO BAY', 190, -760], ['JUNGLE RIDGE', 300, -200], ['AO LEUK', 500, 210], ['FREEDOM BAY', 300, 600]].map(([name, x, z]) => ({ name, x, z, hood: 1 }));
   W.mapStreets = ROADS.map(([n, p]) => { const a = p[0], b = p[Math.min(1, p.length - 1)]; return { name: n, x: (a[0] + b[0]) / 2, z: (a[1] + b[1]) / 2, a: Math.atan2(b[1] - a[1], b[0] - a[0]) } });
   W.mapDecks = TRAILS.map(([n, p, w]) => ({ pts: p, w, name: n, y: 0, col: '#8a6a44' }));

@@ -533,3 +533,87 @@ The default home base on first arrival, two minutes from Mae Haad pier.
 - **Terrain resolution:** the island terrain is coarser than the old Sairee terrain (5–9 m against 2 m).
 - **Vehicles:** the shared models.
 - **Names:** businesses are fictional. "Black Reef" is the owner's provisional name; send the real one and it will be swapped.
+
+
+## Milestone 6: Jungle Rave (a secret festival world)
+
+- **World:** `jungle_rave` (new).
+- **Getting there:** Pai's jungle trail now offers a choice, the Jungle Rave or Jungle Dub. Pai keeps its own world and its Chiang Mai links. On your first visit the Jungle Rave is added to the travel guide.
+- **References:** the owner's Jungle Rave posters (`Pictures\jungle rave pai *.png`): the headphone DJ ape in tie-dye, the rasta sax player, aliens, sloths in hammocks, chameleons, tiki torches, paper lanterns and bamboo. "House · Deep House & Stoned Ape" and "Dub · Reggae · Sun Set Bar".
+- **Files:**
+  - `js/x50_junglerave.js`.
+  - `index.html`: one script tag.
+  - `js/minimap.js`: `W.mapIgnore` keeps far-away interior rooms out of the map bounds. This also fixes Koh Tao's map scale.
+
+### Measured (`suite_x50_m6.js`, **76 / 76**; results and screenshots in `docs/x50/m6/`)
+
+| | |
+|---|---|
+| Navigable area | **624,123 m²** (a jungle valley about 780 m across) |
+| Stages | 6, plus 2 secret floors, the Sunrise Viewpoint and a fire circle |
+| Vegetation | 240 bamboo clumps, 44 giant trees, 360 understorey plants (94 of them glowing), fireflies |
+| Live layer | 113 interactions, built in 0.3 s |
+| FPS (headless GPU) | 57–60 everywhere (valley, waterfall, Bamboo Cathedral and Mushroom Dome at night, Dub Temple, Firefly Glade) |
+
+### What is there
+
+**Stages** (each with its own genre)
+- **Stone Ape Stage:** the main stage. The Stone Ape Band plays live at sunset, and **ZtonedApe** plays a deep house set at night. The music is the owner's ZtonedApe recordings.
+- **Dub Temple:** stone pillars and a sound-system stack.
+- **Reggae Sunset Bar:** on the west ridge.
+- **Underground Hip-Hop Cave:** night only. It has a cypher and the owner's turntable set.
+- **Deep House Treehouse:** three tree platforms 9 m up, joined by rope bridges.
+- **Bamboo Cathedral:** techno, with lasers.
+- **Mushroom Dome:** psy, ringed by glowing giant mushrooms.
+
+**Secrets and the sunrise**
+- **Secret floors:** **Firefly Glade** (an unmarked path) and the **Waterfall Pool Party**.
+- **Sunrise Viewpoint:** on the east ridge.
+
+**The festival day** (the timetable board at the gate shows it)
+1. **Afternoon arrivals:** pitch a tent, swim, reggae and dub warm-ups.
+2. **Sunset sessions.**
+3. **Night:** every stage opens; fire, fireflies, lasers, the glowing jungle.
+4. **Sunrise:** ambient on the ridge, sunrise dub.
+5. **Morning:** quiet.
+
+Stages open and close with the hour, and a toast announces each new phase.
+
+**Nature and sights**
+- **Water:** a river from a waterfall cliff to a natural swimming pool.
+- **Forest:** bamboo, giant trees and hidden paths.
+- **Sculptures:** a psychedelic ape totem with rings, and 10 glowing glyphs.
+- **Animals:** sloths in the trees and colour-shifting chameleons.
+
+**Camping and food**
+- **Sleeping:** a tent field (sleep until 10:00) and bamboo cabins.
+- **Food:** the Jungle Kitchen stalls (curries, coconuts, mango sticky rice, a pizza truck, smoothies, a free water station).
+- **Relaxing:** a hammock lounge and the Chai Chill Tent.
+
+**People.** Fictional characters except ZtonedApe, who is the owner's persona.
+- **ZtonedApe** and the Stone Ape Band: Ras Mango (sax) and Bongo Lou (percussion).
+- **Selector Moss:** dub.
+- **DJ Firefly:** deep house.
+- **Juniper:** festival crew boss.
+- **Crowds:** dancing humans, apes, aliens, frogs and spirits.
+
+**Story (8 chapters)**
+1. **Follow the Bass:** wristband and timetable.
+2. **Set the Stage:** hang 6 lanterns and light 3 tiki torches.
+3. **Sunset Session.**
+4. **The Stone Ape Band:** play live with the band.
+5. **Into the Night:** back-to-back with ZtonedApe, then 2 more stages.
+6. **Hidden Floors:** the glade, the waterfall and the cave.
+7. **Festival Photographer:** 6 photo spots.
+8. **Sunrise:** gives the wristband memorabilia.
+
+### Distinct from Jungle Dub
+
+Jungle Dub stays the calm, mystical dub planet with the working album. Jungle Rave is a festival on Earth: loud, social, organised, with a timetable and six genres.
+
+### Known limitations
+
+- **Music:** the stages use the owner's existing recordings (ZtonedApe songs, the dub album, the turntable set). House, techno and psy have no recordings yet, so they use the procedural styles.
+- **The old Stone Ape band set:** not used, following the earlier rule in `w41_kit`. **For the music agent:** new Stone Ape Band recordings would make the sunset set real.
+- **Posters:** the owner's posters are references only. They are not in the game as textures, because they are private files outside the repository.
+- **Interiors:** the cave is a teleport room. The tree platforms are reached by a ladder (teleport), not by climbing.

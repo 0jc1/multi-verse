@@ -1,0 +1,382 @@
+[
+ {
+  "n": "setup: Pai, the jungle trail: page",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "setup: Pai, the jungle trail: in Pai",
+  "pass": true,
+  "d": "pai"
+ },
+ {
+  "n": "setup: Pai, the jungle trail: not in the travel guide yet",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "setup: Pai, the jungle trail: Pai trail leads to the Jungle Rave",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "setup: Pai, the jungle trail: choice: Rave or Dub",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "setup: Pai, the jungle trail: arrived at the Jungle Rave",
+  "pass": true,
+  "d": "jungle_rave"
+ },
+ {
+  "n": "setup: Pai, the jungle trail: built without errors",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "setup: Pai, the jungle trail: stats",
+  "pass": true,
+  "d": "{\"buildMs\":146,\"plants\":{\"bamboo\":240,\"giants\":44,\"ferns\":360,\"glow\":94},\"live\":{\"ms\":365,\"T\":113,\"places\":15}}"
+ },
+ {
+  "n": "setup: Pai, the jungle trail: discovered: now in the travel guide",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "setup: Pai, the jungle trail: memorabilia",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "navigable area: area",
+  "pass": true,
+  "d": "{\"navigable_m2\":624123,\"live\":{\"ms\":365,\"T\":113,\"places\":15},\"plants\":{\"bamboo\":240,\"giants\":44,\"ferns\":360,\"glow\":94}}"
+ },
+ {
+  "n": "1-2: wristband, timetable, lanterns, torches: 8 chapters",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "1-2: wristband, timetable, lanterns, torches: ZtonedApe + band + DJs",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "1-2: wristband, timetable, lanterns, torches: start ch.1",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "1-2: wristband, timetable, lanterns, torches: wristband",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "1-2: wristband, timetable, lanterns, torches: timetable",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "1-2: wristband, timetable, lanterns, torches: timetable shows phases",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "1-2: wristband, timetable, lanterns, torches: ch.1 complete",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "1-2: wristband, timetable, lanterns, torches: start ch.2",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "1-2: wristband, timetable, lanterns, torches: ch.2 complete",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "3-4: sunset session + the Stone Ape Band: phase sunset",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "3-4: sunset session + the Stone Ape Band: start ch.3",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "3-4: sunset session + the Stone Ape Band: sunset bar dance",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "3-4: sunset session + the Stone Ape Band: ch.3 complete",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "3-4: sunset session + the Stone Ape Band: start ch.4",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "3-4: sunset session + the Stone Ape Band: join the band",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "3-4: sunset session + the Stone Ape Band: ch.4 complete",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "5: into the night: phase night",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "5: into the night: start ch.5",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "5: into the night: b2b ZtonedApe",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "5: into the night: cathedral",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "5: into the night: dome",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "5: into the night: ch.5 complete",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "5: into the night: fire circle",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "6: hidden floors (glade, waterfall, cave): start ch.6",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "6: hidden floors (glade, waterfall, cave): glade",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "6: hidden floors (glade, waterfall, cave): waterfall pool",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "6: hidden floors (glade, waterfall, cave): cave entrance",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "6: hidden floors (glade, waterfall, cave): inside the cave",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "6: hidden floors (glade, waterfall, cave): ch.6 complete",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "6: hidden floors (glade, waterfall, cave): cypher",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "out of the cave, up the big tree: cave exit",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "out of the cave, up the big tree: back outside",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "out of the cave, up the big tree: climb",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "out of the cave, up the big tree: on the platform (9 m)",
+  "pass": true,
+  "d": "9.20"
+ },
+ {
+  "n": "out of the cave, up the big tree: treehouse booth",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "down; photos, glyphs, camping, chill: climb down",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "down; photos, glyphs, camping, chill: down",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "down; photos, glyphs, camping, chill: start ch.7",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "down; photos, glyphs, camping, chill: ch.7 complete",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "down; photos, glyphs, camping, chill: 10 glyphs → memorabilia",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "down; photos, glyphs, camping, chill: chai tent",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "down; photos, glyphs, camping, chill: hammocks",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "down; photos, glyphs, camping, chill: food stalls",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "8: sunrise: tent (sleep until 10:00)",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "8: sunrise: phase sunrise",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "8: sunrise: start ch.8",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "8: sunrise: sunrise viewpoint",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "8: sunrise: ch.8 complete",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "8: sunrise: wristband memorabilia",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "festival map: map open",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "festival map: search finds the Stone Ape Stage",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "festival map: search finds the Dub Temple",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "map close + business coverage: closed",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "map close + business coverage: businesses interactive >= 40 %",
+  "pass": true,
+  "d": "{\"total\":8,\"interactive\":8,\"pct\":100}"
+ },
+ {
+  "n": "view valley_afternoon: rendered",
+  "pass": true,
+  "d": "{\"fps\":60,\"calls\":124,\"tris\":515807}"
+ },
+ {
+  "n": "view waterfall: rendered",
+  "pass": true,
+  "d": "{\"fps\":60,\"calls\":56,\"tris\":267531}"
+ },
+ {
+  "n": "view bamboo_cathedral_night: rendered",
+  "pass": true,
+  "d": "{\"fps\":60,\"calls\":96,\"tris\":672419}"
+ },
+ {
+  "n": "view mushroom_dome_night: rendered",
+  "pass": true,
+  "d": "{\"fps\":60,\"calls\":152,\"tris\":836772}"
+ },
+ {
+  "n": "view dub_temple_night: rendered",
+  "pass": true,
+  "d": "{\"fps\":60,\"calls\":125,\"tris\":919274}"
+ },
+ {
+  "n": "view firefly_glade: rendered",
+  "pass": true,
+  "d": "{\"fps\":60,\"calls\":66,\"tris\":389733}"
+ },
+ {
+  "n": "the trail back to Pai: trail",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "the trail back to Pai: in Pai",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "summary + no errors: summary",
+  "pass": true,
+  "d": "{\"area\":{\"navigable_m2\":624123,\"live\":{\"ms\":365,\"T\":113,\"places\":15},\"plants\":{\"bamboo\":240,\"giants\":44,\"ferns\":360,\"glow\":94}},\"biz\":{\"total\":8,\"interactive\":8,\"pct\":100},\"fps_valley_afternoon\":60,\"fps_waterfall\":60,\"fps_bamboo_cathedral_night\":60,\"fps_mushroom_dome_night\":60,\"fps_dub_temple_night\":60,\"fps_firefly_glade\":60}"
+ },
+ {
+  "n": "summary + no errors: no JS errors",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "no uncaught JS errors during the run",
+  "pass": true,
+  "d": ""
+ }
+]

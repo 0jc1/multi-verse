@@ -103,6 +103,7 @@ Object.assign(AV.ITEMS, {
 /* A rhythm-timing game on the real song: catch each marker on the beat line with SPACE / E / tap.  Score 0-100.
    W41.karaoke({ venue, title, onEnd(score) })  - the song is one of the owner's own tracks (titles only, no lyrics shown). */
 W41.karaoke = function (o) { o = o || {}; buildLists(); const P0 = AV.MUSIC && AV.MUSIC.w41_karaoke, songs = (P0 && P0.tracks) || [];
+  if (o.auto) return run(-1);   /* 5.0: rhythm games over the venue music (DJ juggling, b-boy battles...) skip the song list */
   const p = AV.panel('cmp', '<h3 style="margin:0 0 6px">🎤 ' + esc(o.title || tr('Karaoke', 'Karaoke')) + '</h3><p style="margin:0 0 6px"><small>' + tr('Pick a song. Hit SPACE (or tap) when a marker crosses the line.', 'Elige canción. Pulsa ESPACIO (o toca) cuando un marcador cruce la línea.') + '</small></p>' +
     (songs.length ? songs.map((t, i) => '<div class="lwMis">🎵 <b>' + esc(t.title) + '</b><div class="lwBtns"><button data-ks="' + i + '">' + tr('Sing', 'Cantar') + '</button></div></div>').join('') : '<div class="lwMis">🎵 <b>' + tr('House backing track', 'Base de la casa') + '</b><div class="lwBtns"><button data-ks="-1">' + tr('Sing', 'Cantar') + '</button></div></div>') +
     '<div class="lwBtns"><button data-close>' + tr('Not now', 'Ahora no') + '</button></div>');
@@ -120,7 +121,7 @@ W41.karaoke = function (o) { o = o || {}; buildLists(); const P0 = AV.MUSIC && A
     W41._karTest = { hitAll: () => { for (const n of notes) { n.hit = 2 } hits = LEN * 2 }, end: () => end(false) };
     function end(quit) { if (done) return; done = true; cancelAnimationFrame(raf); removeEventListener('keydown', key, true); const score = Math.round(hits / (LEN * 2) * 100); AV.closePanel('cmp'); W41.hold(null); curKey = '';
       const s = st(), k = (AV.W && AV.W.id) + ':' + (o.venue || 'bar'); s.kar[k] = Math.max(s.kar[k] || 0, score); W41.stats.karaoke = (W41.stats.karaoke || 0) + 1;
-      AV.vitals && AV.vitals.add && AV.vitals.add(-3, Math.round(score / 8)); AV.toast('🎤 ' + (quit ? tr('You stop halfway. ', 'Paras a medias. ') : '') + tr('Score ', 'Puntuación ') + score + (score >= 85 ? tr(' - the whole bar sings the chorus with you!', ' - ¡todo el bar canta el estribillo contigo!') : score >= 55 ? tr(' - big applause.', ' - gran aplauso.') : tr(' - brave. Very brave.', ' - valiente. Muy valiente.')));
+      AV.vitals && AV.vitals.add && AV.vitals.add(-3, Math.round(score / 8)); if (!o.auto) AV.toast('🎤 ' + (quit ? tr('You stop halfway. ', 'Paras a medias. ') : '') + tr('Score ', 'Puntuación ') + score + (score >= 85 ? tr(' - the whole bar sings the chorus with you!', ' - ¡todo el bar canta el estribillo contigo!') : score >= 55 ? tr(' - big applause.', ' - gran aplauso.') : tr(' - brave. Very brave.', ' - valiente. Muy valiente.')));
       AV.mis && AV.mis.emit && AV.mis.emit('w41_karaoke', score); if (o.onEnd) o.onEnd(score, quit); AV.save && AV.save() } } };
 
 /* ======================= builders (into a batch; colliders into W.cols) ======================= */

@@ -1,0 +1,192 @@
+[
+ {
+  "n": "setup: New York 1990s: page",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "setup: New York 1990s: in New York",
+  "pass": true,
+  "d": "new_york"
+ },
+ {
+  "n": "setup: New York 1990s: built without errors",
+  "pass": true,
+  "d": "{\"live\":null,\"stats\":{\"buildings\":4200,\"blocks\":521,\"meshes\":447,\"biz\":220,\"roads\":335,\"buildMs\":786,\"crowdNodes\":7415,\"live\":{\"ms\":185,\"T\":375,\"places\":55}}}"
+ },
+ {
+  "n": "navigable area + city size: area",
+  "pass": true,
+  "d": "{\"navigable_m2\":4325337,\"buildings\":4200,\"blocks\":521,\"businesses\":220,\"roads\":335,\"stations\":20}"
+ },
+ {
+  "n": "walk the sidewalk from Apeverse HQ (W held): walked",
+  "pass": true,
+  "d": "{\"moved\":10.8}"
+ },
+ {
+  "n": "subway ride: station entrance",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "subway ride: line list",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "subway ride: arrived at another station",
+  "pass": true,
+  "d": "{\"to\":[-754,-826]}"
+ },
+ {
+  "n": "Staten Island Ferry: ferry terminal",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "Staten Island Ferry: on Staten Island",
+  "pass": true,
+  "d": "[-918,643]"
+ },
+ {
+  "n": "Apeverse HQ: beat lab, Time Rift, the roof: HQ door",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "Apeverse HQ: beat lab, Time Rift, the roof: HQ panel",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "Apeverse HQ: beat lab, Time Rift, the roof: beat lab",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "Apeverse HQ: beat lab, Time Rift, the roof: beat tape saved",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "Apeverse HQ: beat lab, Time Rift, the roof: Time Rift lists Timeline B + C",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "Apeverse HQ: beat lab, Time Rift, the roof: on the roof",
+  "pass": false,
+  "d": "{\"y\":8.2}"
+ },
+ {
+  "n": "The Vault (underground): door",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "The Vault (underground): inside",
+  "pass": true,
+  "d": "[-496.5,-326]"
+ },
+ {
+  "n": "The Vault (underground): open-mic cypher",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "collect a rare record + paint a piece: a crate",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "collect a rare record + paint a piece: record collected",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "collect a rare record + paint a piece: graffiti spot",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "collect a rare record + paint a piece: piece painted",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "business coverage: businesses interactive >= 40 %",
+  "pass": true,
+  "d": "{\"total\":86,\"interactive\":86,\"pct\":100,\"enter\":99}"
+ },
+ {
+  "n": "the city map: map open",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "the city map: search finds Coney Island",
+  "pass": true,
+  "d": "[\"Coney Island\",\"🚇 Coney Island – Stillwell Av station (B D F M / N Q R)\"]"
+ },
+ {
+  "n": "map: Lower Manhattan up close: GPS set",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "view times_square: rendered",
+  "pass": true,
+  "d": "{\"fps\":59,\"calls\":260,\"tris\":1308054,\"visible\":173,\"y\":0}"
+ },
+ {
+  "n": "view brooklyn_bridge: rendered",
+  "pass": true,
+  "d": "{\"fps\":60,\"calls\":227,\"tris\":415152,\"visible\":173,\"y\":4}"
+ },
+ {
+  "n": "view dumbo_skyline: rendered",
+  "pass": true,
+  "d": "{\"fps\":54,\"calls\":276,\"tris\":723290,\"visible\":171,\"y\":0}"
+ },
+ {
+  "n": "view harlem_apollo: rendered",
+  "pass": true,
+  "d": "{\"fps\":47,\"calls\":169,\"tris\":996112,\"visible\":163,\"y\":0}"
+ },
+ {
+  "n": "view midtown_from_lic: rendered",
+  "pass": true,
+  "d": "{\"fps\":52,\"calls\":227,\"tris\":857290,\"visible\":208,\"y\":0}"
+ },
+ {
+  "n": "view bushwick_el: rendered",
+  "pass": true,
+  "d": "{\"fps\":46,\"calls\":308,\"tris\":1029176,\"visible\":177,\"y\":0}"
+ },
+ {
+  "n": "view coney_island: rendered",
+  "pass": true,
+  "d": "{\"fps\":58,\"calls\":338,\"tris\":688377,\"visible\":63,\"y\":0}"
+ },
+ {
+  "n": "view central_park: rendered",
+  "pass": true,
+  "d": "{\"fps\":60,\"calls\":180,\"tris\":631855,\"visible\":185,\"y\":0}"
+ },
+ {
+  "n": "summary + no errors: summary",
+  "pass": true,
+  "d": "{\"area\":{\"navigable_m2\":4325337,\"buildings\":4200,\"blocks\":521,\"businesses\":220,\"roads\":335,\"stations\":20},\"biz\":{\"total\":86,\"interactive\":86,\"pct\":100,\"enter\":99},\"fps_times_square\":59,\"fps_brooklyn_bridge\":60,\"fps_dumbo_skyline\":54,\"fps_harlem_apollo\":47,\"fps_midtown_from_lic\":52,\"fps_bushwick_el\":46,\"fps_coney_island\":58,\"fps_central_park\":60}"
+ },
+ {
+  "n": "summary + no errors: no JS errors",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "no uncaught JS errors during the run",
+  "pass": true,
+  "d": ""
+ }
+]

@@ -1,0 +1,102 @@
+[
+ {
+  "n": "setup: Ape Town: page",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "setup: Ape Town: in Ape Town",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "setup: Ape Town: renderer",
+  "pass": true,
+  "d": "Three r128 · x50: absent"
+ },
+ {
+  "n": "navigable area (2 m grid): area",
+  "pass": true,
+  "d": "{\"navigable_m2\":702800,\"ground_m2\":746140,\"bbox\":[-500,500,-500,500],\"bound\":560,\"ms\":4263,\"cols\":621,\"circles\":1456,\"T\":235,\"places\":75,\"roads\":134}"
+ },
+ {
+  "n": "what stands between the cinema screen and the plaza: colliders",
+  "pass": true,
+  "d": "[[-15.1,-11.7,-81.9,-78.9],[11.7,15.1,-81.9,-78.9],[-8.2,-0.2,-76.8,-76.6],[-8.3,-8.1,-76.7,-69.7],[-0.3,-0.1,-76.7,-69.7],[-8.2,-5.1,-69.7,-69.6],[-3.3,-0.2,-69.7,-69.6],[-8.1,-7.5,-75.7,-71.3],[-0.9,-0.3,-75.7,-71.3],[-4.8,-3.6,-74.1,-71.9],[-2.6,-1,-71.8,-71.2]]"
+ },
+ {
+  "n": "what stands between the cinema screen and the plaza: big circles",
+  "pass": true,
+  "d": "[[-7.1,-17.1,1],[7.1,-17.1,1],[7.5,-47.5,1.4]]"
+ },
+ {
+  "n": "what stands between the cinema screen and the plaza: interactions",
+  "pass": true,
+  "d": "[\"Buy cosmic dumplings (7 credits) @9.7,-23.5\",\"Cinema programme (choose a film) @7.5,-45.3\",\"🛍️ Outdoor cinema: browse + buy @0.0,-46.5\",\"🛍 Outdoor cinema: browse + buy @-1.8,-72.2\",\"🎨 Bamb mural: take a photo @-12.3,-43.9\"]"
+ },
+ {
+  "n": "what stands between the cinema screen and the plaza: interiors / storefronts / stores",
+  "pass": true,
+  "d": "{\"IN\":[\"Outdoor cinema @-4.2,-73.2\"],\"SF\":[],\"ST\":[]}"
+ },
+ {
+  "n": "business coverage: coverage",
+  "pass": true,
+  "d": "{\"total\":40,\"interactive\":29,\"pct\":73,\"enter\":53}"
+ },
+ {
+  "n": "view arrival_finca: rendered",
+  "pass": true,
+  "d": "{\"fps\":21,\"calls\":1025,\"tris\":3955453}"
+ },
+ {
+  "n": "view plaza_centre: rendered",
+  "pass": true,
+  "d": "{\"fps\":35,\"calls\":555,\"tris\":1439916}"
+ },
+ {
+  "n": "view plaza_to_cinema: rendered",
+  "pass": true,
+  "d": "{\"fps\":45,\"calls\":516,\"tris\":1385448}"
+ },
+ {
+  "n": "view cinema_seats: rendered",
+  "pass": true,
+  "d": "{\"fps\":59,\"calls\":372,\"tris\":817729}"
+ },
+ {
+  "n": "view district_old: rendered",
+  "pass": true,
+  "d": "{\"fps\":60,\"calls\":286,\"tris\":1337860}"
+ },
+ {
+  "n": "view district_music: rendered",
+  "pass": true,
+  "d": "{\"fps\":58,\"calls\":264,\"tris\":1200529}"
+ },
+ {
+  "n": "view district_canal: rendered",
+  "pass": true,
+  "d": "{\"fps\":51,\"calls\":253,\"tris\":1200063}"
+ },
+ {
+  "n": "view edge_south: rendered",
+  "pass": true,
+  "d": "{\"fps\":53,\"calls\":216,\"tris\":826828}"
+ },
+ {
+  "n": "city map (T): map open",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "done: no JS errors",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "no uncaught JS errors during the run",
+  "pass": true,
+  "d": ""
+ }
+]

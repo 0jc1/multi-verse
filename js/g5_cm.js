@@ -51,6 +51,14 @@ function dress711(W, rec) { const o = rec.o, g = rec.g, w = o.w || 9, d = o.d ||
   const CY = AV.city; if (CY && CY.VB && CY.VB.scooter) { const mat = CY.vehMat(W.ctx); old.filter(c => Math.abs(c.position.y - .55) < .05).forEach((c, i) => { const m = new THREE.Mesh(CY.VB.scooter([0xe1251b, 0x2a2a2e, 0x2a6ad8][i % 3], { rider: false }), mat); m.position.set(c.position.x, 0, c.position.z); m.rotation.y = .15 * (i % 2 ? 1 : -1); g.add(m) }) }
   AV.lin && AV.lin(g); CM.stores++ }
 const LW = AV.LW; if (LW && LW.stores && LW.stores.build) { const b0 = LW.stores.build; LW.stores.build = function (W, o) { const rec = b0.apply(this, arguments); try { if (rec && rec.g && /ELEVAPE/i.test(JSON.stringify(o.name || ''))) dress711(W, rec) } catch (e) { console.warn('g5 711', e) } return rec } }
+/* ---------- Nuni's pool & karaoke bar: white interior walls like the real venue (owner). Separate plaster panels just inside the
+   walls, flagged g4skip so the G4 surface shader does not turn the pale walls into weathered brick. Bounds = w41_cm.js NB. ---------- */
+const NB = { x0: 40.3, x1: 52.7, z0: 49.5, z1: 62 }, NH = 4.3;
+{ const pe = AV.onWorldEnter; AV.onWorldEnter = function (W) { const r = pe ? pe.apply(this, arguments) : undefined; if (W && W.id === 'chiang_mai' && W.ctx) setTimeout(() => { try { if (AV.W !== W || W.ctx.group.getObjectByName('g5_nuni_white')) return;
+  const m = new THREE.MeshStandardMaterial({ color: 0xf4f2ec, roughness: .92 }); m.userData.g4skip = true; m.color.convertSRGBToLinear(); m.userData.lin = 1; const g = new THREE.Group(); g.name = 'g5_nuni_white';
+  const P = (x, z, sx, sz) => { const b = new THREE.Mesh(AV.G.box, m); b.position.set(x, NH / 2 + .02, z); b.scale.set(sx, NH - .04, sz); b.receiveShadow = true; g.add(b) };
+  P(NB.x0 + .335, (NB.z0 + NB.z1) / 2, .01, NB.z1 - NB.z0 - .7); P(NB.x1 - .335, (NB.z0 + NB.z1) / 2, .01, NB.z1 - NB.z0 - .7); P((NB.x0 + NB.x1) / 2, NB.z1 - .335, NB.x1 - NB.x0 - .7, .01);
+  W.ctx.group.add(g); CM.nuniWhite = true } catch (e) { console.warn('g5 nuni', e) } }, 1200); return r } }
 /* ---------- photo signs (owner's reference photographs) ---------- */
 let manifest = null; const loadManifest = () => manifest || (manifest = fetch('assets/reference/signs/manifest.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : {}).catch(() => ({})));
 CM.photoSign = (id, mesh) => loadManifest().then(mf => { const f = mf && mf[id]; if (!f || !mesh || !mesh.material) return false; return new Promise(ok => new THREE.TextureLoader().load('assets/reference/signs/' + f, t => { t.encoding = THREE.sRGBEncoding; t.anisotropy = 4; const m = mesh.material; m.map = t; if (m.emissiveMap) m.emissiveMap = t; m.needsUpdate = true; CM.photoUsed.push(id); ok(true) }, undefined, () => ok(false))) });

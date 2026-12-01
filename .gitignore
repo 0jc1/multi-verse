@@ -15,3 +15,6 @@ assets/g4/tex/
 # 4.0 music: the OG Turntablists set is a HARD LINK to the owner's recording (tools/music_link.mjs), never committed or copied
 assets/music/og_turntablists/
 test-results/
+
+# 5.0 G5: free CC0 packs (Kenney Car Kit, Quaternius UAL 1+2, Universal Base Characters). Re-fetch: node tools/assets/fetch_g5.mjs
+assets/models/g5/

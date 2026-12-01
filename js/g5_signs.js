@@ -114,7 +114,7 @@ function wobble(c, s, cx, y, fs, fill, stroke, r) { const w = c.measureText(s).w
   c.save(); c.translate(x + cw / 2, y + dy); c.rotate(a); c.lineWidth = fs * .16; c.strokeStyle = stroke; c.strokeText(ch, 0, 0); c.fillStyle = fill; c.fillText(ch, 0, 0); c.restore(); x += cw } }
 function grain(c, W, H, r, a, col) { c.globalAlpha = a; for (let i = 0; i < 120; i++) { c.fillStyle = col || (i % 2 ? '#000' : '#fff'); c.fillRect(r() * W, r() * H, 1 + r() * W * .08, 1 + r() * 2) } c.globalAlpha = 1 }
 /* ---------------- ARTWORK ---------------- */
-function paint(c, W, H, d) { const { fam, pal, text, sub, r, neon } = d, ic = d.icon, [bg, ink, acc, acc2] = pal, st = ST[fam] || ST.modern, hasIcon = ic && ic !== 'none';
+function paint(c, W, H, d) { const { fam, pal, text, sub, neon } = d, r = d.rng || rngOf(fam + '|' + text), ic = d.icon, [bg, ink, acc, acc2] = pal, st = ST[fam] || ST.modern, hasIcon = ic && ic !== 'none';
   const tx = hasIcon ? W * .58 + H * .02 : W / 2, tw = hasIcon ? W - H * 1.05 - W * .06 : W * .86, ix = H * .52, iy = H * .5, is = H * .62;
   c.textAlign = 'center'; c.textBaseline = 'middle';
   if (neon) {   /* night sign: dark backing, glowing tube lettering in the family's typography */
@@ -198,7 +198,7 @@ function build(ctx, o) {
   else if (o.neon) fm = new THREE.MeshBasicMaterial({ map: tex });
   else fm = new THREE.MeshStandardMaterial({ map: tex, roughness: struct === 'gilded' ? .45 : lit ? .35 : .8, metalness: 0, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: lit ? .45 : .06 });
   fm.userData.lin = 1; const face = new THREE.Mesh(faceGeo(shape, w, h), fm); face.name = 'g5sign_face';
-  const depth = lit ? .2 : struct === 'gilded' ? .1 : holo ? .02 : struct === 'banner' ? .01 : .07; face.position.z = depth / 2 + .012; g.add(face);
+  const depth = lit ? .2 : struct === 'gilded' ? .1 : holo ? .02 : struct === 'banner' ? .01 : .07; const bt = struct === 'banner' ? 0 : struct === 'gilded' ? .03 : .015; face.position.z = depth / 2 + bt + .008; g.add(face);
   if (lit && !o.neon) face.onBeforeRender = () => { fm.emissiveIntensity = .4 + (AV.nightK || 0) * .9 };
   if (holo) { const t0 = r * 10; face.onBeforeRender = () => { fm.opacity = .86 + Math.sin(AV.now() * 1.3 + t0) * .06 } }
   /* frame / body / mounts (one merged vertex-coloured mesh) */
@@ -216,20 +216,21 @@ function build(ctx, o) {
   else for (const s of [-1, 1]) parts.push([BG.box, 0x1a1a1a, M(s * w * .32, h / 2 + .05, -.16, .05, .05, .32), 0]);
   if (lit && !o.neon) parts.push([BG.box, 0xd8dce0, M(0, -h / 2 - .02, depth / 2 - .01, w + .06, .03, .03), 0]);
   if (struct === 'banner') { fm.side = THREE.DoubleSide; face.position.z = 0; parts.push([BG.cyl, 0xb8a070, M(0, h / 2 + .03, 0, .04, w + .3, .04, 0, 0, PI2), 0]) }
-  if (o.neon) { const pts = shape.getSpacedPoints(48).map(p => new THREE.Vector3(p.x * .97, p.y * .92, depth / 2 + .035)); const tg = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, true), 96, .016, 5, true);
+  if (o.neon) { const pts = shape.getSpacedPoints(48).map(p => new THREE.Vector3(p.x * .97, p.y * .92, depth / 2 + .05)); const tg = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, true), 96, .016, 5, true);
     const tm = new THREE.MeshBasicMaterial({ color: new THREE.Color(o.pal[2]).multiplyScalar(1.5) }); tm.userData.lin = 1; const tube = new THREE.Mesh(tg, tm); tube.name = 'g5sign_tube'; g.add(tube) }
   if (parts.length) { const body = new THREE.Mesh(K.merge(parts), frameMat(metal)); body.castShadow = !!o.posts; body.name = 'g5sign_body'; g.add(body) }
   (ctx && ctx.group ? ctx.group : AV.W && AV.W.ctx ? AV.W.ctx.group : AV.scene).add(g); return g }
 /* ---------------- entry points ---------------- */
 function spec(ctx, txt, x, y, z, ry, w, opt) { opt = opt || {}; const wid = (ctx && ctx.id) || (AV.W && AV.W.id) || '', b = brandOf(String(txt)) || {}, fam = b.fam || opt.family || famOf(wid), st = ST[fam] || ST.modern,
     text = b.text || String(txt), r = rngOf(fam + '|' + text), cat = catOf(text), pal = b.pal || st.pal[Math.floor(r() * st.pal.length)];
-  let sub = b.sub != null ? b.sub : opt.sub;
+  let sub = b.sub != null ? b.sub : opt.sub; const info = /press |\(|\bzone\b|memory|awaiting|→|\bexit\b|entrance|platform|\bgate\b/i.test(text);   /* info / instruction signs: no invented year or category line */
+  if (sub == null && info) sub = '';
   if (sub == null) { if (fam === 'thai' && cat.th && !/[฀-๿]/.test(text)) sub = cat.th + (cat.en ? ' · ' + cat.en : '');
     else if (st.struct === 'gilded') { const yr = (fam === 'ny20' ? 1890 : 1820) + Math.floor(r() * 90); sub = (fam === 'vienna' ? 'GEGR. ' : fam === 'paris' ? 'MAISON FONDÉE EN ' : 'EST. ') + yr }
     else if (fam === 'ny79' || fam === 'ny90' || fam === 'mex' || fam === 'tropic' || fam === 'dutch') sub = cat.en; else sub = '' }
   const neon = !!(b.neon || opt.neon), struct = b.struct || opt.struct || (neon && fam !== 'astro' ? 'neonbox' : null);
   const h = opt.h || w * (neon ? .42 : fam === 'astro' ? .38 : st.struct === 'gilded' ? .3 : st.struct === 'thai' ? .36 : .42);
-  return { fam, struct, text, sub, pal, icon: opt.icon || b.icon || cat.icon, neon, hero: !!(b.hero || opt.hero), r: r(), x, y, z, ry, w, h, posts: !!opt.posts, key: wid + '|' + fam + '|' + text + '|' + (neon ? 1 : 0) + '|' + (sub || '') + '|' + w.toFixed(2) + '|' + h.toFixed(2) } }
+  return { fam, struct, text, sub, pal, icon: opt.icon || b.icon || cat.icon, neon, hero: !!(b.hero || opt.hero), rng: r, r: r(), x, y, z, ry, w, h, posts: !!opt.posts, key: wid + '|' + fam + '|' + text + '|' + (neon ? 1 : 0) + '|' + (sub || '') + '|' + w.toFixed(2) + '|' + h.toFixed(2) } }
 const count = (ctx, d) => { S5.made++; S5.by[d.fam] = (S5.by[d.fam] || 0) + 1; if (S5.log.length < 400) S5.log.push(((ctx && ctx.id) || '') + ':' + d.text) };
 S5.make = (ctx, o) => { const d = spec(ctx, o.text, o.x, o.y, o.z, o.ry || 0, o.w, o); const g = build(ctx, d); count(ctx, d); return g };
 S5.paint = paint; S5.icon = icon; S5.famOf = famOf; S5.ST = ST; S5.cat = catOf;

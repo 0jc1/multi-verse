@@ -20,6 +20,8 @@ if (!G5.veh.on) return;
 const V0 = G5.veh.orig = Object.assign({}, CY.VB);
 const TAU = Math.PI * 2, PI2 = Math.PI / 2, M = K.M, BX = K.BG.box;
 const PAINT = 1, GLS = 2, CHR = 3, RUB = 4;
+/* detail tier from the graphics preset: 0 Low, 1 Medium (the owner's Iris Xe laptop), 2 High / Ultra. Set per template build. */
+let Q5 = 1, FORCE = null; const LQ = (a, b, c) => [a, b, c][Q5], qNow = () => Math.max(0, Math.min(2, (K.q && K.q()) | 0));
 const C = { glass: 0x223040, trim: 0x141518, chrome: 0xccd0d4, tyre: 0x151515, rim: 0xb8bcc2, plate: 0xf0f0e6, head: 0xf4f8ff, tail: 0xb81414, amber: 0xff8a1a, liner: 0x0a0a0b, seat: 0x2a2a2e, grey: 0x5a5e64 };
 const GC = {}, gcache = (k, f) => GC[k] || (GC[k] = f());
 const CYL = n => gcache('c' + n, () => new THREE.CylinderGeometry(1, 1, 1, n)), SPH = () => gcache('s', () => new THREE.SphereGeometry(1, 14, 10)), TOR = (t, n) => gcache('t' + t + n, () => new THREE.TorusGeometry(1, t, 6, n));
@@ -42,7 +44,7 @@ const curve = pts => { const P = spl(pts); return z => at(P, z) };
 function sideX(s, y) { const hh = (s.yt - s.yb) / 2, v = Math.max(-1, Math.min(1, (y - (s.yt + s.yb) / 2) / (hh || 1e-4))), e = v < 0 ? (s.eb || 8) : (s.e || 3);
   return s.hw * Math.pow(Math.max(0, 1 - Math.pow(Math.abs(v), e)), 1 / e) * (1 - (s.tk || 0) * Math.max(0, v) - (s.tb || 0) * Math.max(0, -v)) }
 /* LOFT: stations [{z, yb, yt, hw, e (top exponent), eb (bottom exponent), tk (tumblehome), tb (tuck-under)}], z ascending */
-function loft(S, seg) { seg = seg || 22; const ns = S.length, pos = [], uv = [], idx = [];
+function loft(S, seg) { seg = Math.max(8, Math.round((seg || 22) * LQ(.55, .75, 1) / 2) * 2); const ns = S.length, pos = [], uv = [], idx = [];
   for (let i = 0; i < ns; i++) { const s = S[i], hh = (s.yt - s.yb) / 2, my = (s.yt + s.yb) / 2;
     for (let j = 0; j < seg; j++) { const a = j / seg * TAU, ca = Math.cos(a), sa = Math.sin(a), e = 2 / (sa < 0 ? (s.eb || 8) : (s.e || 3)), cx = Math.sign(ca) * Math.pow(Math.abs(ca), e), cy = Math.sign(sa) * Math.pow(Math.abs(sa), e);
       pos.push(cx * s.hw * (1 - (s.tk || 0) * Math.max(0, cy) - (s.tb || 0) * Math.max(0, -cy)), my + cy * hh, s.z); uv.push(j / seg, i / (ns - 1)) } }
@@ -52,22 +54,22 @@ function loft(S, seg) { seg = seg || 22; const ns = S.length, pos = [], uv = [],
     for (let j = 0; j < seg; j++) { const a = c0 + 1 + j, b = c0 + 1 + (j + 1) % seg; if (dir > 0) idx.push(c0, a, b); else idx.push(c0, b, a) } }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals(); return g }
 /* PATCH: the part of a loft surface between angles a0..a1 (same section formula), pushed out by off: windows, lenses */
-function patch(stf, z0, z1, a0, a1, nz, na, off) { const pos = [], idx = [], W = na + 1;
+function patch(stf, z0, z1, a0, a1, nz, na, off) { nz = Math.max(2, Math.round(nz * LQ(.3, .6, 1))); na = Math.max(1, Math.round(na * LQ(.25, .5, 1))); const pos = [], idx = [], W = na + 1;
   for (let i = 0; i <= nz; i++) { const z = z0 + (z1 - z0) * i / nz, s = stf(z), hh = (s.yt - s.yb) / 2, my = (s.yt + s.yb) / 2;
     for (let j = 0; j <= na; j++) { const a = a0 + (a1 - a0) * j / na, ca = Math.cos(a), sa = Math.sin(a), e = 2 / (sa < 0 ? (s.eb || 8) : (s.e || 3)), cx = Math.sign(ca) * Math.pow(Math.abs(ca), e), cy = Math.sign(sa) * Math.pow(Math.abs(sa), e), k = 1 - (s.tk || 0) * Math.max(0, cy) - (s.tb || 0) * Math.max(0, -cy);
       pos.push(cx * s.hw * k + ca * off, my + cy * hh + sa * off, z) } }
   for (let i = 0; i < nz; i++) for (let j = 0; j < na; j++) { const a = i * W + j, b = a + 1, c = a + W, d = c + 1; idx.push(a, b, c, b, d, c) }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); return g }
 /* stations between z0 and z1, denser at the ends (rounded noses) */
-function stations(z0, z1, n, f) { const S = []; for (let i = 0; i <= n; i++) { const z = z0 + (z1 - z0) * (1 - Math.cos(Math.PI * i / n)) / 2; S.push(Object.assign({ z }, f(z))) } return S }
+function stations(z0, z1, n, f) { n = Math.max(4, Math.round(n * LQ(.45, .65, 1))); const S = []; for (let i = 0; i <= n; i++) { const z = z0 + (z1 - z0) * (1 - Math.cos(Math.PI * i / n)) / 2; S.push(Object.assign({ z }, f(z))) } return S }
 /* ---------- wheels: lathed tyre with sidewall bulge, dished rim, spokes, hub, brake disc; axle along x ---------- */
-function tyreGeo(r, w) { return gcache('ty' + r + '_' + w, () => { const pts = [[.7, -.5], [.9, -.5], [.97, -.44], [1, -.3], [1, .3], [.97, .44], [.9, .5], [.7, .5]].map(q => new THREE.Vector2(q[0] * r, q[1] * w));
-  const g = new THREE.LatheGeometry(pts, 20); g.rotateZ(PI2); return g }) }
-function rimGeo(r, w, spokes, s) { return gcache('rim' + r + '_' + w + '_' + spokes + '_' + s, () => { const parts = [[CYL(18), 0, M(0, 0, 0, r * .7, w * .9, r * .7, 0, 0, PI2)], [TOR(.16, 18), 0, M(s * w * .42, 0, 0, r * .66, r * .66, r * .66, 0, PI2, 0)], [CYL(10), 0, M(s * w * .5, 0, 0, r * .17, w * .12, r * .17, 0, 0, PI2)]];
-  for (let k = 0; k < spokes; k++) { const a = k / spokes * TAU; parts.push([BX, 0, M(s * w * .45, Math.sin(a) * r * .38, Math.cos(a) * r * .38, w * .1, r * .13, r * .5, -a, 0, 0)]) }
+function tyreGeo(r, w) { return gcache('ty' + r + '_' + w + '_' + Q5, () => { const pts = (Q5 === 2 ? [[.7, -.5], [.9, -.5], [.97, -.44], [1, -.3], [1, .3], [.97, .44], [.9, .5], [.7, .5]] : [[.7, -.5], [.95, -.48], [1, -.3], [1, .3], [.95, .48], [.7, .5]]).map(q => new THREE.Vector2(q[0] * r, q[1] * w));
+  const g = new THREE.LatheGeometry(pts, LQ(10, 14, 20)); g.rotateZ(PI2); return g }) }
+function rimGeo(r, w, spokes, s) { return gcache('rim' + r + '_' + w + '_' + spokes + '_' + s + '_' + Q5, () => { const parts = [[CYL(LQ(10, 12, 18)), 0, M(0, 0, 0, r * .7, w * .9, r * .7, 0, 0, PI2)]]; if (Q5 === 2) parts.push([TOR(.16, 18), 0, M(s * w * .42, 0, 0, r * .66, r * .66, r * .66, 0, PI2, 0)]); if (Q5 > 0) parts.push([CYL(8), 0, M(s * w * .5, 0, 0, r * .17, w * .12, r * .17, 0, 0, PI2)]);
+  if (Q5 > 0) for (let k = 0; k < spokes; k++) { const a = k / spokes * TAU; parts.push([BX, 0, M(s * w * .45, Math.sin(a) * r * .38, Math.cos(a) * r * .38, w * .1, r * .13, r * .5, -a, 0, 0)]) }
   return K.merge(parts) }) }
 function wheel(out, x, y, z, r, w, o) { o = o || {}; const s = Math.sign(x || 1), sm = M(x, y, z);
-  out.push(prt(tyreGeo(r, w), C.tyre, M(x, y, z), RUB), prt(rimGeo(r, w, o.spokes || 5, s), o.rim || C.rim, sm, CHR), prt(CYL(14), 0x3a3c40, M(x - s * w * .1, y, z, r * .56, w * .25, r * .56, 0, 0, PI2), RUB), prt(CYL(14), C.liner, M(x - s * w * .35, y, z, r * .72, w * .1, r * .72, 0, 0, PI2), RUB));
+  out.push(prt(tyreGeo(r, w), C.tyre, M(x, y, z), RUB), prt(rimGeo(r, w, o.spokes || 5, s), o.rim || C.rim, sm, CHR), prt(CYL(LQ(8, 10, 14)), 0x3a3c40, M(x - s * w * .1, y, z, r * .56, w * .25, r * .56, 0, 0, PI2), RUB)); if (Q5 === 2) out.push(prt(CYL(14), C.liner, M(x - s * w * .35, y, z, r * .72, w * .1, r * .72, 0, 0, PI2), RUB));
   if (o.cap) out.push(prt(CYL(12), o.cap, M(x + s * w * .52, y, z, r * .3, .01, r * .3, 0, 0, PI2), PAINT)) }
 /* ---------- the generic car ---------- */
 /* spec: L0 L1 (rear / front z), W, r, tw, ax [rear z, front z], sill, top [[z,y]] (shoulder / bonnet / deck), bot [[z,y]], plan [[z, frac]],
@@ -92,7 +94,7 @@ function car(spec, col) { col = col == null ? 0xd8d8dc : col;
     const z0 = gh.z0 + .12, z1 = gh.z1 - .12; out.push(prt(BX, C.chrome, barM(f(ptAt(z0, top(z0) - .01, .012)), f(ptAt(z1, top(z1) - .01, .012)), .018, .018), CHR));
     /* door seams, handles, side skirt */
     const seam = z => { const s = st(z), y0 = s.yb + .06, y1 = top(z) - .05; if (y1 - y0 > .1) out.push(prt(BX, C.trim, barM([sd * (sideX(s, (y0 + y1) / 2) + .003), y0, z], [sd * (sideX(s, (y0 + y1) / 2) + .003), y1, z], .012, .012))) };
-    for (const z of spec.seams || []) seam(z);
+    if (Q5 > 0) for (const z of spec.seams || []) seam(z);
     for (const z of spec.handles || []) { const s = st(z), y = top(z) - .13; out.push(prt(BX, C.chrome, M(sd * (sideX(s, y) + .012), y, z, .02, .03, .18), CHR)) }
     { const zs = spec.ax[0] + R + .05, ze = spec.ax[1] - R - .05, s = st((zs + ze) / 2), y = s.yb + .05; out.push(prt(BX, C.trim, M(sd * (sideX(s, y) + .006), y, (zs + ze) / 2, .03, .1, ze - zs), RUB)) }
     /* mirror */
@@ -181,7 +183,7 @@ function scooter(col, opt) { col = col == null ? 0xc83a2a : col; const out = [],
   if (!(opt && opt.rider === false)) riderParts(out, 0, .9, -.3, 0x3a5a8a, 0xe8e8e8, .78); return vm(out) }
 function bicycle(col, opt) { col = col == null ? 0x1a1a1a : col; const out = [], P = (g, m) => [g, col, m, 0, 1, PAINT], r = .33, bar = (a, b, t) => out.push(P(CYL(8), barM(a, b, t || .022)));
   for (const z of [.55, -.55]) { out.push(prt(TOR(.08, 24), C.tyre, M(0, r, z, r, r, r * 1.2, 0, PI2, 0), RUB), prt(TOR(.05, 24), C.rim, M(0, r, z, r * .9, r * .9, r * .9, 0, PI2, 0), CHR), prt(CYL(8), C.grey, M(0, r, z, .03, .1, .03, 0, 0, PI2), CHR));
-    for (let k = 0; k < 12; k++) { const a = k / 12 * TAU; out.push(prt(BX, 0xb0b4b8, barM([0, r, z], [0, r + Math.sin(a) * r * .88, z + Math.cos(a) * r * .88], .006, .006), CHR)) } }
+    for (let k = 0, nk = LQ(0, 6, 12); k < nk; k++) { const a = k / nk * TAU; out.push(prt(BX, 0xb0b4b8, barM([0, r, z], [0, r + Math.sin(a) * r * .88, z + Math.cos(a) * r * .88], .006, .006), CHR)) } }
   const BB = [0, .33, -.02], ST = [0, .88, -.22], HT0 = [0, .66, .42], HT1 = [0, .95, .38];
   bar(BB, ST, .026); bar(BB, HT0, .03); bar(ST, HT1, .026); bar(HT0, HT1, .03); bar(ST, [0, r, -.55]); bar(BB, [0, r, -.55]); bar(HT0, [0, r, .55], .02);
   out.push(prt(SPH(), 0x1a1a1a, M(0, .95, -.25, .08, .035, .14), RUB), prt(CYL(6), C.grey, M(0, .91, -.24, .015, .08, .015), CHR), prt(BX, 0x2a2a2a, M(0, 1.03, .36, .56, .02, .02), RUB), prt(BX, C.grey, barM([0, .95, .38], [0, 1.03, .36], .02), CHR));
@@ -210,7 +212,7 @@ function tram(col) { col = col == null ? 0xc81a1a : col; const out = [], P = (g,
   for (const z of [-5.2, -3.9, 3.9, 5.2]) for (const sd of [-1, 1]) wheel(out, sd * .78, .36, z, .36, .14, { spokes: 6 }); out.push(prt(BX, 0x222222, M(0, .35, 0, 2.0, .4, 14), RUB)); return vm(out) }
 /* ---------- install (templates cached; every call returns its own copy because CY.parked turns lights off on its geometry) ---------- */
 const TPL = {};
-function inst(kind, fn) { CY.VB[kind] = (col, opt) => { const k = kind + '|' + (col == null ? 'd' : col) + '|' + (opt && opt.rider === false ? 0 : opt && opt.rider ? 1 : 'x'); let t = TPL[k];
+function inst(kind, fn) { CY.VB[kind] = (col, opt) => { Q5 = FORCE != null ? FORCE : qNow(); const k = kind + '|' + Q5 + '|' + (col == null ? 'd' : col) + '|' + (opt && opt.rider === false ? 0 : opt && opt.rider ? 1 : 'x'); let t = TPL[k];
   if (!t) { try { t = TPL[k] = fn(col, opt); G5.veh.built[kind] = (G5.veh.built[kind] || 0) + 1; G5.veh.tris[kind] = Math.round(t.attributes.position.count / 3) } catch (e) { console.warn('g5 vehicle ' + kind, e); return V0[kind] ? V0[kind](col, opt) : null } }
   return t.clone() } }
 for (const k of ['car', 'hatch', 'taxi', 'suv', 'van', 'sport', 'pickup']) if (V0[k] || k !== 'taxi') inst(k, col => car(SPEC[k], col));
@@ -227,6 +229,12 @@ CY.vehMat = function (ctx) { const m = VM0(ctx), ob = m.onBeforeCompile;
     sh.vertexShader = 'attribute float aMat;\nvarying float vG5Mat;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n  vG5Mat = aMat;');
     sh.fragmentShader = 'varying float vG5Mat;\n' + sh.fragmentShader.replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\n  { float gm = floor(vG5Mat + .5);\n    if (gm == 1.) { roughnessFactor = .24; metalnessFactor = .32; }\n    else if (gm == 2.) { roughnessFactor = .05; metalnessFactor = .7; diffuseColor.rgb *= .7; }\n    else if (gm == 3.) { roughnessFactor = .16; metalnessFactor = .75; }\n    else if (gm == 4.) { roughnessFactor = .9; metalnessFactor = 0.; } }') };
   const ck = m.customProgramCacheKey; m.customProgramCacheKey = () => (ck ? ck() : '') + '|g5veh'; return m };
+/* static parked vehicles (instanced rows, the GTA kerbside cars, mission trucks) always use the Low tier: hundreds of them stand along
+   the streets, mostly far away, and they were the whole 5.0 frame-rate cost on Medium. Moving traffic keeps the preset's tier; the
+   car you take over is rebuilt by vehicles.js at the preset's tier. */
+const lowCall = (fn, self, args) => { const f0 = FORCE; FORCE = 0; try { return fn.apply(self, args) } finally { FORCE = f0 } };
+{ const P0 = CY.parked; if (P0) CY.parked = function () { return lowCall(P0, this, arguments) } }
+const VEH = AV.veh; if (VEH && VEH.geo) { const g0 = VEH.geo; VEH.geo = function () { return lowCall(g0, this, arguments) } }
 G5.veh.kinds = Object.keys(TPL);
 G5.veh.SPEC = SPEC; G5.veh.loft = loft; G5.veh.stations = stations; G5.veh.wheel = wheel; G5.veh.vm = vm; G5.veh.prt = prt; G5.veh.barM = barM;
 })(window.AV);

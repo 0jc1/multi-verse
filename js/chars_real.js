@@ -637,6 +637,7 @@ C.brain = function (g, o) {
       if (gest === 'dj' && !talking) { const bt = o.beat ? o.beat() : t * 2, pl = Math.exp(-(bt % 1) * 5); P.head[0] += pl * .12 * red; P.hip.y -= pl * .025 * s * red;
         P.hands.L = { p: st.R.P[st.I.head].clone().add(_u.set(.13 * s, .02 * s, -.02 * s)), pole: st.R.P[st.I.uarmL].clone().add(_u.set(.8, -.8, -.2)), q: null }; P.curl.L = [.2, .25, .3, .35, .1];
         P.hands.R = { p: new V(-.22 * s + Math.sin(bt * Math.PI) * .07 * s, (o.deckY || 1.62) / g.scale.y, (o.deckZ || .78) * s), pole: st.R.P[st.I.uarmR].clone().add(_u.set(-.8, -.5, -.4)), q: null }; P.curl.R = [.35, .4, .5, .55, .3] }
+      if (gest && C.GEST && C.GEST[gest]) try { C.GEST[gest]({ st, P, B, o, g, t, s, red, talking }) } catch (e) { }   /* 4.0 music: extra performer gestures (js/og_turntablists.js) */
       solve(st, P, dt);
     }
   };

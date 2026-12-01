@@ -9,3 +9,7 @@ assets/music/stone_ape_band/
 assets/models/polyhaven/*/
 assets/models/polyhaven/textures/
 assets/models/polyhaven/textures/
+
+# 4.0 music: the OG Turntablists set is a HARD LINK to the owner's recording (tools/music_link.mjs), never committed or copied
+assets/music/og_turntablists/
+test-results/

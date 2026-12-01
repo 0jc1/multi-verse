@@ -443,6 +443,7 @@ SK.tick = function (mins, dt) {
   const T = useMoon ? [.55, .62, .85] : transmitJ(sx, sy, sz);
   let inten = useMoon ? (SK.nightK * moonUp * .55) : (1.55 * Math.pow(SK.dayK, .75) * (1 - .32 * SK.cloud));
   if (F) inten = F.sun == null ? .35 : F.sun;
+  if (useMoon && W && W.sky && W.sky.moonK) inten *= W.sky.moonK;   /* G4: per-world moonlight (a full moon was lighting streets like dusk) */
   { const m = Math.max(T[0], T[1], T[2]) || 1; SK.lightCol = T.map(v => v / m) }
   SK.lightIntensity = inten;
 

@@ -84,7 +84,7 @@ function buildAO(W, cfg) {
    Only static, non-instanced meshes directly under the world group; vertex attributes are copied as they are. */
 const TILE = 80;
 function chunkMesh(o, out) {
-  const g = o.geometry, pos = g.attributes.position; if (!pos || o.isSkinnedMesh || o.isInstancedMesh || o.morphTargetInfluences) return false;
+  const g = o.geometry, pos = g.attributes.position; if (!pos || o.isSkinnedMesh || o.isInstancedMesh || o.morphTargetInfluences) return false; if (o.material && o.material.isMeshBasicMaterial) return false;   /* unlit backdrops (mountains, sky props) stay whole */
   const triN = g.index ? g.index.count / 3 : pos.count / 3; if (triN < 3000) return false; if (!g.boundingBox) g.computeBoundingBox(); const bb = g.boundingBox; if (Math.max(bb.max.x - bb.min.x, bb.max.z - bb.min.z) < TILE * 1.6 || bb.max.y - bb.min.y < .6) return false;   /* small, or the flat ground (cheap; other passes sample it whole) */
   o.updateMatrixWorld(true); const e = o.matrixWorld.elements; if (Math.abs(e[0] - 1) > 1e-6 || Math.abs(e[5] - 1) > 1e-6 || Math.abs(e[10] - 1) > 1e-6 || e[1] || e[2] || e[4] || e[6] || e[8] || e[9]) return false;   /* identity rotation/scale only (batches are) */
   const ix = g.index ? g.index.array : null, P = pos.array, tx = e[12], tz = e[14], cells = new Map();

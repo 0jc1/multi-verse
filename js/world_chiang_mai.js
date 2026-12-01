@@ -300,6 +300,7 @@ AV.registerWorld({
       if (!lanna) for (const u of [.12, L - .12]) P(wallM, BG.box, sh(.9), u, h / 2, .05, .24, h, .12);
       const sf = lanna ? 'fwood' : SHOP[r() * SHOP.length | 0];
       P(facM, cell(sf), 0xffffff, L / 2, 1.58, .03, L - .55, 3.15, .06, OPEN[sf] ? .75 : 0);
+      if (OPEN[sf]) { const sv = new THREE.Vector3(L / 2, 0, 1.6).applyMatrix4(FR); (ctx.g4spill = ctx.g4spill || []).push([sv.x, 3.1, sv.z, 0xffe6c0, Math.min(5.5, L * .7)]) }   /* G4: light spilling from open shops at night */
       P(wallM, BG.box, sh(.94), L / 2, 3.25, .06, L - .3, .2, .14);
       if (!lanna || r() < .6) { const sw = Math.min(L - .9, 4.6), shh = Math.min(lanna ? .52 : .95, sw / 4.4); P(facM, cell('s' + (r() * 16 | 0)), 0xffffff, L / 2, 3.38 + shh / 2, .16, sw, shh, .1, .9) }
       if (!lanna && r() < .75) { const ac = AWN[r() * AWN.length | 0], dep = 1.3 + r() * .5; P(awnM, BG.box, ac, L / 2, 3.0, dep / 2, L - .3, .04, dep, 0, .2); P(awnM, BG.box, ac, L / 2, 3.0 - Math.sin(.2) * dep / 2 - .07, dep * Math.cos(.2) - .02, L - .3, .14, .03);

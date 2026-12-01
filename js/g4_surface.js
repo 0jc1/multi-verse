@@ -16,7 +16,7 @@ const R = AV.R, G4 = AV.g4; if (!R || !G4 || !R.capabilities.isWebGL2 || !THREE.
 /* layer order = shader constants below. [role, metres per tile] */
 const LAYERS = [['asphalt', 5], ['pave', 2.2], ['plaster', 3.2], ['oldplaster', 3.2], ['brick', 2.4], ['wood', 2.6], ['tile', 2.6], ['metal', 2.2], ['concrete', 3.5], ['grass', 3.5], ['dirt', 4], ['stone', 2.4], ['cobble', 2.6], ['shutter', 2.4]];
 const S = { state: 'idle', mats: 0, size: 0, ms: 0, err: null, layers: 0 }; let arrA = null, arrN = null, packP = null, packedSize = 0;
-const U = { g4A: { value: null }, g4N: { value: null }, g4On: { value: 0 }, g4Fade: { value: new THREE.Vector2(38, 90) }, g4Scale: { value: LAYERS.map(l => 1 / l[1]) }, g4K: { value: 1 }, g4Pale: { value: 1 } };
+const U = { g4A: { value: null }, g4N: { value: null }, g4On: { value: 0 }, g4Fade: { value: new THREE.Vector2(38, 90) }, g4Scale: { value: LAYERS.map(l => 1 / l[1]) }, g4K: { value: 1 }, g4Pale: { value: 1 }, g4Con: { value: 1 } };
 const SF = AV.g4surf = { stats: () => Object.assign({}, S), ready: () => S.state === 'idle' || S.state === 'ready' || S.state === 'off' || S.state === 'missing' || S.state === 'error', U };
 
 /* ---------- worker: fetch + decode + resize + pack ---------- */
@@ -50,7 +50,7 @@ const VERT_HEAD = 'varying vec3 vG4P;\nvarying vec3 vG4N;\n';
 const VERT_BODY = `#include <project_vertex>
   { vec4 g4w = modelMatrix * vec4(transformed, 1.0); vG4P = g4w.xyz; vG4N = normalize(mat3(modelMatrix) * objectNormal); }`;
 const FRAG_HEAD = `precision highp sampler2DArray;
-uniform sampler2DArray g4A; uniform sampler2DArray g4N; uniform float g4On; uniform vec2 g4Fade; uniform float g4Scale[${LAYERS.length}]; uniform float g4K; uniform float g4Pale;
+uniform sampler2DArray g4A; uniform sampler2DArray g4N; uniform float g4On; uniform vec2 g4Fade; uniform float g4Scale[${LAYERS.length}]; uniform float g4K; uniform float g4Pale; uniform float g4Con;
 varying vec3 vG4P; varying vec3 vG4N;
 /* surface class from the final base colour (linear) + orientation */
 float g4Layer(vec3 c, vec3 n) {
@@ -89,7 +89,7 @@ const FRAG_COLOR = `#include <color_fragment>
       if (w.z > .01) { vec4 t = texture(g4A, vec3(uvZ, L)); vec3 q = texture(g4N, vec3(uvZ, L)).xyz * 2.0 - 1.0; a += t * w.z; nn += vec3(q.x * sign(N.z), q.y, 0.0) * w.z; }
       /* macro variation: the same layer 11x larger, luminance only (breaks visible tiling), + per-building tint jitter */
       float mac = dot(texture(g4A, vec3((w.y > .5 ? vG4P.xz : (w.x > w.z ? vG4P.zy : vG4P.xy)) * sc * .09, L)).rgb, vec3(.333)) * 2.0;
-      vec3 ratio = a.rgb * 2.0; ratio = mix(vec3(dot(ratio, vec3(.333))), ratio, .55);
+      vec3 ratio = pow(max(a.rgb * 2.0, vec3(0.0)), vec3(g4Con)); ratio = mix(vec3(dot(ratio, vec3(.333))), ratio, .55);
       diffuseColor.rgb *= mix(vec3(1.0), ratio * mix(1.0, mac, .45), g4k);
       g4r = a.a; g4nw = nn; } }
   #endif
@@ -121,7 +121,7 @@ function patch(m) {
 
 /* ---------- world hook ---------- */
 function run(W, cfg) {
-  const P = G4.P(); if (!P.surf) { U.g4On.value = 0; S.state = 'off'; return } U.g4K.value = cfg.surfK == null ? 1 : cfg.surfK; U.g4Pale.value = cfg.pale == null ? 1 : cfg.pale; const f = cfg.surfFade || [38, 95]; U.g4Fade.value.set(f[0] * (P.surf > 512 ? 1.4 : 1), f[1] * (P.surf > 512 ? 1.4 : 1));
+  const P = G4.P(); if (!P.surf) { U.g4On.value = 0; S.state = 'off'; return } U.g4K.value = cfg.surfK == null ? 1 : cfg.surfK; U.g4Pale.value = cfg.pale == null ? 1 : cfg.pale; U.g4Con.value = cfg.con == null ? 1 : cfg.con; const f = cfg.surfFade || [38, 95]; U.g4Fade.value.set(f[0] * (P.surf > 512 ? 1.4 : 1), f[1] * (P.surf > 512 ? 1.4 : 1));
   pack(P.surf).then(ok => { if (!ok || AV.W !== W) return; let n = 0; const seen = new Set();
     for (const o of W.ctx.group.children) { if (!o.isMesh || o.isSkinnedMesh || o.isInstancedMesh || o.userData.g4ao) continue; for (const m of (Array.isArray(o.material) ? o.material : [o.material])) { if (seen.has(m)) continue; seen.add(m); if (eligible(m, o)) { patch(m); n++ } } }
     S.mats += n; U.g4On.value = 1 }) }

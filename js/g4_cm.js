@@ -7,15 +7,18 @@
 const G4 = AV.g4; if (!G4) return;
 G4.WORLDS.chiang_mai = {
   aoK: 1.05, aoWidth: 1.6, aoFoot: 1.2,      /* contact AO strength / ground skirt width (m) / damp wall-foot band height (m) */
-  surfK: 1, surfFade: [42, 110], pale: .78,  /* albedo cap for very pale render / paving */
+  surfK: 1, surfFade: [42, 110], pale: .78, con: 1.45,  /* albedo cap for very pale render / paving */
               /* surface detail strength / fade distance (m) */
-  flora: 'tropical', arch: 'thai' };
+  flora: 'tropical', arch: 'thai',
+  /* Doi Suthep (west, with the gold chedi of the old builder on top) and the hazy ranges around the Ping valley */
+  backdrop: { r: [650, 900], h: [40, 175], cx: 50, cz: 0, peaks: [[185, 312, 8], [203, 235, 13], [165, 205, 11], [300, 150, 25]], col: [0x3e5e4c, 0x8ea6b6],
+    hide: o => o.material && o.material.isMeshBasicMaterial && o.material.vertexColors && o.material.fog === false && o.geometry && (o.geometry.boundingSphere || (o.geometry.computeBoundingSphere(), o.geometry.boundingSphere)).radius > 400 } };
 G4.LOOK.chiang_mai = {
   grade: { con: 1.1, sat: 1.16, lift: [0, .006, .016], gain: [1.035, 1.0, .955], vig: .2, grain: .01 },
-  sky: { cloud: .45, exp: .84, amb: .72, skyK: .42, tint: [0xffd8a8, 0xf4e4c8, .08, .1] },
+  sky: { cloud: .3, exp: .86, amb: .86, skyK: .5, moonK: .4, tint: [0x6aa8ff, 0xe6ecf0, .16, .05] },
   fog: { near: 45, far: 260 } };
 /* apply the sky / fog part of the look on arrival (the grade part is applied by g4_core) */
 G4.hooks.push((W, cfg) => { const L = G4.LOOK[W.id]; if (!L || !W.sky) return; const s = L.sky || {};
-  if (W.sky.dome && s.cloud != null && AV.S.cmMode !== 'lantern') W.sky.dome.cloud = s.cloud; if (s.exp) W.sky.exp = s.exp; if (s.amb) W.sky.amb = s.amb; if (s.skyK) W.sky.skyK = s.skyK; if (s.tint && W.sky.tint) W.sky.tint = s.tint;
+  if (W.sky.dome && s.cloud != null && AV.S.cmMode !== 'lantern') W.sky.dome.cloud = s.cloud; if (s.exp) W.sky.exp = s.exp; if (s.amb) W.sky.amb = s.amb; if (s.skyK) W.sky.skyK = s.skyK; if (s.moonK) W.sky.moonK = s.moonK; if (s.tint && W.sky.tint) W.sky.tint = s.tint;
   if (L.fog && AV.scene.fog && AV.scene.fog.isFog) { AV.scene.fog.near = L.fog.near; AV.scene.fog.far = Math.min(L.fog.far, AV.cam.far * .98) } });
 })(window.AV);

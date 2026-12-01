@@ -99,8 +99,8 @@ AV.hud = function () {
   $('top').innerHTML = '<b>' + tr('Credits', 'Créditos') + ': ' + S.money + '</b> · ' + (W ? W.name : '') + '<br>' + tr('Day', 'Día') + ' ' + S.day + ' · ' + String(hh).padStart(2, '0') + ':' + String(mm).padStart(2, '0') + '<br>' +
     (AV.careers ? AV.careers.label() : S.job ? tr('Job: café helper', 'Trabajo: ayudante de café') : tr('Unemployed', 'Sin trabajo')) + '<br>' + (S.rentDays > 0 ? tr('Rented: ', 'Alquilado: ') + S.rentDays + tr(' days left', ' días restantes') : tr('No home yet', 'Sin casa'));
 };
-AV.hintText = () => AV.device === 'phone' ? '' : tr('WASD move · Shift run · Space jump · E interact · P Portal Pipe · T city map · G missions · Z phone · I inventory · O settings · M mute · R unstuck · F3 FPS · Esc menu/mouse',
-  'WASD mover · Shift correr · Espacio saltar · E interactuar · P Pipa-Portal · T mapa · I inventario · O ajustes · M silencio · R desbloquear · F3 FPS · Esc menú/ratón');
+AV.hintText = () => AV.device === 'phone' ? '' : tr('WASD move · Shift run · Space jump · E interact · P Portal Pipe · T city map · G missions · Z phone · I inventory · C camera (1st / 3rd person) · O settings · M mute · R unstuck · F3 FPS · Esc menu/mouse',
+  'WASD mover · Shift correr · Espacio saltar · E interactuar · P Pipa-Portal · T mapa · I inventario · C cámara (1ª / 3ª persona) · O ajustes · M silencio · R desbloquear · F3 FPS · Esc menú/ratón');
 AV.showHint = function () {
   const el = $('hint'), esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   el.innerHTML = AV.hintText().split(' · ').filter(Boolean).map(s => {
@@ -341,10 +341,10 @@ function update(dt) {
     else { ax = -sn * f + cs * s; az = -cs * f - sn * s; const l = Math.hypot(ax, az); if (l > 1) { ax /= l; az /= l }
       P.yaw += ((keys.ArrowLeft ? 1 : 0) - (keys.ArrowRight ? 1 : 0)) * 2 * dt; if ((keys.Space || T.jump) && P.on) { P.vy = W.gravityAt && W.gravityAt(P.x, P.z) === 0 ? 2.6 : 7 * (AV.jumpMul || 1); P.on = false } }
   }
-  /* V0.9.7: TRUE zero gravity where a world returns gravityAt 0 (Club Graviton): you float; Space/Jump rises, C/Sink goes down, gentle drag */
+  /* V0.9.7: TRUE zero gravity where a world returns gravityAt 0 (Club Graviton): you float; Space/Jump rises, Ctrl/Sink goes down (C = camera), gentle drag */
   const zeroG = !!(W.gravityAt && W.gravityAt(P.x, P.z) === 0);
-  if (zeroG && !AV.blocking()) { const up = (keys.Space || T.jump ? 1 : 0) - (keys.KeyC || keys.ControlLeft || T.sink ? 1 : 0); P.vy += up * 6 * dt; P.vy *= 1 - Math.min(1, .45 * dt) }
-  if (zeroG !== AV.inZeroG) { AV.inZeroG = zeroG; const zb = $('tZ'); if (zb) zb.style.display = zeroG && AV.device === 'phone' ? 'block' : 'none'; if (zeroG) AV.toast(tr('ZERO GRAVITY! Jump to float · Space / Jump rises · C / Sink goes down', '¡GRAVEDAD CERO! Salta para flotar · Espacio / Saltar sube · C / Bajar baja')) }
+  if (zeroG && !AV.blocking()) { const up = (keys.Space || T.jump ? 1 : 0) - (keys.ControlLeft || keys.ControlRight || T.sink ? 1 : 0); P.vy += up * 6 * dt; P.vy *= 1 - Math.min(1, .45 * dt) }
+  if (zeroG !== AV.inZeroG) { AV.inZeroG = zeroG; const zb = $('tZ'); if (zb) zb.style.display = zeroG && AV.device === 'phone' ? 'block' : 'none'; if (zeroG) AV.toast(tr('ZERO GRAVITY! Jump to float · Space / Jump rises · Ctrl / Sink goes down', '¡GRAVEDAD CERO! Salta para flotar · Espacio / Saltar sube · Ctrl / Bajar baja')) }
   /* V0.9.4: speedMul (Chiang Mai scooter) */
   if (dv) { P.vx = dv[0]; P.vz = dv[1] } else { const sp = (run ? 7.5 : 4) * (W.speedMul ? W.speedMul() : 1) * (AV.speedMul || 1),   /* 2.2: AV.speedMul / gravMul / jumpMul: item effects (effects.js) */ k = Math.min(1, (P.on ? 14 : 3) * dt); P.vx += (ax * sp - P.vx) * k; P.vz += (az * sp - P.vz) * k }
   const gs = W.gravityAt ? W.gravityAt(P.x, P.z) : 1; AV.gravityScale += (gs - AV.gravityScale) * Math.min(1, 3 * dt); if (zeroG) AV.gravityScale = 0;

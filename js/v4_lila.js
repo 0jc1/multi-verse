@@ -106,7 +106,7 @@ function animate(R, dt, v, t) {
     if (!L.front) { hipA += -1.25 * A.sit - 1.3 * A.lie + .2 * A.bow; kneeA += 2.1 * A.sit + 2.2 * A.lie } else { hipA += .35 * A.sit - 1.35 * A.lie - 1.2 * A.bow; kneeA += -.25 * A.sit + .5 * A.lie + .6 * A.bow }
     L.hip.rotation.x = hipA; L.knee.rotation.x = kneeA }
   /* head: track the player, sniff the ground, tilt, look around */
-  const P = AV.P, o = R.root, dx = P.x - o.position.x, dz = P.z - o.position.z, want = Math.atan2(dx, dz) - o.rotation.y;
+  const P = LI._lookAt || AV.P, o = R.root, dx = P.x - o.position.x, dz = P.z - o.position.z, want = Math.atan2(dx, dz) - o.rotation.y;
   let rel = Math.atan2(Math.sin(want), Math.cos(want)); rel = Math.max(-.9, Math.min(.9, rel)) * (v < .3 ? 1 : .2);
   A.look = ease(A.look, rel, 4, dt); R.neck.rotation.y = A.look * .6; R.head.rotation.y = A.look * .4;
   R.neck.rotation.x = .55 * A.sniff + .5 * A.lie - .25 * A.sit + .35 * A.bow - .15 * run + Math.sin(t * 9) * .05 * A.sniff;
@@ -132,34 +132,101 @@ LI.show = function () { const W = AV.W; if (!W || !W.ctx || (S() && S().off)) re
 LI.hide = function () { const R = LI.rig; if (R && R.root.parent) R.root.parent.remove(R.root) };
 /* her own interaction point (follows her) */
 let T = null;
-function attachT(W) { T = { x: D.x, z: D.z, r: 1.6, lila: true, label: () => '🐾 ' + (S().name || 'Lila') + tr(' (pet, treat, fetch, sit)', ' (acariciar, premio, pelota, sentada)'), fn: () => LI.menu(), show: () => !AV.drive && !!LI.rig && !!LI.rig.root.parent }; W.T.push(T) }
+function attachT(W) { T = { x: D.x, z: D.z, r: 1.6, lila: true, label: () => D.alert ? '🐾 ' + tr('Follow Lila → ', 'Seguir a Lila → ') + D.alert.c.label : '🐾 ' + (S().name || 'Lila') + tr(' (pet, treat, fetch, sit)', ' (acariciar, premio, pelota, sentada)'), fn: () => (D.alert ? LI.answer('go') : LI.menu()), show: () => !AV.drive && !!LI.rig && !!LI.rig.root.parent }; W.T.push(T) }
 const bark = (n) => { if (!AV.audio || !AV.audio.blip) return; for (let i = 0; i < (n || 1); i++) setTimeout(() => { AV.audio.blip(720 + Math.random() * 120, .07, 'square', .05); setTimeout(() => AV.audio.blip(520, .06, 'sawtooth', .04), 50) }, i * 230) };
 LI.bark = bark;
 LI.menu = function () { const nm = esc(S().name || 'Lila'), p = AV.panel('cmp', '<h3>🐾 ' + nm + '</h3><p>' + tr('Your tiny black-and-tan dachshund. She goes everywhere with you and sniffs out jobs, friends and things to do.', 'Tu pequeña salchicha negra y fuego. Va contigo a todas partes y olfatea trabajos, amigos y cosas que hacer.') + '</p><div class="lwBtns">' +
-  '<button data-l="pet">🤲 ' + tr('Pet her', 'Acariciarla') + '</button><button data-l="treat">🦴 ' + tr('Give a treat', 'Darle un premio') + '</button><button data-l="fetch">🎾 ' + tr('Play fetch', 'Tirar la pelota') + '</button><button data-l="sit">🪑 ' + tr('Sit!', '¡Sienta!') + '</button><button data-l="find">👃 ' + tr('Find something to do', 'Busca algo que hacer') + '</button><button data-close>' + tr('Close', 'Cerrar') + '</button></div>');
-  p.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { AV.closePanel('cmp'); LI[b.dataset.l]() }) };
+  '<button data-l="pet">🤲 ' + tr('Pet her', 'Acariciarla') + '</button><button data-l="treat">🦴 ' + tr('Give a treat', 'Darle un premio') + '</button><button data-l="fetch">🎾 ' + tr('Play fetch', 'Tirar la pelota') + '</button><button data-l="sit">🪑 ' + tr('Sit!', '¡Sienta!') + '</button><button data-l="find">👃 ' + tr('Find something to do', 'Busca algo que hacer') + '</button><button data-l="savedPanel">🔖 ' + tr('Saved sniffs', 'Olfateos guardados') + ' (' + later().length + ')</button>' + '<p style="margin:8px 0 2px;font-size:13px">' + tr('She goes sniffing on her own:', 'Olfatea por su cuenta:') + ' <select id="v5LF"><option value="1">' + tr('often', 'a menudo') + '</option><option value="0.5">' + tr('sometimes', 'a veces') + '</option><option value="0">' + tr('only when I ask', 'solo si se lo pido') + '</option></select> <label><input id="v5LM" type="checkbox"' + (S().marker !== false ? ' checked' : '') + '> ' + tr('GPS marker', 'Marcador GPS') + '</label></p>' + '<button data-close>' + tr('Close', 'Cerrar') + '</button></div>');
+  p.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { AV.closePanel('cmp'); LI[b.dataset.l]() }); const fs = p.querySelector('#v5LF'); if (fs) { fs.value = String(freq()); fs.onchange = () => LI.setFreq(+fs.value) } const mk = p.querySelector('#v5LM'); if (mk) mk.onchange = () => { S().marker = mk.checked; AV.save && AV.save() } };
 const esc = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
 const emit = (e, d) => { try { AV.mis && AV.mis.emit && AV.mis.emit(e, d) } catch (x) { } };
 LI.pet = function () { LI.stats.pets++; emit('lila_pet'); A.happy = 1; A.hop = .06; A.tilt = .35; LI.state = 'follow'; const s = S(); s.mood = Math.min(1, (s.mood || .7) + .08); bark(1); AV.toast('🐾 ' + tr('Lila wiggles from nose to tail.', 'Lila se menea de la nariz a la cola.')) };
-LI.treat = function () { A.happy = 1; A.hop = .08; LI.state = 'sit'; D.sitT = 4; const s = S(); s.mood = 1; bark(2); AV.toast('🦴 ' + tr('Sit… good girl! Treat gone in one crunch.', 'Sienta… ¡buena chica! El premio desaparece de un mordisco.')) };
+LI.treat = function () { A.happy = 1; A.hop = .08; LI.state = 'sit'; D.sitT = 4; if ((S().mood || .7) > .95 && Math.random() < .45) setTimeout(() => { if (LI.state === 'sit') LI.zoomies() }, 2600); const s = S(); s.mood = 1; bark(2); AV.toast('🦴 ' + tr('Sit… good girl! Treat gone in one crunch.', 'Sienta… ¡buena chica! El premio desaparece de un mordisco.')) };
 LI.sit = function () { LI.state = 'sit'; D.sitT = 10; A.tilt = -.3; AV.toast('🐕 ' + tr('Lila sits and looks up at you.', 'Lila se sienta y te mira.')) };
 LI.fetch = function () { const W = AV.W, R = LI.rig; if (!W || !R) return; const P = AV.P; let d = 11; let bx, bz; for (; d > 3; d -= 2) { bx = P.x - Math.sin(P.yaw) * d; bz = P.z - Math.cos(P.yaw) * d; if (ground(W, bx, bz) !== null && AV.isFree(W, bx, bz, .2)) break }
   if (d <= 3) return AV.toast(tr('No room to throw here.', 'Aquí no hay sitio para tirarla.')); LI.stats.fetches++; D.fetch = { x0: P.x, z0: P.z, x: bx, z: bz, t: 0, phase: 'fly' }; R.ball.visible = true; LI.state = 'bow'; bark(2) };
 LI.find = () => LI.discover(true);
 LI.release = function () { D.sitT = 0; LI.state = 'follow' };
 LI.stay = function (st, secs) { LI.state = st || 'stand'; D.sitT = secs || 8 };   /* hold a pose (photos, tricks, cut-scenes) */
-/* ---------- discovery: missions first, then shops / activities ---------- */
-LI.discover = function (asked) { const W = AV.W; if (!W) return false; const P = AV.P, seen = S().seen || (S().seen = {}), M = AV.mis, cands = [];
-  if (M && M.defs) for (const id of Object.keys(M.defs)) { const d = M.defs[id]; if (d.w && d.w !== W.id) continue; let ok = false; try { ok = M.available(id) } catch (e) { } if (!ok) continue;
-    const giver = typeof d.giver === 'string' ? d.giver : null; const t = W.T.find(t => t.npc && giver && t.npc.id === giver); if (!t) continue; const dd = Math.hypot(t.x - P.x, t.z - P.z); if (dd < 4 || dd > 45) continue; cands.push({ x: t.x, z: t.z, d: dd, kind: 'mis', id, label: (AV.NPCS[giver] && AV.NPCS[giver].name || giver) + ': ' + (d.title ? (Array.isArray(d.title) ? tr(d.title[0], d.title[1]) : d.title) : '') }) }
-  if (!cands.length) for (const t of W.T) { if (t.npc || t.lwCrime || t.lila || !isFinite(t.x)) continue; let lab = ''; try { lab = typeof t.label === 'function' ? t.label() : '' } catch (e) { } if (!lab || /Steal|Robar|Leave|Salir|go in|Entrar/i.test(lab)) continue;
-    const dd = Math.hypot(t.x - P.x, t.z - P.z); if (dd < 5 || dd > 35 || seen[W.id + ':' + Math.round(t.x) + ',' + Math.round(t.z)]) continue; cands.push({ x: t.x, z: t.z, d: dd, kind: 'place', label: lab.replace(/^E\s*[—-]\s*/, '') }) }
+/* ---------- discovery 5.0: she ALERTS you, then LEADS you there, and the place is named when you arrive ----------
+   Owner's playtest: "when the game says Lila found something I frequently cannot tell what she discovered or where I should go".
+   Flow:  sniff -> ALERT (she stops, points her nose at it, a small card names it with distance + direction; nothing modal)
+          E (or "Follow her") -> LEAD: she trots ahead along a real route, stops and looks back if you fall behind, a soft paw
+             beacon floats over the spot, optional GPS marker (her menu: Map marker on/off)
+          you arrive -> ARRIVAL card: what it is + its own action button (talk / enter / play), "Good girl!" treat
+          "Later" or simply ignoring the alert -> saved in "Lila's saved sniffs" (her menu, the 🔍 Find panel and the map)
+          "Not now" -> dropped for today, and she waits longer before the next one (2 x "not now" in a row = she only sniffs when asked)
+   Her frequency (menu): often / sometimes / only when I ask.  Global interruption budget: AV.interrupt (v5_opps.js). */
+const KIND = { mis: ['❗', 'someone with a job for you', 'alguien con un trabajo para ti'], shop: ['🛍️', 'a shop or service', 'una tienda o servicio'], act: ['🎯', 'something to do', 'algo que hacer'], place: ['🟡', 'a place worth a look', 'un lugar que merece la pena'] };
+const kindOf = lab => /shop|store|buy|menu|café|cafe|bar|market|eat|drink|order|records|bakery|tienda|comprar|carta|mercado|pedir|bebe|come/i.test(lab) ? 'shop' : /play|game|court|pool|karaoke|dance|ride|swim|dive|jam|dj|photo|skate|arcade|jugar|bailar|bucear|partida/i.test(lab) ? 'act' : 'place';
+const dirWord = (dx, dz) => { const P = AV.P, a = Math.atan2(dx, dz), rel = Math.atan2(Math.sin(a - P.yaw - Math.PI), Math.cos(a - P.yaw - Math.PI)), d = Math.abs(rel); return d < .5 ? tr('straight ahead', 'todo recto') : d > 2.6 ? tr('behind you', 'detrás de ti') : rel > 0 ? tr('to your left', 'a tu izquierda') : tr('to your right', 'a tu derecha') };
+const freq = () => { const f = S().freq; return f == null ? 1 : f };   /* 1 often, .5 sometimes, 0 only when asked */
+const later = () => (S().later = S().later || []);
+const keyOf = (w, c) => w + ':' + Math.round(c.x) + ',' + Math.round(c.z);
+function candidates(W, fresh) { const P = AV.P, seen = S().seen || (S().seen = {}), M = AV.mis, cands = [], ok = c => !fresh || !seen[keyOf(W.id, c)];
+  if (M && M.defs) for (const id of Object.keys(M.defs)) { const d = M.defs[id]; if (d.w && d.w !== W.id) continue; let av = false; try { av = M.available(id) } catch (e) { } if (!av) continue;
+    const giver = typeof d.giver === 'string' ? d.giver : null; const t = W.T.find(t => t.npc && giver && t.npc.id === giver); if (!t) continue; const dd = Math.hypot(t.x - P.x, t.z - P.z); if (dd < 4 || dd > 60) continue;
+    const c = { x: t.x, z: t.z, d: dd, kind: 'mis', id, who: giver, label: (AV.NPCS[giver] && AV.NPCS[giver].name || giver) + ': ' + (d.title ? (Array.isArray(d.title) ? tr(d.title[0], d.title[1]) : d.title) : '') }; if (ok(c)) cands.push(c) }
+  if (!cands.length) for (const t of W.T) { if (t.npc || t.lwCrime || t.lila || t.being || !isFinite(t.x)) continue; if (t.show) { try { if (!t.show()) continue } catch (e) { continue } } let lab = ''; try { lab = typeof t.label === 'function' ? t.label() : (t.label || '') } catch (e) { } if (!lab || /Steal|Robar|Leave|Salir|go in|Entrar|portal|Portal/i.test(lab)) continue;
+    const dd = Math.hypot(t.x - P.x, t.z - P.z); if (dd < 6 || dd > 45) continue; const label = lab.replace(/^E\s*[—:-]\s*/, ''), c = { x: t.x, z: t.z, d: dd, kind: kindOf(label), label }; if (ok(c)) cands.push(c) }
+  return cands }
+LI.discover = function (asked) { const W = AV.W; if (!W || AV.drive) return false; const cands = candidates(W, true);
   if (!cands.length) { if (asked) { LI.state = 'sniff'; setTimeout(() => { if (LI.state === 'sniff') LI.state = 'follow' }, 2500); AV.toast('👃 ' + tr('Lila sniffs around… nothing new right here. Try another street!', 'Lila olfatea… aquí no hay nada nuevo. ¡Prueba otra calle!')) } return false }
-  cands.sort((a, b) => (a.kind === b.kind ? a.d - b.d : a.kind === 'mis' ? -1 : 1)); const c = cands[Math.floor(Math.random() * Math.min(3, cands.length))];
-  seen[W.id + ':' + Math.round(c.x) + ',' + Math.round(c.z)] = AV.S.day; D.poi = c; LI.state = 'explore'; LI.stats.discovered++; bark(1); return c };
-function found(c) { bark(3); emit('lila_found', c.kind); A.happy = .8; A.hop = .05; LI.state = 'sit'; D.sitT = 6;
-  const p = AV.panel('cmp', '<h3>🐾 ' + tr('Lila found something!', '¡Lila ha encontrado algo!') + '</h3><p><b>' + esc(c.label) + '</b></p><p>' + (c.kind === 'mis' ? tr('Someone here has a job for you. Lila is sitting next to them, wagging.', 'Aquí alguien tiene un trabajo para ti. Lila está sentada a su lado, moviendo la cola.') : tr('She is sitting by it, tail going.', 'Está sentada al lado, moviendo la cola.')) + '</p><div class="lwBtns"><button data-go>📍 ' + tr('Show me the way', 'Llévame') + '</button><button data-close>' + tr('Later', 'Luego') + '</button></div>');
-  const b = p.querySelector('[data-go]'); if (b) b.onclick = () => { AV.closePanel('cmp'); if (AV.minimap && AV.minimap.setDest) AV.minimap.setDest(c.x, c.z, c.label); AV.toast('📍 ' + c.label) }; LI.lastFound = c }
+  cands.sort((a, b) => (a.kind === b.kind ? a.d - b.d : a.kind === 'mis' ? -1 : b.kind === 'mis' ? 1 : a.d - b.d)); const c = cands[Math.floor(Math.random() * Math.min(3, cands.length))];
+  c.w = W.id; S().seen[keyOf(W.id, c)] = AV.S.day; LI.stats.discovered++; bark(1);
+  if (asked) LI.lead(c); else alertFor(c); return c };
+/* ALERT: she stops, points, a small card; E = follow */
+let card = null;
+function cardEl() { if (card) return card; const css = document.createElement('style'); css.textContent = '#v5Lila{position:fixed;left:50%;bottom:205px;transform:translateX(-50%);z-index:40;max-width:min(520px,92vw);background:rgba(24,16,10,.88);color:#fff;border:1px solid #c8844a;border-radius:12px;padding:9px 12px;font:14px/1.35 system-ui,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.4);display:none}#v5Lila b{color:#ffcf8a}#v5Lila .k{opacity:.75;font-size:12px}#v5Lila .row{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}#v5Lila button{background:#3a2616;color:#fff;border:1px solid #c8844a;border-radius:8px;padding:4px 9px;font:13px system-ui,sans-serif;cursor:pointer}#v5Lila button:hover{background:#5a3a20}';
+  document.head.appendChild(css); card = document.createElement('div'); card.id = 'v5Lila'; document.body.appendChild(card); return card }
+function hideCard() { if (card) card.style.display = 'none' }
+function alertFor(c) { D.alert = { c, t: 0 }; LI.state = 'point'; D.sitT = 0; A.tilt = .3; A.happy = .5;
+  const k = KIND[c.kind] || KIND.place, P = AV.P, el = cardEl(), dist = Math.round(Math.hypot(c.x - P.x, c.z - P.z));
+  el.innerHTML = '🐾 <b>' + esc(S().name || 'Lila') + tr(' caught a scent', ' ha olido algo') + '</b> — ' + k[0] + ' ' + tr(k[1], k[2]) + ': <b>' + esc(c.label) + '</b> · ' + dist + ' m ' + dirWord(c.x - P.x, c.z - P.z) +
+    '<div class="row"><button data-a="go">🐾 ' + tr('Follow her (E)', 'Seguirla (E)') + '</button><button data-a="later">🔖 ' + tr('Later', 'Luego') + '</button><button data-a="no">✕ ' + tr('Not now', 'Ahora no') + '</button></div><div class="k">' + tr('Ignore it and she saves it for later.', 'Si lo ignoras, lo guarda para luego.') + '</div>';
+  el.style.display = 'block'; el.querySelectorAll('[data-a]').forEach(b => b.onclick = () => LI.answer(b.dataset.a));
+  AV.interrupt && AV.interrupt.note('lila') }
+LI.answer = function (a) { const al = D.alert; if (!al) return; D.alert = null; hideCard(); LI.state = 'follow'; const c = al.c;
+  if (a === 'go') { S().noStreak = 0; LI.lead(c) }
+  else if (a === 'later' || a === 'ignore') { LI.saveLater(c); if (a === 'later') AV.toast('🔖 ' + tr('Saved in Lila’s sniffs (her menu, 🔍 Find, map).', 'Guardado en los olfateos de Lila (su menú, 🔍 Buscar, mapa).')) }
+  else { S().noStreak = (S().noStreak || 0) + 1; D.nextDisc = Math.max(D.nextDisc, 240 * S().noStreak); AV.interrupt && AV.interrupt.declined('lila');
+    if (S().noStreak >= 2 && freq() > 0) { S().freq = 0; AV.toast('🐾 ' + tr('Got it: Lila will only go sniffing when you ask (her menu changes this).', 'Entendido: Lila solo olfateará cuando se lo pidas (en su menú puedes cambiarlo).')) } }
+  AV.save && AV.save() };
+LI.saveLater = function (c) { const L = later(), w = c.w || (AV.W && AV.W.id), k = keyOf(w, c); if (L.some(x => keyOf(x.w, x) === k)) return; L.unshift({ w, x: Math.round(c.x * 10) / 10, z: Math.round(c.z * 10) / 10, kind: c.kind, label: c.label, id: c.id || null, who: c.who || null, day: AV.S.day }); if (L.length > 12) L.length = 12; AV.save && AV.save() };
+LI.forget = function (i) { later().splice(i, 1); AV.save && AV.save() };
+/* LEAD: route, beacon, optional marker */
+let beacon = null;
+function beaconAt(x, z) { const W = AV.W; if (!W || !W.ctx) return; if (!beacon) { const g = new THREE.Group(), m = new THREE.MeshBasicMaterial({ color: 0xffcf8a, transparent: true, opacity: .85, depthWrite: false }), pad = new THREE.Mesh(new THREE.CircleGeometry(.32, 20), m);
+    pad.rotation.x = -Math.PI / 2; g.add(pad); for (let i = 0; i < 4; i++) { const t = new THREE.Mesh(new THREE.CircleGeometry(.13, 14), m); t.rotation.x = -Math.PI / 2; t.position.set((i - 1.5) * .2, 0, -.36 - (i === 0 || i === 3 ? 0 : .1)); g.add(t) }
+    const ring = new THREE.Mesh(new THREE.RingGeometry(1.1, 1.25, 40), new THREE.MeshBasicMaterial({ color: 0xffcf8a, transparent: true, opacity: .45, side: THREE.DoubleSide, depthWrite: false })); ring.rotation.x = -Math.PI / 2; ring.name = 'ring';
+    beacon = { g, ring, paw: g }; beacon.root = new THREE.Group(); beacon.root.add(g); beacon.root.add(ring); g.rotation.x = Math.PI / 2; g.rotation.order = 'YXZ' }
+  if (beacon.root.parent !== W.ctx.group) W.ctx.group.add(beacon.root); const y = ground(W, x, z) || 0; beacon.root.position.set(x, y, z); beacon.y0 = y; beacon.root.visible = true }
+function beaconOff() { if (beacon && beacon.root.parent) beacon.root.parent.remove(beacon.root) }
+LI.lead = function (c) { const W = AV.W; if (!W) return; if (c.w && c.w !== W.id) { AV.toast('🐾 ' + tr('That sniff is in another world: ', 'Ese olfateo está en otro mundo: ') + c.w); return }
+  let path = [[c.x, c.z]]; try { if (AV.path && AV.path.route) path = AV.path.route(W, { x: D.x, z: D.z }, { x: c.x, z: c.z }) || path } catch (e) { }
+  D.lead = { c, path: path.slice(), wait: 0, barkT: 0, t: 0 }; D.poi = null; LI.state = 'lead'; D.sitT = 0; A.happy = .8; bark(2); beaconAt(c.x, c.z);
+  if (S().marker !== false && AV.minimap && AV.minimap.setDest) { const t0 = AV.toast; AV.toast = () => { }; try { AV.minimap.setDest(c.x, c.z, '🐾 ' + c.label) } finally { AV.toast = t0 } }
+  AV.toast('🐾 ' + tr('Follow Lila → ', 'Sigue a Lila → ') + c.label); LI.lastFound = c };
+LI.stopLead = function () { D.lead = null; beaconOff(); if (LI.state === 'lead') LI.state = 'follow' };
+/* ARRIVAL: you are there together */
+function arrive(c) { const W = AV.W; D.lead = null; beaconOff(); bark(3); if (c.gig) { A.happy = 1; LI.state = 'sit'; D.sitT = 5; return } emit('lila_found', c.kind); A.happy = 1; A.hop = .06; LI.state = 'sit'; D.sitT = 7; LI.stats.arrivals = (LI.stats.arrivals || 0) + 1;
+  const L = later(), k = keyOf(W.id, c), i = L.findIndex(x => keyOf(x.w, x) === k); if (i >= 0) L.splice(i, 1);
+  if (AV.minimap && AV.minimap.dest && /^🐾/.test(AV.minimap.dest.name || '')) AV.minimap.clearDest();
+  let t = null; for (const x of W.T) { if (x.lila || !isFinite(x.x)) continue; const d = Math.hypot(x.x - c.x, x.z - c.z); if (d < 2.5 && (!t || d < t.d)) t = { t: x, d } } t = t && t.t;
+  if (!t && c.who) t = W.T.find(x => x.npc && x.npc.id === c.who); let act = '';
+  try { act = t ? (typeof t.label === 'function' ? t.label() : t.label || '') : '' } catch (e) { } act = String(act).replace(/^E\s*[—:-]\s*/, '');
+  const k2 = KIND[c.kind] || KIND.place, p = AV.panel('cmp', '<h3>🐾 ' + tr('Here it is!', '¡Aquí está!') + '</h3><p>' + k2[0] + ' <b>' + esc(c.label) + '</b></p><p>' + (c.kind === 'mis' ? tr('Lila sits right next to them, wagging: they have a job for you.', 'Lila se sienta a su lado moviendo la cola: tienen un trabajo para ti.') : tr('Lila sits by it, tail going, very proud of herself.', 'Lila se sienta al lado, moviendo la cola, muy orgullosa.')) + '</p><div class="lwBtns">' +
+    (t ? '<button data-v="do">▶ ' + esc(act || tr('Have a look', 'Echar un vistazo')) + '</button>' : '') + '<button data-v="treat">🦴 ' + tr('Good girl! (treat)', '¡Buena chica! (premio)') + '</button><button data-close>' + tr('Close', 'Cerrar') + '</button></div>');
+  const b = p.querySelector('[data-v="do"]'); if (b) b.onclick = () => { AV.closePanel('cmp'); try { t.fn() } catch (e) { console.warn(e) } };
+  const tb = p.querySelector('[data-v="treat"]'); if (tb) tb.onclick = () => { AV.closePanel('cmp'); LI.treat() } }
+LI._arrive = arrive;
+/* her saved sniffs */
+LI.savedPanel = function () { const L = later(), w = AV.W && AV.W.id, P = AV.P, nm = id => { const d = AV.worldDefs && AV.worldDefs[id]; return d && d.name ? (Array.isArray(d.name) ? tr(d.name[0], d.name[1]) : d.name) : id };
+  const rows = L.map((c, i) => '<div style="margin:5px 0">' + (KIND[c.kind] || KIND.place)[0] + ' <b>' + esc(c.label) + '</b> <span style="opacity:.7">· ' + (c.w === w ? Math.round(Math.hypot(c.x - P.x, c.z - P.z)) + ' m' : esc(nm(c.w))) + '</span><br>' + (c.w === w ? '<button data-g="' + i + '">🐾 ' + tr('Take me there', 'Llévame') + '</button> ' : '') + '<button data-f="' + i + '">✕ ' + tr('Forget', 'Olvidar') + '</button></div>').join('');
+  const p = AV.panel('cmp', '<h3>🔖 ' + tr('Lila’s saved sniffs', 'Olfateos guardados de Lila') + '</h3>' + (rows || '<p>' + tr('Nothing saved. When she finds something and you are busy, it lands here.', 'Nada guardado. Si encuentra algo y estás ocupado, aparece aquí.') + '</p>') + '<div class="lwBtns"><button data-close>' + tr('Close', 'Cerrar') + '</button></div>');
+  p.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { AV.closePanel('cmp'); const c = L[+b.dataset.g]; if (c) LI.lead(c) });
+  p.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { LI.forget(+b.dataset.f); LI.savedPanel() }) };
+LI.setFreq = f => { S().freq = f; S().noStreak = 0; AV.save && AV.save() };
 
 /* ---------- per frame ---------- */
 const tick = dt => { const W = AV.W; dt = Math.min(dt || .016, .1); if (!W || !AV.running || !W.ctx) return; const s = S(); if (!s) return;
@@ -176,23 +243,38 @@ const tick = dt => { const W = AV.W; dt = Math.min(dt || .016, .1); if (!W || !A
     if (f.phase === 'back') { tx = P.x; tz = P.z; stopAt = 1.1; want = 5; R.root.updateMatrixWorld(true); R.ball.position.copy(new THREE.Vector3(0, -.012, .125).applyMatrix4(R.head.matrixWorld));
       if (pd < 1.3) { f.phase = 'drop'; f.t = 0; LI.state = 'sit'; D.sitT = 2 } }
     if (f.phase === 'drop') { R.ball.position.y = Math.max((ground(W, D.x, D.z) || 0) + .03, R.ball.position.y - dt * 2); if (f.t > .6) { D.fetch = null; R.ball.visible = false; bark(1); A.happy = 1; emit('lila_fetch'); AV.toast('🎾 ' + tr('Lila drops the ball at your feet. Again?', 'Lila deja la pelota a tus pies. ¿Otra vez?')) } } }
-  else if (LI.state === 'explore' && D.poi) { tx = D.poi.x; tz = D.poi.z; stopAt = 1.2; want = 4.5; if (Math.hypot(D.x - tx, D.z - tz) < 1.5) { const c = D.poi; D.poi = null; found(c) } else if (pd > 80) { D.poi = null; LI.state = 'follow' } }
+  else if (LI.state === 'lead' && D.lead) { const L = D.lead, c = L.c; L.t += dt; while (L.path.length > 1 && Math.hypot(L.path[0][0] - D.x, L.path[0][1] - D.z) < 1.6) L.path.shift();
+    const dTgt = Math.hypot(D.x - c.x, D.z - c.z), pT = Math.hypot(P.x - c.x, P.z - c.z);
+    if (pT < 4.5 && dTgt < 6) { arrive(c) }
+    else if (pd > 9 && dTgt > 2) { /* you fell behind: stop, look back, bark now and then */ want = 0; LI._lookAt = null; L.wait += dt; L.barkT -= dt; if (L.barkT <= 0) { L.barkT = 4; bark(1); A.tilt = .35 } if (L.wait > 90 || pd > 70) { LI.stopLead(); LI.saveLater(c); AV.toast('🔖 ' + tr('Lila gave up waiting and saved it for later.', 'Lila se cansó de esperar y lo guardó para luego.')) } }
+    else { L.wait = 0; const wp = L.path[0] || [c.x, c.z]; tx = wp[0]; tz = wp[1]; stopAt = L.path.length > 1 ? .2 : 1.1; want = Math.max(2.2, Math.min(6, pv + (pd < 4 ? 1.4 : .4))); if (dTgt < 1.4) want = 0 } }
+  else if (LI.state === 'point' && D.alert) { const c = D.alert.c; D.alert.t += dt; LI._lookAt = { x: c.x, z: c.z }; want = 0; tx = null;
+    if (D.alert.t > 16 || pd > 25) { LI._lookAt = null; LI.answer('ignore') } }
+  else if (LI.state === 'greet' && D.greet) { const g = D.greet; g.t += dt; tx = g.x; tz = g.z; stopAt = .9; want = 3.2; if (g.t > 9 || pd > 14) { D.greet = null; LI.state = 'follow' } else if (Math.hypot(D.x - g.x, D.z - g.z) < 1.2) { if (!g.sat) { g.sat = 1; A.happy = 1; A.tilt = .3; bark(1); LI._lookAt = { x: g.lx, z: g.lz } } want = 0; if (g.t > 6) { D.greet = null; LI._lookAt = null; LI.state = 'follow' } } }
+  else if (LI.state === 'zoom' && D.zoom > 0) { D.zoom -= dt; const a = AV.now() * 2.6; tx = P.x + Math.sin(a) * 2.4; tz = P.z + Math.cos(a) * 2.4; stopAt = .1; want = 6.5; A.happy = 1; if (D.zoom <= 0) LI.state = 'follow' }
+  else if (LI.state === 'explore' && D.poi) { tx = D.poi.x; tz = D.poi.z; stopAt = 1.2; want = 4.5; if (Math.hypot(D.x - tx, D.z - tz) < 1.5) { const c = D.poi; D.poi = null; arrive(c) } else if (pd > 80) { D.poi = null; LI.state = 'follow' } }
   else { const side = .9, back = 1.5, a = P.yaw; tx = P.x + Math.sin(a) * back + Math.cos(a) * side; tz = P.z + Math.cos(a) * back - Math.sin(a) * side; stopAt = .35;
     const d0 = Math.hypot(tx - D.x, tz - D.z); want = d0 < .6 ? 0 : Math.min(6.2, .8 + d0 * 1.4) }
   /* states while she is not moving */
   if (D.sitT > 0) { D.sitT -= dt; if (D.sitT <= 0 && /^(sit|stand|lie|bow|sniff)$/.test(LI.state)) LI.state = 'follow' }
-  if (pv < .2 && !D.fetch && LI.state !== 'explore') D.idleT += dt; else D.idleT = 0;
-  if (!D.fetch && LI.state !== 'explore' && D.sitT <= 0) LI.state = D.idleT > 26 ? 'lie' : D.idleT > 4 ? 'sit' : (Math.sin(t * .37) > .985 && want < .5 ? 'sniff' : (LI.state === 'sniff' && want < .5 ? 'sniff' : 'follow'));
+  const busy = /^(explore|lead|point|greet|zoom)$/.test(LI.state); if (!busy) LI._lookAt = null;
+  if (pv < .2 && !D.fetch && !busy) D.idleT += dt; else D.idleT = 0;
+  if (!D.fetch && !busy && D.sitT <= 0) LI.state = D.idleT > 26 ? 'lie' : D.idleT > 4 ? 'sit' : (Math.sin(t * .37) > .985 && want < .5 ? 'sniff' : (LI.state === 'sniff' && want < .5 ? 'sniff' : 'follow'));
   if (/^(sit|lie|bow|stand)$/.test(LI.state)) { if (!D.fetch && want > 2.5 && (D.sitT <= 0 || pd > 8)) { D.sitT = 0; LI.state = 'follow' } else if (false) LI.state = 'follow'; else want = 0 }
   /* move */
   let v = 0; if (tx != null && want > 0) { const dx = tx - D.x, dz = tz - D.z, d = Math.hypot(dx, dz); if (d > stopAt) { v = Math.min(want, d * 3); const step = Math.min(d - stopAt, v * dt), nx = D.x + dx / d * step, nz = D.z + dz / d * step;
       if (ground(W, nx, nz) !== null && AV.isFree(W, nx, nz, .15)) { D.x = nx; D.z = nz; D.stuck = 0 } else if (ground(W, D.x + dx / d * step, D.z) !== null && AV.isFree(W, D.x + dx / d * step, D.z, .15)) { D.x += dx / d * step } else if (ground(W, D.x, D.z + dz / d * step) !== null && AV.isFree(W, D.x, D.z + dz / d * step, .15)) { D.z += dz / d * step } else { D.stuck += dt; v = 0; if (D.stuck > 2.5) { D.stuck = 0; LI.stats.teleports++; if (LI.state === 'explore' && D.poi) { const c = D.poi; for (let k = 0; k < 10; k++) { const a = k * .63, x = c.x + Math.sin(a) * 1.3, z = c.z + Math.cos(a) * 1.3; if (ground(W, x, z) !== null && AV.isFree(W, x, z, .15)) { D.x = x; D.z = z; break } } } else spawnNear(W, true) } }
       const ty = Math.atan2(dx, dz); let dy = ty - D.yaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); LI._turn = dy; D.yaw += dy * Math.min(1, dt * 7) } }
-  else { /* turn to face you while resting */ const ty = Math.atan2(P.x - D.x, P.z - D.z); let dy = ty - D.yaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); LI._turn = dy * .3; if (Math.abs(dy) > .5 && LI.state !== 'lie') D.yaw += dy * Math.min(1, dt * 2.5) }
+  else { /* turn to face you (or what she is pointing at) while resting */ const lk = LI._lookAt || P, ty = Math.atan2(lk.x - D.x, lk.z - D.z); let dy = ty - D.yaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); LI._turn = dy * .3; if (Math.abs(dy) > .5 && LI.state !== 'lie') D.yaw += dy * Math.min(1, dt * 2.5) }
   D.v = ease(D.v, v, 8, dt); const gy = ground(W, D.x, D.z); R.root.position.set(D.x, gy == null ? R.root.position.y : gy, D.z); R.root.rotation.y = D.yaw;
   animate(R, dt, D.v, t); if (T) { T.x = D.x; T.z = D.z }
   /* discovery timer (on foot, no panel open, not in a guided step that moves her) */
-  if (!LI.hold && !D.fetch && LI.state !== 'explore' && !(AV.blocking && AV.blocking())) { D.nextDisc -= dt; if (D.nextDisc <= 0) { D.nextDisc = 70 + Math.random() * 60; if (pv > .3 || D.idleT < 30) LI.discover(false) } } };
+  if (beacon && beacon.root.parent) { const b = beacon, k = AV.S.set && AV.S.set.reduce ? 0 : 1; b.g.position.y = 1.6 + Math.sin(t * 2) * .12 * k; b.g.rotation.y = t * .8 * k; b.ring.scale.setScalar(1 + Math.sin(t * 1.4) * .08 * k) }
+  if (!LI.hold && !D.fetch && !busy && !(AV.blocking && AV.blocking())) { D.nextDisc -= dt * freq(); if (D.nextDisc <= 0) { D.nextDisc = 80 + Math.random() * 70; if ((pv > .3 || D.idleT < 30) && (!AV.interrupt || AV.interrupt.ok('lila'))) LI.discover(false) }
+    /* being a dog: say hello to someone nearby while you stand around, zoomies when she is very happy */
+    D.socT = (D.socT || 25) - dt; if (D.socT <= 0 && D.idleT > 5 && D.idleT < 40) { D.socT = 35 + Math.random() * 40; const n = W.T.find(x => (x.npc || x.being) && isFinite(x.x) && Math.hypot(x.x - P.x, x.z - P.z) < 7 && Math.hypot(x.x - P.x, x.z - P.z) > 1.5);
+      if (n) { const a = Math.atan2(P.x - n.x, P.z - n.z); D.greet = { x: n.x + Math.sin(a) * .9, z: n.z + Math.cos(a) * .9, lx: n.x, lz: n.z, t: 0 }; LI.state = 'greet'; LI.stats.greets = (LI.stats.greets || 0) + 1 } } } };
+LI.zoomies = function (secs) { D.zoom = secs || 3.2; LI.state = 'zoom'; bark(2) };
 (AV.frameFns = AV.frameFns || []).push(tick);
-{ const pe = AV.onWorldEnter; AV.onWorldEnter = function (W) { if (pe) pe(W); D.fetch = null; D.poi = null; LI.state = 'follow'; if (LI.rig) { LI.rig.ball.visible = false; if (LI.rig.root.parent) LI.rig.root.parent.remove(LI.rig.root); if (LI.rig.ball.parent) LI.rig.ball.parent.remove(LI.rig.ball) } T = null; setTimeout(() => { if (AV.W === W && !AV.drive) { LI.show(); A.hop = .07; A.happy = .7 } }, 900) } }
+{ const pe = AV.onWorldEnter; AV.onWorldEnter = function (W) { if (pe) pe(W); D.fetch = null; D.poi = null; if (D.alert) { LI.saveLater(D.alert.c); D.alert = null; hideCard() } D.lead = null; D.greet = null; beacon = null; LI._lookAt = null; LI.state = 'follow'; if (LI.rig) { LI.rig.ball.visible = false; if (LI.rig.root.parent) LI.rig.root.parent.remove(LI.rig.root); if (LI.rig.ball.parent) LI.rig.ball.parent.remove(LI.rig.ball) } T = null; setTimeout(() => { if (AV.W === W && !AV.drive) { LI.show(); A.hop = .07; A.happy = .7 } }, 900) } }
 })(window.AV);

@@ -178,3 +178,8 @@ Nothing here blocks building or testing. Never add the owner's films or music to
   - Fixed the 4.0 prop streamer drawing zero-scaled instances (~2–3 M wasted triangles per frame).
   - Later the same day: night light pools fixed (they worked but were too faint), shopfront spill added, mountain backdrop, sky/moon/ambient tuning, a pale-albedo cap, the cinematic camera tested, and the gameplay agent's Babylon fix cherry-picked.
   - Final `suite_g4_cm`: before 24/24 (median 28 FPS), after 31/31 (median 35 FPS) (Iris Xe laptop, headless GPU, Medium).
+  - Integration checkpoint:
+    - G4 vegetation respects the 4.1 reserved venue plots.
+    - High check: 10/12, 21 FPS. Two daytime pixel probes read zero while the screenshots are correct: open.
+    - Stray blue patch in the Wat Chedi Luang sky: open.
+    - Handoff: `docs/G4_INTEGRATION.md`. **READY FOR MASTER INTEGRATION.**

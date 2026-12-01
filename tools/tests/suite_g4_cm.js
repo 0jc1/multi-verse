@@ -13,9 +13,16 @@ window.APE_T = (() => {
   const errs = () => (window.__APE_ERRS || []).filter(e => !/api\/mp\//.test(e));
   const Q = window.__G4_Q || 'Medium', KEY = 'apeverse_g4_look_test';
   /* image statistics of what is on screen (Babylon canvas if it draws, else the Three canvas, read inside the frame) */
-  const pix = () => new Promise(ok => requestAnimationFrame(() => { try { const bab = window.AV && AV.bab && AV.bab.on, src = bab ? document.getElementById('bcv') : AV.R.domElement, w = 96, h = 54, cv = document.createElement('canvas'); cv.width = w; cv.height = h; const c = cv.getContext('2d'); c.drawImage(src, 0, 0, w, h);
-      const d = c.getImageData(0, 0, w, h).data; let s = 0, s2 = 0, n = w * h, sat = 0; for (let i = 0; i < d.length; i += 4) { const l = .2126 * d[i] + .7152 * d[i + 1] + .0722 * d[i + 2]; s += l; s2 += l * l; sat += Math.max(d[i], d[i + 1], d[i + 2]) - Math.min(d[i], d[i + 1], d[i + 2]) }
-      const m = s / n; ok({ mean: Math.round(m), std: Math.round(Math.sqrt(Math.max(0, s2 / n - m * m))), sat: Math.round(sat / n) }) } catch (e) { ok({ err: String(e) }) } }));
+  /* image statistics of what is on screen, read right AFTER the game's own frame is drawn (inside the same task, before the WebGL
+     buffer is presented and cleared); a plain rAF can run before the game's render and read an empty buffer */
+  const stats = src => { const w = 96, h = 54, cv = document.createElement('canvas'); cv.width = w; cv.height = h; const c = cv.getContext('2d'); c.drawImage(src, 0, 0, w, h);
+    const d = c.getImageData(0, 0, w, h).data; let s = 0, s2 = 0, n = w * h, sat = 0; for (let i = 0; i < d.length; i += 4) { const l = .2126 * d[i] + .7152 * d[i + 1] + .0722 * d[i + 2]; s += l; s2 += l * l; sat += Math.max(d[i], d[i + 1], d[i + 2]) - Math.min(d[i], d[i + 1], d[i + 2]) }
+    const m = s / n; return { mean: Math.round(m), std: Math.round(Math.sqrt(Math.max(0, s2 / n - m * m))), sat: Math.round(sat / n) } };
+  const pix = () => new Promise(ok => { const bab = window.AV && AV.bab && AV.bab.on; if (bab) return requestAnimationFrame(() => { try { ok(stats(document.getElementById('bcv'))) } catch (e) { ok({ err: String(e) }) } });
+    const X = AV.gfx, R0 = AV.R.render, G0 = X && X.render; let done = false; const fin = () => { if (done) return; done = true; AV.R.render = R0; if (X) X.render = G0; try { ok(stats(AV.R.domElement)) } catch (e) { ok({ err: String(e) }) } };
+    if (X && G0) X.render = function () { const r = G0.apply(this, arguments); if (r) fin(); return r };
+    AV.R.render = function (sc, cm) { const r = R0.apply(this, arguments); if (sc === AV.scene && cm === AV.cam && !AV.R.getRenderTarget() && !(X && X.active)) fin(); return r };
+    setTimeout(() => { if (!done) { done = true; AV.R.render = R0; if (X) X.render = G0; ok({ err: 'no frame drawn in 3 s' }) } }, 3000) });
   const R = { views: [] };
   /* [label, hour, from[x,z], to[x,z], pitch]  (north = -z; Giant Hostel x 8..32 z 52..88 faces Moon Muang Rd z 44; Tha Phae Gate x ~132 z 0) */
   const VIEWS = [

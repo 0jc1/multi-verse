@@ -1,0 +1,57 @@
+[
+ {
+  "n": "setup: Chiang Mai showroom (G5 fleet): page",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "setup: Chiang Mai showroom (G5 fleet): in Chiang Mai",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "setup: Chiang Mai showroom (G5 fleet): vehicles placed",
+  "pass": true,
+  "d": "13 meshes · g5 {\"on\":true,\"tris\":{\"scooter\":1908,\"songthaew\":2980,\"car\":2472,\"pickup\":2748,\"bicycle\":2168,\"taxi\":2664,\"suv\":2684,\"hatch\":2448,\"sport\":2580,\"van\":2796,\"bus\":2668}}"
+ },
+ {
+  "n": "group cars: drawn",
+  "pass": true,
+  "d": "calls 937 tris 1905685"
+ },
+ {
+  "n": "group utility: drawn",
+  "pass": true,
+  "d": "calls 928 tris 1845867"
+ },
+ {
+  "n": "group two_wheel: drawn",
+  "pass": true,
+  "d": "calls 677 tris 1551925"
+ },
+ {
+  "n": "group big: drawn",
+  "pass": true,
+  "d": "calls 1356 tris 1896161"
+ },
+ {
+  "n": "close-up sedan front three-quarter: ok",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "night: lights: ok",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "no JS errors: no errors",
+  "pass": true,
+  "d": ""
+ },
+ {
+  "n": "no uncaught JS errors during the run",
+  "pass": true,
+  "d": ""
+ }
+]

@@ -20,8 +20,8 @@ if (!G5.veh.on) return;
 const V0 = G5.veh.orig = Object.assign({}, CY.VB);
 const TAU = Math.PI * 2, PI2 = Math.PI / 2, M = K.M, BX = K.BG.box;
 const PAINT = 1, GLS = 2, CHR = 3, RUB = 4;
-/* detail tier from the graphics preset: 0 Low, 1 Medium (the owner's Iris Xe laptop), 2 High / Ultra. Set per template build. */
-let Q5 = 1, FORCE = null; const LQ = (a, b, c) => [a, b, c][Q5], qNow = () => Math.max(0, Math.min(2, (K.q && K.q()) | 0));
+/* detail tier: 0 = light (Low and Medium presets: the owner's Iris Xe laptop), 2 = full (High / Ultra). Tier 1 stays available. */
+let Q5 = 1, FORCE = null; const LQ = (a, b, c) => [a, b, c][Q5], qNow = () => ((K.q && K.q()) | 0) >= 2 ? 2 : 0;   /* measured on the Iris Xe laptop: the Medium tier on moving traffic cost ~9 FPS, so Low + Medium presets use the Low tier and High / Ultra the full models */
 const C = { glass: 0x223040, trim: 0x141518, chrome: 0xccd0d4, tyre: 0x151515, rim: 0xb8bcc2, plate: 0xf0f0e6, head: 0xf4f8ff, tail: 0xb81414, amber: 0xff8a1a, liner: 0x0a0a0b, seat: 0x2a2a2e, grey: 0x5a5e64 };
 const GC = {}, gcache = (k, f) => GC[k] || (GC[k] = f());
 const CYL = n => gcache('c' + n, () => new THREE.CylinderGeometry(1, 1, 1, n)), SPH = () => gcache('s', () => new THREE.SphereGeometry(1, 14, 10)), TOR = (t, n) => gcache('t' + t + n, () => new THREE.TorusGeometry(1, t, 6, n));

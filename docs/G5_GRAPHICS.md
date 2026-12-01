@@ -1,4 +1,4 @@
-# G5 graphics (Apeverse 5.0), milestone 1: vehicles, designed signage, Chiang Mai storefronts
+# G5 graphics (Apeverse 5.0), milestone 1: vehicles, designed signage, new characters, Chiang Mai storefronts
 
 - **Branch:** `apeverse-5.0-graphics`
 - **Worktree:** `C:\Users\Alejo\Downloads\ape multiverse 1\apeverse-graphics5-wt`
@@ -74,7 +74,15 @@ The tuk-tuk keeps its 4.x model.
 
 **Vienna parked cars.** `js/vienna_city.js` used merged boxes. It now uses `CY.parked` (instanced, per-avenue culling) with a mixed fleet.
 
-**Cost** (triangles per model): cars 7.7–8.5 k, scooter 4.6 k, bicycle 2.5 k, bus 7.6 k.
+**Cost: detail tiers by preset** (triangles per car):
+
+| Tier | Triangles | Used for |
+|---|---|---|
+| Low | about 1.5–2.5 k | **every parked car**, on all presets |
+| Medium | about 4 k | moving traffic and your vehicle, on Medium |
+| High / Ultra | 7.7–8.5 k | moving traffic and your vehicle, on High / Ultra |
+
+There are hundreds of parked cars along the streets, and on Medium they were the whole frame-rate cost.
 
 - The templates are cached; each instancing site gets its own copy.
 - Traffic is instanced: one draw call per type.
@@ -118,7 +126,7 @@ Every world builds its shop signs through `AV.kit.sign` (`ctx.sign`). G5 replace
 - Astro-9's `TX.sign`;
 - some Amsterdam helpers.
 
-### 3. Chiang Mai corrections: `js/g5_cm.js`, `js/w41_cm.js`
+### 3. Chiang Mai corrections: `js/g5_cm.js`
 
 **7-ELEVAPE storefronts.** These are the 7-Eleven-style parody stores in `lw_stores.js`. G5 adds:
 
@@ -135,7 +143,10 @@ Gameplay (door, counter, clerk, collisions) is unchanged.
 
 **LICENSING FLAG.** 7-Eleven's name, logo and stripes are trademarks. The build uses the parody mark 7-ELEVAPE. Clear the real marks before any public or commercial release.
 
-**Nuni's pool and karaoke bar.** The interior walls are now white, like the real venue. This is one colour in `w41_cm.js`, and only when G5 is on.
+**Nuni's pool and karaoke bar.** The interior walls are now white, like the real venue.
+
+- They are separate plaster panels added by `g5_cm.js`, flagged so the G4 surface shader does not turn pale walls into brick.
+- `w41_cm.js` is **not** modified.
 
 **Pineapple Express.** The entrance, chill area and interior are untouched. The owner's reference photo of the sign is **not in the repository**, so the sign was **not** redesigned from guesswork.
 
@@ -144,6 +155,83 @@ Gameplay (door, counter, clerk, collisions) is unchanged.
 - The same hook works for `nuni_bar` and `bamboo_leaf_cafe`.
 
 **Giant Hostel and Big Blues.** The pink frontage and the bar opposite are preserved. Both are registered as brands for any `ctx.sign` use.
+
+### 4. New street characters: `js/g5_people.js` (free CC0 packs, downloaded with the owner's approval)
+
+**Bodies.** Quaternius Universal Base Characters: a male and a female body on a 65-bone humanoid rig, with fingers and PBR skin.
+
+- Skin tones: the dark and light textures from the pack.
+- Hair: parted, long, buns, buzzed, plus a beard, skinned to the same rig.
+- Eyebrows, tinted to the hair colour.
+- Textures are shrunk at load from 4K to 1K (colour) and 512 px (normal), so the GPU memory stays modest.
+
+**Clothes.** The pack ships the bodies in underwear only. G5 paints modern clothes onto the body by skeleton region in the shader:
+
+- shirt, or a tank top (bare arms);
+- trousers or shorts;
+- shoes;
+- colours vary per person.
+
+Under the clothes the skin's muscle relief is turned off. The cloth is still skin-tight; real garment meshes are the next step.
+
+**Animation.** Quaternius Universal Animation Library 1 + 2.
+
+- UAL 2 uses the base characters' own rig.
+- UAL 1 has the same rest pose under Rigify bone names, so it is retargeted by renaming tracks.
+- 18 clips: walk, run, sprint, idle, talk, phone, sit, sit-talk, dance, drive, swim, interact, pick-up, eat / drink, carry, yes, no and fold-arms.
+
+**Where it is used.** Every street pedestrian (`js/gta_people.js`, 6 / 10 / 16 by preset) now uses these characters, through a one-line hook (`AV.people.make5`).
+
+- The gameplay agent's code for walking, fleeing and pooling is unchanged.
+- If the assets are missing, the old pedestrians are used.
+
+**Not yet replaced:** named NPCs (the Giant Hostel crew, venue staff, Lucy, the band) and the player avatar still use the sculpted characters. Moving them needs the gameplay agent's camera and avatar work (first-person hands bug) and their dialogue rigs; this is the next milestone.
+
+**Assets.** `assets/models/g5/` (git-ignored).
+
+- Re-fetch with `node tools/assets/fetch_g5.mjs`.
+- Licences are in `docs/G5_ASSET_LICENSES.md`.
+- The Kenney Car Kit (ambulance, fire truck, garbage truck, delivery trucks, police, tractors) is downloaded and ready, but **not used yet**.
+
+## Test results (Iris Xe laptop, headless GPU, shared GPU lock, 1536×864)
+
+The before and after runs come from the same build: `?g5=0` gives the "before".
+
+| Suite | After (G5) | Before (`g5=0`) | Evidence |
+|---|---|---|---|
+| `suite_g5_showroom` (every fleet builder, 4 camera groups + close-up + night) | 11/11 | 11/11 | `docs/shots_g5/showroom_*` |
+| `suite_g5_signs` (6 worlds × 3 most prominent signs) | 34/34 | 34/34 | `docs/shots_g5/signs_*` |
+| `suite_g5_cm` (7-ELEVAPE, Pineapple Express, Nuni, live traffic, Vienna parked cars) | 14/14 | 14/14 | `docs/shots_g5/cm_*` |
+| `suite_g5_people` (6-clip lineup, close-up, street pedestrians) | 9/9 | 9/9 | `docs/shots_g5/people_*` |
+
+No JS errors in any run.
+
+**Signs.** G5 built 195 designed signs: Chiang Mai 31, Ape Town 56, Vienna 22, Astro-9 47, Jungle Dub 15, Koh Tao 24.
+
+**Characters.** 10 street pedestrians; all 18 clips load in 4–9 s.
+
+**Frame rate (honest).** The laptop was shared with other agents' work during these runs. The same configuration measured anywhere from 13 to 30 FPS, so single numbers are not reliable.
+
+| Comparison | Result |
+|---|---|
+| Hostel street, vehicles on vs off | 23/22 and 27/27 FPS: no measurable cost |
+| Traffic view, Medium-tier fleet | 18/16 vs 24/28 FPS (about 9 FPS lost) |
+
+That 9 FPS loss is why moving traffic on Low and Medium now uses the light tier.
+
+**Last measurement with the light tier.** Hostel 16 vs 26 FPS, and traffic 21 vs 24 FPS. Total triangles: 4.9 M vs 4.2 M.
+
+**Next.** An A/B run on an idle laptop is still needed. If the hostel gap persists, the next suspects are:
+- the GTA kerbside parked cars, which are separate meshes;
+- the 7-ELEVAPE extra meshes, which are not merged.
+
+To switch the vehicles off: `?g5veh=0`.
+
+**Known visual issues.**
+- Painted-on clothes are skin-tight, with a jagged hem line at the waist.
+- Eyebrows are still too pale.
+- The Low-tier cars have coarser glass edges.
+- Some info signs use the shop-sign treatment.
 
 ## Not done in this milestone (honest scope)
 
@@ -155,7 +243,11 @@ Gameplay (door, counter, clerk, collisions) is unchanged.
 
 **Ape Town plaza, Astro-9, Jungle Dub / Rave, the NYC timelines, Koh Tao architecture.** These come in the next milestones. The sign families for them are already in place.
 
-## Asset proposal (needs the owner's OK to download; nothing bought or downloaded)
+## Asset status
+
+The free CC0 packs below were downloaded after the owner's OK ("download the free character and animation pack, don't purchase anything"). Nothing was bought. The original proposal follows.
+
+### Original proposal
 
 | Pack | Price | License | Formats | Size | Use |
 |---|---|---|---|---|---|

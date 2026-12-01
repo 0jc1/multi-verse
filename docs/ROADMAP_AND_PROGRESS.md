@@ -15,6 +15,26 @@ This is the persistent progress report. Every development session appends to the
 
 **Status: READY: one playable build** with gameplay (Lila, Lucy, Ape Town life), G4 graphics, 4.1 Chiang Mai venues and the OG Turntablists music. Three.js is the default renderer; Babylon is available with `?engine=babylon`. Full report, fixes, test results and remaining bugs: `docs/MASTER_INTEGRATION_40.md`.
 
+## 5.0 Graphics: G5 (branch `apeverse-5.0-graphics`, worktree `apeverse-graphics5-wt`, port 8141)
+
+**Status:** milestone 1 delivered (2026-12-01). It starts from master 4.0 (`24792c4`). Details, tests and the handoff are in `docs/G5_GRAPHICS.md`.
+
+What was built, all of it real geometry and assets:
+- **Vehicle kit:** a lofted vehicle model kit for every city, with detail tiers.
+- **Signage:** a designed-signage pipeline with a graphic identity per world, covering every `ctx.sign`; 195 signs verified in 6 worlds.
+- **7-ELEVAPE:** a new storefront.
+- **Vienna:** real parked cars.
+- **Nuni's bar:** white walls.
+- **Pineapple Express:** a photo-sign hook. It waits for the owner's photo.
+- **Characters:** new street characters from free CC0 Quaternius packs, with 18 retargeted animation clips.
+
+Open items:
+- the frame-rate A/B on an idle laptop;
+- named NPCs and the avatar (needs the gameplay agent's camera fix);
+- real garment meshes;
+- the Kenney Car Kit special vehicles;
+- Ape Town, Astro-9, New York and Koh Tao architecture (next milestones).
+
 ## 4.0 Graphics: G4 (branch `apeverse-4.0-graphics`, worktree `apeverse-graphics-wt`, port 8109)
 
 The owner's brief (2026-12-01): a generational visual leap, Chiang Mai first, reusable for every world. Design and engine assessment are in `docs/G4_GRAPHICS.md`.
@@ -208,3 +228,11 @@ Nothing here blocks building or testing. Never add the owner's films or music to
     - Handoff: `docs/G4_INTEGRATION.md`. **READY FOR MASTER INTEGRATION.**
 - **2026-12-01** (laptop, 4.0 Music, branch `apeverse-4.0-music`, port 8110): OG Turntablists - the owner's scratch set (Serato Recording 22, 40:12, uncut, hard-linked not copied) at The Crate Cellar / Wharf Block Party / Rooftop Orbit Sessions + a tent at every festival; DJ scratch / crossfader / MC / hype-man / b-girl animation; HRTF spatial audio + club reverb + world-music ducking; kick-reactive lights and crowd; TURNTABLISM FM car radio (+ other playlists as stations); per-venue / per-station position memory. `suite_ogt` 63/63 (cloud-style SwiftShader run on the laptop, ~1-2 FPS: correctness only, no FPS claim); screenshots `docs/shots_music/suite_ogt/`. Not yet measured: FPS on the Iris Xe GPU with a full stage + crowd.
 - **2026-12-01** (laptop, MASTER INTEGRATION 4.0, branch `apeverse-4.0-master`, port 8115): merged gameplay → G4 → 4.1 → music. Fixed: sky cube faces (blue patch, every world), High black frame every 2nd frame (SSAO), overlapping music (OGT crossfade + duplicate set), Babylon watchdog stall false-positive. Media hard-linked (2.9 GB, no copies); Serato **V2** linked. Desktop media folder recorded (`C:UsersAlejoDesktopapeverse`). Open: departed-world memory (bounded plateau ~0.9 GB), Babylon teal floor. Details: `docs/MASTER_INTEGRATION_40.md`.
+- **2026-12-01** (laptop, 5.0 GRAPHICS G5 milestone 1, branch `apeverse-5.0-graphics`, port 8141):
+  - New: a lofted vehicle kit (all `CY.VB`, tiers: light on Low / Medium, full on High / Ultra) and designed signage for every world.
+  - Chiang Mai: the 7-ELEVAPE storefront, Vienna parked cars, Nuni's white walls, the photo-sign hook.
+  - Characters: Quaternius base characters + UAL 1/2 (CC0, downloaded with the owner's OK) for the street pedestrians.
+  - Free packs: `tools/assets/fetch_g5.mjs`.
+  - Tests:
+    - showroom 11/11, signs 34/34, Chiang Mai 14/14, people 9/9 (all before and after);
+    - frame rate on the shared laptop is noisy; see `docs/G5_GRAPHICS.md`.

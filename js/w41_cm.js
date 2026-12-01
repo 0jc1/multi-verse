@@ -199,7 +199,7 @@ function buildLeafCafe(W, T) { const H = W41.builder(W); H.sign(drawLeafCafe, 20
 
 /* ---------------- NUNI'S POOL & KARAOKE BAR (unnamed) ---------------- */
 function buildNuni(W, T, anim) { const H = W41.builder(W), MT = H.MT, { x0, x1, z0, z1 } = NB, h = 4.3, mx = (x0 + x1) / 2;
-  const ext = 0x2f8a8a, inn = 0x2a2450;
+  const ext = 0x2f8a8a, inn = AV.g5 && AV.g5.sign && AV.g5.sign.on ? 0xf2f0ea : 0x2a2450;   /* 5.0 G5 (owner): white interior walls like the real bar */
   H.wall(x0, x0 + .3, z0, z1, h, ext); H.wall(x1 - .3, x1, z0, z1, h, ext); H.wall(x0, x1, z1 - .3, z1, h, ext);
   H.wall(x0, x0 + 1.6, z0, z0 + .3, h, ext); H.wall(x1 - 1.6, x1, z0, z0 + .3, h, ext); H.box(MT.stucco, ext, x0, x1, 3.0, h, z0, z0 + .3);
   H.box(MT.v, inn, x0 + .3, x0 + .32, 0, h, z0 + .3, z1 - .3); H.box(MT.v, inn, x1 - .32, x1 - .3, 0, h, z0 + .3, z1 - .3); H.box(MT.v, inn, x0 + .3, x1 - .3, 0, h, z1 - .32, z1 - .3);
